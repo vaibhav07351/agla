@@ -78,7 +78,7 @@ export function buildCityPack(source) {
     });
   }
 
-  const coords = computeSchematicCoords(stationMap, interchanges);
+  const coords = computeSchematicCoords(stationMap, interchanges, lines);
   for (const [id, point] of coords.entries()) {
     const station = stationMap.get(id);
     if (station) {

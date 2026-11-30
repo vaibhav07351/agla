@@ -9,10 +9,12 @@ import {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import type { RouteBounds } from '@/features/map/utils/map-geometry';
+
 const MIN_SCALE = 1;
 const MAX_SCALE = 5;
 const ZOOM_STEP = 1.45;
-const ANIM_MS = 180;
+const ANIM_MS = 220;
 const VIEWBOX_SIZE = 1000;
 
 function clamp(value: number, min: number, max: number): number {
@@ -27,8 +29,8 @@ export interface MapTapPoint {
 }
 
 /**
- * Interactive pan/pinch, tap-projection, and button-zoom controller for the schematic rail map.
- * Uses Reanimated transforms and respects reduce-motion.
+ * Interactive pan/pinch, tap-projection, auto-fit, and button-zoom controller for the
+ * schematic rail map. Uses Reanimated transforms and respects reduce-motion.
  */
 export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
   const reduceMotion = useReducedMotion();
@@ -93,6 +95,30 @@ export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
     [reduceMotion, savedScale, savedX, savedY, scale, translateX, translateY],
   );
 
+  const fitBounds = useCallback(
+    (bounds: RouteBounds): void => {
+      const { width, height } = sizeRef.current;
+      if (width <= 0 || height <= 0) {
+        return;
+      }
+      const span = Math.max(
+        180,
+        Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) * 1.45,
+      );
+      const nextScale = Math.max(MIN_SCALE, Math.min(3.5, VIEWBOX_SIZE / span));
+      const cx = (bounds.minX + bounds.maxX) / 2;
+      const cy = (bounds.minY + bounds.maxY) / 2;
+      const svgScale = Math.min(width, height) / VIEWBOX_SIZE;
+      const screenX = (width - VIEWBOX_SIZE * svgScale) / 2 + cx * svgScale;
+      const screenY = (height - VIEWBOX_SIZE * svgScale) / 2 + cy * svgScale;
+      const limit = (nextScale - 1) * 260 + 80;
+      const nextX = Math.max(-limit, Math.min(limit, -(screenX - width / 2) * nextScale));
+      const nextY = Math.max(-limit, Math.min(limit, -(screenY - height / 2) * nextScale));
+      animateTo(nextScale, nextX, nextY);
+    },
+    [animateTo],
+  );
+
   const zoomIn = useCallback((): void => {
     animateTo(savedScale.value * ZOOM_STEP, savedX.value, savedY.value);
   }, [animateTo, savedScale, savedX, savedY]);
@@ -126,7 +152,7 @@ export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
         savedY.value = translateY.value;
       })
       .onUpdate((e) => {
-        const limit = (scale.value - 1) * 180 + 80;
+        const limit = (scale.value - 1) * 260 + 80;
         translateX.value = clamp(savedX.value + e.translationX, -limit, limit);
         translateY.value = clamp(savedY.value + e.translationY, -limit, limit);
       })
@@ -163,6 +189,7 @@ export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
     onLayout,
     animatedStyle,
     zoomFactor,
+    fitBounds,
     zoomIn,
     zoomOut,
     reset,

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useMemo, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
@@ -7,6 +7,15 @@ import Svg, { Circle, G, Line as SvgLine, Polyline, Text as SvgText } from 'reac
 
 import type { CityIndex, PlannedRoute } from '@/features/cities/types';
 import { useMapViewport, type MapTapPoint } from '@/features/map/hooks/use-map-viewport';
+import {
+  boxesOverlap,
+  buildHubNodes,
+  computeRouteLegs,
+  estimateLabelBox,
+  type HubNode,
+  type LabelBox,
+  type LabelCandidate,
+} from '@/features/map/utils/map-geometry';
 import { haptic } from '@/shared/feedback/haptics';
 import { useLanguage, useT } from '@/shared/i18n/LanguageProvider';
 import { usePalette, useStyles } from '@/theme/ThemeProvider';
@@ -22,16 +31,6 @@ interface LineMapProps {
   readonly onSelectHub: (hubStationIds: readonly string[]) => void;
 }
 
-interface HubNode {
-  readonly key: string;
-  readonly stationIds: readonly string[];
-  readonly x: number;
-  readonly y: number;
-  readonly color: string;
-  readonly label: string;
-  readonly isInterchange: boolean;
-}
-
 export function LineMap({
   index,
   originIds,
@@ -45,7 +44,7 @@ export function LineMap({
   const palette = usePalette();
   const t = useT();
   const { lang } = useLanguage();
-  const { pack, hubByStation, lineByStation } = index;
+  const { pack } = index;
 
   const originSet = useMemo(() => new Set(originIds), [originIds]);
   const destSet = useMemo(() => new Set(destinationIds), [destinationIds]);
@@ -55,29 +54,15 @@ export function LineMap({
     [plannedRoute],
   );
 
-  const hubNodes = useMemo((): HubNode[] => {
-    const seen = new Set<string>();
-    const nodes: HubNode[] = [];
-    for (const [stationId, station] of Object.entries(pack.stations)) {
-      const hubIds = hubByStation.get(stationId) ?? [stationId];
-      const hubKey = [...hubIds].sort().join('|');
-      if (seen.has(hubKey)) {
-        continue;
-      }
-      seen.add(hubKey);
-      const line = lineByStation.get(stationId);
-      nodes.push({
-        key: hubKey,
-        stationIds: hubIds,
-        x: station.map.x,
-        y: station.map.y,
-        color: line?.color ?? palette.primary,
-        label: station.name[lang],
-        isInterchange: hubIds.length > 1,
-      });
-    }
-    return nodes;
-  }, [hubByStation, lang, lineByStation, pack.stations, palette.primary]);
+  const hubNodes = useMemo(
+    () => buildHubNodes(index, lang, palette.primary),
+    [index, lang, palette.primary],
+  );
+
+  const { legs: routeLegs, bounds: routeBounds } = useMemo(
+    () => computeRouteLegs(index, plannedRoute, palette.primary),
+    [index, palette.primary, plannedRoute],
+  );
 
   const handleMapTap = useCallback(
     (point: MapTapPoint): void => {
@@ -104,36 +89,21 @@ export function LineMap({
   );
 
   const viewport = useMapViewport(handleMapTap);
+  const { fitBounds, reset } = viewport;
+  const lastRouteKeyRef = useRef<string | null>(null);
 
-  const routeLegs = useMemo(() => {
-    if (!plannedRoute || plannedRoute.stops.length < 2) {
-      return [];
+  useEffect(() => {
+    const routeKey = plannedRoute
+      ? `${plannedRoute.originStationId}->${plannedRoute.destinationStationId}`
+      : null;
+    if (routeKey && routeKey !== lastRouteKeyRef.current && routeBounds) {
+      lastRouteKeyRef.current = routeKey;
+      fitBounds(routeBounds);
+    } else if (!routeKey && lastRouteKeyRef.current !== null) {
+      lastRouteKeyRef.current = null;
+      reset();
     }
-    const legs: Array<{ color: string; points: string }> = [];
-    let currentLineId = plannedRoute.stops[0]!.lineId;
-    let pts: string[] = [];
-
-    for (const stop of plannedRoute.stops) {
-      const st = pack.stations[stop.stationId];
-      if (!st) continue;
-      if (stop.lineId !== currentLineId) {
-        if (pts.length >= 2) {
-          const lineColor =
-            pack.lines.find((l) => l.id === currentLineId)?.color ?? palette.primary;
-          legs.push({ color: lineColor, points: pts.join(' ') });
-        }
-        currentLineId = stop.lineId;
-        pts = [`${st.map.x},${st.map.y}`];
-      } else {
-        pts.push(`${st.map.x},${st.map.y}`);
-      }
-    }
-    if (pts.length >= 2) {
-      const lineColor = pack.lines.find((l) => l.id === currentLineId)?.color ?? palette.primary;
-      legs.push({ color: lineColor, points: pts.join(' ') });
-    }
-    return legs;
-  }, [pack.lines, pack.stations, palette.primary, plannedRoute]);
+  }, [fitBounds, plannedRoute, reset, routeBounds]);
 
   const linePolylines = useMemo(
     () =>
@@ -150,7 +120,69 @@ export function LineMap({
   );
 
   const hasRoute = plannedRoute !== null;
-  const showAllHubLabels = viewport.zoomFactor >= 2.1;
+  const mutedLineColor = palette.isDark ? palette.borderStrong : '#9CA3AF';
+  const showAllLabels = hasRoute ? viewport.zoomFactor >= 2.2 : viewport.zoomFactor >= 1.35;
+  const zoomTextScale = 1 / Math.pow(Math.max(1, viewport.zoomFactor), 0.55);
+
+  const { sortedNodes, labelPlacementByKey, fontSizeByKey } = useMemo(() => {
+    const priorityOf = (hub: HubNode): number => {
+      const isPin =
+        hub.stationIds.some((id) => originSet.has(id) || destSet.has(id)) ||
+        (alarmStationId !== null && hub.stationIds.includes(alarmStationId)) ||
+        (currentStationId !== null && hub.stationIds.includes(currentStationId));
+      if (isPin) return 4;
+      if (hub.stationIds.some((id) => routeStationSet.has(id))) return 3;
+      if (hub.isInterchange) return 2;
+      return 1;
+    };
+
+    // Draw background nodes first, active route nodes last so active route stays on top.
+    const sorted = [...hubNodes].sort((a, b) => priorityOf(a) - priorityOf(b));
+    // Place labels in descending priority so important stations never lose to background clutter.
+    const labelOrder = [...hubNodes].sort((a, b) => priorityOf(b) - priorityOf(a));
+    const placedBoxes: LabelBox[] = [];
+    const placements = new Map<string, LabelCandidate>();
+    const fontSizes = new Map<string, number>();
+
+    for (const hub of labelOrder) {
+      const p = priorityOf(hub);
+      const wantLabel = p >= 3 || showAllLabels;
+      if (!wantLabel) {
+        continue;
+      }
+      const baseSize = p === 4 ? 13 : p === 3 ? 10 : 7.8;
+      const fontSize = Math.max(4.5, Math.round(baseSize * zoomTextScale * 10) / 10);
+      let picked: LabelCandidate | null = null;
+
+      for (const cand of hub.placements) {
+        const box = estimateLabelBox(hub.x, hub.y, hub.label, fontSize, cand);
+        if (!placedBoxes.some((existing) => boxesOverlap(existing, box))) {
+          picked = cand;
+          placedBoxes.push(box);
+          break;
+        }
+      }
+      if (!picked && p === 4) {
+        picked = hub.placements[0]!;
+        placedBoxes.push(estimateLabelBox(hub.x, hub.y, hub.label, fontSize, picked));
+      }
+      if (picked) {
+        placements.set(hub.key, picked);
+        fontSizes.set(hub.key, fontSize);
+      }
+    }
+
+    return { sortedNodes: sorted, labelPlacementByKey: placements, fontSizeByKey: fontSizes };
+  }, [
+    alarmStationId,
+    currentStationId,
+    destSet,
+    hubNodes,
+    originSet,
+    routeStationSet,
+    showAllLabels,
+    zoomTextScale,
+  ]);
 
   return (
     <View style={styles.container} onLayout={viewport.onLayout}>
@@ -162,9 +194,9 @@ export function LineMap({
                 key={line.id}
                 points={line.points}
                 fill="none"
-                stroke={line.color}
-                strokeWidth={hasRoute ? 4 : 5.5}
-                strokeOpacity={hasRoute ? 0.25 : 0.9}
+                stroke={hasRoute ? mutedLineColor : line.color}
+                strokeWidth={hasRoute ? 3 : 4.2}
+                strokeOpacity={hasRoute ? 0.65 : 0.9}
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -184,8 +216,8 @@ export function LineMap({
                   x2={b.map.x}
                   y2={b.map.y}
                   stroke={palette.text}
-                  strokeWidth={4}
-                  strokeDasharray="6 5"
+                  strokeWidth={3.5}
+                  strokeDasharray="6 4"
                 />
               );
             })}
@@ -196,7 +228,7 @@ export function LineMap({
                   points={leg.points}
                   fill="none"
                   stroke={palette.bg}
-                  strokeWidth={13}
+                  strokeWidth={11}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -204,78 +236,95 @@ export function LineMap({
                   points={leg.points}
                   fill="none"
                   stroke={leg.color}
-                  strokeWidth={8.5}
+                  strokeWidth={6.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </G>
             ))}
 
-            {hubNodes.map((hub) => {
+            {sortedNodes.map((hub) => {
               const isOrigin = hub.stationIds.some((id) => originSet.has(id));
               const isDest = hub.stationIds.some((id) => destSet.has(id));
               const isAlarm = alarmStationId !== null && hub.stationIds.includes(alarmStationId);
               const isCurrent =
                 currentStationId !== null && hub.stationIds.includes(currentStationId);
               const onRoute = hub.stationIds.some((id) => routeStationSet.has(id));
-              const dimNode = hasRoute && !onRoute && !isOrigin && !isDest;
 
-              const radius = isOrigin || isDest || isCurrent ? 10 : hub.isInterchange ? 6.5 : 4;
+              const radius =
+                isOrigin || isDest || isCurrent
+                  ? 7.5
+                  : onRoute
+                    ? 4.6
+                    : hub.isInterchange
+                      ? 4.4
+                      : 2.8;
               const fill = isCurrent
                 ? palette.text
                 : isDest
                   ? palette.primary
                   : isOrigin
                     ? palette.success
-                    : hub.isInterchange
-                      ? palette.bgElevated
-                      : hub.color;
+                    : palette.bgElevated;
               const stroke = isAlarm
                 ? palette.danger
-                : isOrigin || isDest
+                : isOrigin || isDest || isCurrent
                   ? palette.text
-                  : hub.isInterchange
-                    ? palette.text
-                    : palette.bgElevated;
+                  : hasRoute && !onRoute
+                    ? mutedLineColor
+                    : hub.isInterchange
+                      ? palette.text
+                      : hub.color;
+              const strokeWidth = isAlarm
+                ? 3
+                : isOrigin || isDest || isCurrent
+                  ? 2.2
+                  : onRoute
+                    ? 2
+                    : 1.4;
 
-              const showLabel =
-                isOrigin ||
-                isDest ||
-                isAlarm ||
-                isCurrent ||
-                (showAllHubLabels && hub.isInterchange);
+              const labelPos = labelPlacementByKey.get(hub.key);
+              const fontSize = fontSizeByKey.get(hub.key) ?? 9;
 
               return (
-                <G key={hub.key} opacity={dimNode ? 0.3 : 1}>
+                <G key={hub.key}>
                   <Circle
                     cx={hub.x}
                     cy={hub.y}
                     r={radius}
                     fill={fill}
                     stroke={stroke}
-                    strokeWidth={
-                      isAlarm ? 3.5 : hub.isInterchange || isOrigin || isDest ? 2.5 : 1.2
-                    }
+                    strokeWidth={strokeWidth}
                   />
-                  {showLabel ? (
+                  {hub.isInterchange && !isOrigin && !isDest && !isCurrent ? (
+                    <Circle
+                      cx={hub.x}
+                      cy={hub.y}
+                      r={1.8}
+                      fill={hasRoute && !onRoute ? mutedLineColor : palette.text}
+                    />
+                  ) : null}
+                  {labelPos ? (
                     <G>
                       <SvgText
-                        x={hub.x + 12}
-                        y={hub.y + 4}
-                        fontSize={isOrigin || isDest || isCurrent ? 20 : 15}
-                        fontWeight="bold"
+                        x={hub.x + labelPos.dx}
+                        y={hub.y + labelPos.dy}
+                        fontSize={fontSize}
+                        fontWeight={isOrigin || isDest || isCurrent ? 'bold' : 'normal'}
+                        textAnchor={labelPos.anchor}
                         fill={palette.bg}
                         stroke={palette.bg}
-                        strokeWidth={4}
+                        strokeWidth={3.5}
                       >
                         {hub.label}
                       </SvgText>
                       <SvgText
-                        x={hub.x + 12}
-                        y={hub.y + 4}
-                        fontSize={isOrigin || isDest || isCurrent ? 20 : 15}
-                        fontWeight="bold"
-                        fill={palette.text}
+                        x={hub.x + labelPos.dx}
+                        y={hub.y + labelPos.dy}
+                        fontSize={fontSize}
+                        fontWeight={isOrigin || isDest || isCurrent ? 'bold' : 'normal'}
+                        textAnchor={labelPos.anchor}
+                        fill={hasRoute && !onRoute ? palette.textMuted : palette.text}
                       >
                         {hub.label}
                       </SvgText>

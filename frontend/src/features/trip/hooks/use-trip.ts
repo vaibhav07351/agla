@@ -6,7 +6,12 @@ import {
   type ScheduledAlarm,
 } from '@/features/alarm/services/timetable-alarm.service';
 import { DEFAULT_ALARM_SETTINGS, type AlarmSettings } from '@/features/alarm/types';
+import { matchRouteStopByGps } from '@/features/cities/services/location-match.service';
 import type { CityPack } from '@/features/cities/types';
+import {
+  getLocationPermission,
+  subscribeGpsFixes,
+} from '@/features/location/services/location.service';
 import { buildPlannedTrip, estimateStopIndexByTime } from '@/features/trip/services/trip.service';
 import { transitionTrip } from '@/features/trip/trip.machine';
 import type { TripState } from '@/features/trip/types';
@@ -14,6 +19,7 @@ import { AppError, toUserMessage } from '@/shared/errors/app-error';
 import { logger } from '@/shared/logging/logger';
 
 const PROGRESS_TICK_MS = 1_000;
+const GPS_STALE_MS = 45_000;
 
 export interface TripController {
   readonly state: TripState;
@@ -32,8 +38,8 @@ export interface TripController {
 }
 
 /**
- * Orchestrates the rider's trip lifecycle: route planning, timetable-based stop estimation,
- * and scheduling/cancelling the one-stop-early backup alarm.
+ * Orchestrates the rider's trip lifecycle: route planning, live GPS station tracking when
+ * above ground, timetable fallback underground, and one-stop-early alarm scheduling.
  */
 export function useTrip(): TripController {
   const [state, setState] = useState<TripState>({ status: 'idle' });
@@ -41,6 +47,7 @@ export function useTrip(): TripController {
   const [routeError, setRouteError] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const scheduledRef = useRef<ScheduledAlarm | null>(null);
+  const packRef = useRef<CityPack | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -69,6 +76,65 @@ export function useTrip(): TripController {
 
   useEffect(() => clearScheduledAlarm, [clearScheduledAlarm]);
 
+  // Live GPS tracking while trip is active (when permission is already granted).
+  useEffect(() => {
+    if (state.status !== 'active') {
+      return;
+    }
+    const pack = packRef.current;
+    if (!pack) {
+      return;
+    }
+
+    let cancelled = false;
+    let stopWatch: (() => void) | null = null;
+
+    void (async () => {
+      const perm = await getLocationPermission();
+      if (cancelled || perm !== 'granted') {
+        return;
+      }
+      const sub = await subscribeGpsFixes(
+        (fix) => {
+          if (cancelled) return;
+          setNowMs(Date.now());
+          setState((prev) => {
+            if (prev.status !== 'active') return prev;
+            const matched = matchRouteStopByGps(pack, prev.plan.route, prev.currentStopIndex, fix);
+            if (!matched) return prev;
+            const updated = transitionTrip(prev, {
+              type: 'estimate',
+              stopIndex: matched.stopIndex,
+              source: 'gps',
+              atMs: fix.timestampMs,
+            });
+            if (updated.status === 'active' && matched.stopIndex >= updated.plan.alarmStopIndex) {
+              clearScheduledAlarm();
+              return transitionTrip(updated, { type: 'alarm' });
+            }
+            return updated;
+          });
+        },
+        (err) => {
+          logger.warn('trip.hook', 'GPS watch interrupted; timetable backup active', {
+            code: err.code,
+          });
+        },
+      );
+      if (cancelled) {
+        sub.stop();
+      } else {
+        stopWatch = sub.stop;
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      stopWatch?.();
+    };
+  }, [clearScheduledAlarm, state.status]);
+
+  // Timetable tick: updates countdown and takes over if GPS drops underground (>45s).
   useEffect(() => {
     if (state.status !== 'active') {
       return;
@@ -76,11 +142,20 @@ export function useTrip(): TripController {
     const timer = setTimeout(() => {
       const currentNow = Date.now();
       setNowMs(currentNow);
+      const gpsRecent = state.lastGpsAtMs !== null && currentNow - state.lastGpsAtMs < GPS_STALE_MS;
+      if (gpsRecent) {
+        return;
+      }
       const nextStopIndex = estimateStopIndexByTime(state.plan, currentNow);
-      if (nextStopIndex > state.currentStopIndex) {
+      if (nextStopIndex > state.currentStopIndex || state.estimateSource !== 'timetable') {
         setState((prev) =>
           prev.status === 'active'
-            ? transitionTrip(prev, { type: 'estimate', stopIndex: nextStopIndex })
+            ? transitionTrip(prev, {
+                type: 'estimate',
+                stopIndex: nextStopIndex,
+                source: 'timetable',
+                atMs: currentNow,
+              })
             : prev,
         );
       }
@@ -99,6 +174,7 @@ export function useTrip(): TripController {
   const plan = useCallback(
     (pack: CityPack, originIds: readonly string[], destinationIds: readonly string[]): void => {
       clearScheduledAlarm();
+      packRef.current = pack;
       setNowMs(Date.now());
       try {
         const planned = buildPlannedTrip(pack, originIds, destinationIds, alarmSettings.leadStops);

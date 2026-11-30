@@ -127,19 +127,30 @@ export function TripSheet({
   }
 
   if (tripState.status === 'active' || tripState.status === 'alarming') {
-    const { plan, currentStopIndex } = tripState;
+    const { plan, currentStopIndex, estimateSource } = tripState;
     const currentStop = plan.route.stops[currentStopIndex]!;
     const nextStop = plan.route.stops[currentStopIndex + 1];
     const remainingSeconds = Math.max(0, Math.round((plan.arriveAtMs - nowMs) / 1000));
     const arriveClock = formatClockTime(new Date(plan.arriveAtMs).toISOString());
     const alarmClock = formatClockTime(new Date(plan.alarmAtMs).toISOString());
+    const isGpsLive = estimateSource === 'gps';
 
     return (
       <Card style={styles.sheet} tone="highlight">
         <TourTarget id="trip.status">
           <View style={styles.topRow}>
             <View style={styles.titleBlock}>
-              <Text style={styles.kicker}>{t('trip.estimatedStatus')}</Text>
+              <View style={styles.statusRow}>
+                <View
+                  style={[
+                    styles.statusDot,
+                    { backgroundColor: isGpsLive ? palette.live : palette.estimated },
+                  ]}
+                />
+                <Text style={[styles.kicker, isGpsLive ? styles.kickerLive : null]}>
+                  {isGpsLive ? t('trip.liveGpsStatus') : t('trip.estimatedStatus')}
+                </Text>
+              </View>
               <Text style={styles.heading} numberOfLines={1}>
                 {stationName(currentStop.stationId)}
               </Text>
@@ -211,12 +222,25 @@ const makeStyles = (c: Palette) =>
       flex: 1,
       gap: 2,
     },
+    statusRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    statusDot: {
+      width: 8,
+      height: 8,
+      borderRadius: radii.pill,
+    },
     kicker: {
       fontFamily: fonts.bodyBold,
       fontSize: typeScale.label,
       letterSpacing: 1,
       textTransform: 'uppercase',
       color: c.primaryText,
+    },
+    kickerLive: {
+      color: c.live,
     },
     heading: {
       fontFamily: fonts.display,

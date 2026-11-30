@@ -68,6 +68,7 @@ export const hi: Record<StringKey, string> = {
   'map.zoomIn': 'ज़ूम बढ़ाएँ',
   'map.zoomOut': 'ज़ूम घटाएँ',
   'map.reset': 'मैप रीसेट करें',
+  'map.locate': 'नज़दीकी मेट्रो स्टेशन खोजें',
   'map.from': 'कहाँ से',
   'map.to': 'कहाँ तक',
   'map.alarmDot': 'अलार्म',
@@ -95,6 +96,7 @@ export const hi: Record<StringKey, string> = {
   'trip.separateTicketCount': '{n} बदलाव (अलग टिकट)',
   'trip.start': 'यात्रा शुरू करें',
   'trip.estimatedStatus': 'अभी (समय-सारिणी अनुमान)',
+  'trip.liveGpsStatus': 'लाइव (GPS)',
   'trip.nextStop': 'अगला: {station}',
   'trip.arriveLabel': 'पहुँच {time}',
   'trip.minLeft': '{mins} मिनट बाकी',
@@ -107,4 +109,15 @@ export const hi: Record<StringKey, string> = {
   'alarm.nextIs': 'अगला स्टेशन {station} है',
   'alarm.nowAt': 'एक स्टेशन पहले · अभी {station}',
   'alarm.ack': 'मैं जाग गया',
+
+  'location.explainerTitle': 'अपना मेट्रो स्टेशन पहचानें',
+  'location.explainerBody':
+    'अगला आपके नज़दीकी स्टेशन को पहचानने और ज़मीन के ऊपर लाइव स्टेशन ट्रैक करने के लिए GPS का उपयोग करता है।',
+  'location.explainerPrivacy':
+    'आपकी लोकेशन केवल आपके फ़ोन पर रहती है और कभी लॉग या अपलोड नहीं होती। सुरंगों में यह अपने आप समय-सारिणी बैकअप पर चलती है।',
+  'location.allowCta': 'मेरी लोकेशन उपयोग करें',
+  'location.matchedToast': 'नज़दीकी स्टेशन: {station}',
+  'location.notFoundToast': '1.5 किमी के भीतर कोई दिल्ली NCR स्टेशन नहीं मिला',
+  'location.deniedToast': 'लोकेशन अनुमति बंद है। मैप या खोज से स्टेशन चुनें।',
+  'location.errorToast': 'अभी GPS सिग्नल नहीं मिल सका',
 };

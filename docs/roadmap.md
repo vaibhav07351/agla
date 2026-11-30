@@ -40,6 +40,7 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
 - [x] Trip sheet: "To Hauz Khas, Arrive 9:28, 13 stops"; alarm one stop early
 - [x] Timetable-only alarm (backup path of the real alarm); full engine comes in step 2
 - [x] Tours wired to the real targets (home.map, home.search, home.lang)
+- [x] GPS auto-boarding & live surface tracking (`features/location/` with `expo-location` + Web geolocation; underground fallback to timetable)
 
 ## Step 2: station engine (Kotlin) - needs the ride test data
 
@@ -47,7 +48,7 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
 - [ ] Android shell: foreground service (location type), sensors, tower ids, GPS, battery-friendly batching
 - [ ] Full-screen alarm over other apps and in earphones; exact backup alarm
 - [ ] OEM battery setup guide (Xiaomi, Vivo, Oppo, Realme, Samsung)
-- [ ] First Android dev build: verify network security config, no backups, permissions flow
+- [ ] First Android dev build: verify network security config, no backups, permissions flow *(network security config + `allowBackup="false"` + `expo-location` pre-prompt verified on local release APK `app-release.apk`; Kotlin engine dev build remains)*
 
 ## Step 3: sharing and the web viewer
 

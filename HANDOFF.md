@@ -7,16 +7,18 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 
 | | |
 |---|---|
-| Current step | Step 1 complete on `vimal/city-pack` (pending PR review); Step 2 next (station engine) |
-| Last green build | 2026-11-30: frontend tsc, lint, format, 94 tests (16 suites), audit:deps clean; backend vet, tests, govulncheck clean |
-| Blocked on | Ride test data (needed before step 2) |
+| Current step | Step 1 + GPS auto-location + local Android APK verified on `vimal/city-pack` (pending PR review); Step 2 next |
+| Last green build | 2026-12-01: frontend tsc, lint, format, 100 tests (18 suites), audit:deps, and Android `assembleRelease` APK clean; backend vet, tests, govulncheck clean |
+| Blocked on | Ride test data (needed before calibrating Step 2 Kotlin engine) |
 
 ## Who is doing what
 
 | Task | Owner | Status | Notes |
 |---|---|---|---|
-| City pack builder + Delhi NCR pack (step 1a) | Vimal | done (`vimal/city-pack`) | 19 lines, 335 stations, 90 directed interchanges; Zod schema + validator |
-| Line map screen + route planning + timetable alarm (step 1b) | Vimal / Vaibhav | done (`vimal/city-pack`) | SVG schematic map, EN/HI search, Dijkstra router, trip machine, timetable alarm |
+| City pack builder + Delhi NCR pack (step 1a) | Vimal | done (`vimal/city-pack`) | 19 lines, 335 stations, 90 directed interchanges; Zod schema + validator; octilinear `0/45/90` layout |
+| Line map screen + route planning + timetable alarm (step 1b) | Vimal | done (`vimal/city-pack`) | SVG octilinear map with 2D label collision filter, EN/HI search, Dijkstra router, trip machine, timetable alarm |
+| GPS auto-boarding & live surface tracking (`features/location/`) | Vimal | done (`vimal/city-pack`) | `expo-location` + Web geolocation adapter, pre-prompt explainer, `LIVE (GPS)` vs `ESTIMATED` fallback |
+| App icons/splash + local Android release APK | Vimal | done (`vimal/city-pack`) | `frontend/assets/` generated; `app-release.apk` (`arm64-v8a`, `armeabi-v7a`) built & manifest security verified |
 | Ride test recordings (Sensor Logger + Network Cell Info Lite) | Vaibhav | not started | Raw recordings are personal location data: do not commit them (CONTRIBUTING.md) |
 | EAS Update signing key | Vaibhav | not started | Only the owner holds the private key |
 | Hosting decision | Vaibhav | open | Recommended: its own VM, shared with no other app |
@@ -26,7 +28,7 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 Record the outcome in docs/decisions.md once decided.
 
 1. Hosting for the share API (separate VM recommended).
-2. Pack format sign-off between 1a and 1b (proposal in roadmap step 1a).
+2. Pack format sign-off between 1a and 1b (implemented on `vimal/city-pack`, pending PR review).
 
 ## Waiting on someone
 
@@ -35,6 +37,21 @@ Record the outcome in docs/decisions.md once decided.
 ## Session log
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
+
+### 2026-12-01, Vimal: octilinear map, GPS auto-location, and local Android release APK
+- Done: Upgraded `layout.mjs` to a `0/45/90` octilinear NCR transit grid and added 2D label collision
+  filtering + auto-framing in `LineMap.tsx` / `map-geometry.ts`. Added `features/location/`
+  (`expo-location` + Web `navigator.geolocation` adapter, EN/HI `LocationPermissionSheet`,
+  `location-match.service.ts` nearest-station & monotonic forward route matching, and `LIVE (GPS)`
+  vs `ESTIMATED` fallback in `trip.machine.ts` / `use-trip.ts` / `TripSheet.tsx`). Generated
+  `frontend/assets/` icons/splash, installed local Android SDK tools, and built `app-release.apk`
+  (`arm64-v8a`, `armeabi-v7a`) verifying `network_security_config.xml` and `allowBackup="false"`.
+- Verified: `tsc`, `eslint`, `prettier`, 100 Jest tests (18 suites), `audit:deps` passed; web UI
+  verified at `http://localhost:8083` (`0` console errors; live GPS spoofing not supported in built-in
+  webview); `assembleRelease` succeeded (`BUILD SUCCESSFUL`).
+- Next: Test `app-release.apk` on a physical Android phone, review & merge `vimal/city-pack`, plan
+  faster dev-client / incremental APK build workflow, then begin Step 2 (`docs-local/plans/step-2-station-engine/`).
+- Blockers: Ride test recordings needed before calibrating Step 2 Kotlin engine.
 
 ### 2026-11-30, Vimal: step 1a & 1b (city pack builder, map, Dijkstra router, timetable alarm)
 - Done: Step 1a pack contract + Zod validator (`frontend/src/features/cities/`), Delhi NCR builder

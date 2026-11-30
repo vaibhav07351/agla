@@ -78,7 +78,9 @@ frontend/src/
   features/
     cities/   types.ts (CityPack, Line, Station, Interchange) | city.repository.ts (load + Zod-validate pack)
               | route.service.ts (Dijkstra over station graph: weight = seconds + transfer penalty)
-    map/      components/LineMap.tsx (react-native-svg, precomputed schematic coords) | hooks
+              | location-match.service.ts (nearest station & monotonic forward GPS matching)
+    map/      components/LineMap.tsx (react-native-svg, octilinear schematic coords, 2D label filter) | hooks
+    location/ adapters/location.adapter.ts (Web geolocation + expo-location) | location.service.ts | LocationPermissionSheet.tsx
     trip/     trip.machine.ts (idle -> planned -> active -> alarming -> arrived | cancelled)
               | trip.service.ts | hooks/useTrip.ts | screens/
     engine/   engine.adapter.ts (typed wrapper over the native module; the only importer of it) | types.ts

@@ -23,12 +23,20 @@ describe('trip.machine', () => {
     if (state.status === 'active') {
       expect(state.plan.alarmStationId).toBe('dmrc-yellow:green-park');
       expect(state.plan.arriveAtMs).toBe(t0 + route.totalSeconds * 1000);
+      expect(state.estimateSource).toBe('timetable');
     }
 
-    state = transitionTrip(state, { type: 'estimate', stopIndex: 5 });
+    state = transitionTrip(state, {
+      type: 'estimate',
+      stopIndex: 5,
+      source: 'gps',
+      atMs: t0 + 300_000,
+    });
     expect(state.status).toBe('active');
     if (state.status === 'active') {
       expect(state.currentStopIndex).toBe(5);
+      expect(state.estimateSource).toBe('gps');
+      expect(state.lastGpsAtMs).toBe(t0 + 300_000);
     }
 
     state = transitionTrip(state, { type: 'alarm' });

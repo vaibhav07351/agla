@@ -73,6 +73,7 @@ export const en = {
   'map.zoomIn': 'Zoom in',
   'map.zoomOut': 'Zoom out',
   'map.reset': 'Reset map view',
+  'map.locate': 'Detect nearest metro station',
   'map.from': 'From',
   'map.to': 'To',
   'map.alarmDot': 'Alarm',
@@ -100,6 +101,7 @@ export const en = {
   'trip.separateTicketCount': '{n} transfer (separate ticket)',
   'trip.start': 'Start trip',
   'trip.estimatedStatus': 'Now (timetable estimate)',
+  'trip.liveGpsStatus': 'Live (GPS)',
   'trip.nextStop': 'Next: {station}',
   'trip.arriveLabel': 'Arrive {time}',
   'trip.minLeft': '{mins} min left',
@@ -112,6 +114,17 @@ export const en = {
   'alarm.nextIs': '{station} is next',
   'alarm.nowAt': 'One stop early · now at {station}',
   'alarm.ack': "I'm awake",
+
+  'location.explainerTitle': 'Detect your metro station',
+  'location.explainerBody':
+    'Agla uses your GPS to find your nearest boarding station and track elevated stops live without guessing.',
+  'location.explainerPrivacy':
+    'Your location stays on your phone and is never logged or uploaded. Underground stretches automatically switch to stop counting and timetable backup.',
+  'location.allowCta': 'Use my location',
+  'location.matchedToast': 'Nearest station: {station}',
+  'location.notFoundToast': 'No Delhi NCR station within 1.5 km',
+  'location.deniedToast': 'Location permission is off. Pick your station on the map or search.',
+  'location.errorToast': 'Could not read GPS right now',
 } as const;
 
 export type StringKey = keyof typeof en;

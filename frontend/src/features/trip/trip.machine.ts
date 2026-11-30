@@ -57,6 +57,8 @@ export function transitionTrip(state: TripState, event: TripEvent): TripState {
         status: 'active',
         plan: buildActivePlan(state.route, state.alarmStopIndex, event.startedAtMs),
         currentStopIndex: 0,
+        estimateSource: 'timetable',
+        lastGpsAtMs: null,
       };
     }
 
@@ -69,6 +71,8 @@ export function transitionTrip(state: TripState, event: TripEvent): TripState {
         status: 'active',
         plan: state.plan,
         currentStopIndex: Math.max(state.currentStopIndex, clamped),
+        estimateSource: event.source,
+        lastGpsAtMs: event.source === 'gps' ? event.atMs : state.lastGpsAtMs,
       };
     }
 
@@ -80,6 +84,8 @@ export function transitionTrip(state: TripState, event: TripEvent): TripState {
         status: 'alarming',
         plan: state.plan,
         currentStopIndex: Math.max(state.currentStopIndex, state.plan.alarmStopIndex),
+        estimateSource: state.estimateSource,
+        lastGpsAtMs: state.lastGpsAtMs,
       };
     }
 

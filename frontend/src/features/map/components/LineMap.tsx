@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import Svg, { Circle, G, Line as SvgLine, Polyline, Text as SvgText } from 'react-native-svg';
@@ -28,6 +28,8 @@ interface LineMapProps {
   readonly plannedRoute: PlannedRoute | null;
   readonly alarmStationId: string | null;
   readonly currentStationId: string | null;
+  readonly locating?: boolean;
+  readonly onLocatePress?: () => void;
   readonly onSelectHub: (hubStationIds: readonly string[]) => void;
 }
 
@@ -38,6 +40,8 @@ export function LineMap({
   plannedRoute,
   alarmStationId,
   currentStationId,
+  locating = false,
+  onLocatePress,
   onSelectHub,
 }: LineMapProps): ReactNode {
   const styles = useStyles(makeStyles);
@@ -338,6 +342,24 @@ export function LineMap({
       </GestureDetector>
 
       <View style={styles.controls}>
+        {onLocatePress ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('map.locate')}
+            disabled={locating}
+            onPress={() => {
+              haptic('tap');
+              onLocatePress();
+            }}
+            style={({ pressed }) => [styles.controlBtn, pressed && styles.pressed]}
+          >
+            {locating ? (
+              <ActivityIndicator size="small" color={palette.primary} />
+            ) : (
+              <Ionicons name="locate" size={20} color={palette.primaryText} />
+            )}
+          </Pressable>
+        ) : null}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('map.zoomIn')}

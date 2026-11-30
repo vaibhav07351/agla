@@ -1,10 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BrandLogo } from '@/features/brand/components/BrandLogo';
 import { useCityPack } from '@/features/cities/hooks/use-city-pack';
 import type { CityIndex, StationSearchHit } from '@/features/cities/types';
+import { LocationPermissionSheet } from '@/features/location/components/LocationPermissionSheet';
+import {
+  useCurrentLocation,
+  type LocateStatus,
+} from '@/features/location/hooks/use-current-location';
 import { LineMap } from '@/features/map/components/LineMap';
 import { StationSearchSheet, type PickRole } from '@/features/map/components/StationSearchSheet';
 import { TourTarget } from '@/features/tour/components/TourTarget';
@@ -17,6 +22,7 @@ import { useLanguage, useT } from '@/shared/i18n/LanguageProvider';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LanguagePill } from '@/shared/ui/LanguagePill';
 import { LoadingState } from '@/shared/ui/LoadingState';
+import { notify } from '@/shared/ui/notify';
 import { Screen } from '@/shared/ui/Screen';
 import { usePalette, useStyles } from '@/theme/ThemeProvider';
 import { TOUCH_TARGET, fonts, radii, spacing, typeScale, type Palette } from '@/theme/tokens';
@@ -27,11 +33,14 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
   const t = useT();
   const { lang } = useLanguage();
   const trip = useTrip();
+  const location = useCurrentLocation();
 
   const [originIds, setOriginIds] = useState<readonly string[]>([]);
   const [destinationIds, setDestinationIds] = useState<readonly string[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchRole, setSearchRole] = useState<PickRole>('origin');
+  const autoLocatedRef = useRef(false);
+  const explicitLocateRef = useRef(false);
 
   useFirstRunTour(true, false);
 
@@ -43,6 +52,77 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
     },
     [index.pack.stations, lang],
   );
+
+  // If location permission was already granted previously, fill From silently on open.
+  useEffect(() => {
+    if (autoLocatedRef.current) {
+      return;
+    }
+    autoLocatedRef.current = true;
+    void location.tryAutoLocate(index).then((found) => {
+      if (found) {
+        setOriginIds((prev) => (prev.length === 0 ? found.hubStationIds : prev));
+      }
+    });
+  }, [index, location]);
+
+  const applyLocatedOrigin = useCallback(
+    (hubStationIds: readonly string[], matchedId: string): void => {
+      setOriginIds(hubStationIds);
+      const name = index.pack.stations[matchedId]?.name[lang] ?? matchedId;
+      notify.success(t('location.matchedToast', { station: name }));
+      if (destinationIds.length > 0) {
+        trip.plan(index.pack, hubStationIds, destinationIds);
+      }
+    },
+    [destinationIds, index.pack, lang, t, trip],
+  );
+
+  const reportLocateOutcome = useCallback(
+    (status: LocateStatus, foundStationId: string | null): void => {
+      if (foundStationId) return;
+      if (status === 'not-found') {
+        notify.info(t('location.notFoundToast'));
+      } else if (status === 'denied') {
+        notify.info(t('location.deniedToast'));
+      } else if (status === 'error') {
+        notify.error(t('location.errorToast'));
+      }
+    },
+    [t],
+  );
+
+  const handleLocatePress = useCallback((): void => {
+    if (trip.state.status === 'active' || trip.state.status === 'alarming') {
+      return;
+    }
+    explicitLocateRef.current = true;
+    void location.locateStation(index).then((found) => {
+      if (found) {
+        applyLocatedOrigin(found.hubStationIds, found.stationId);
+      }
+    });
+  }, [applyLocatedOrigin, index, location, trip.state.status]);
+
+  const handleConfirmLocation = useCallback((): void => {
+    explicitLocateRef.current = true;
+    void location.confirmPermissionAndLocate(index).then((found) => {
+      if (found) {
+        applyLocatedOrigin(found.hubStationIds, found.stationId);
+      }
+    });
+  }, [applyLocatedOrigin, index, location]);
+
+  const prevStatusRef = useRef(location.status);
+  useEffect(() => {
+    if (prevStatusRef.current === 'locating' && location.status !== 'locating') {
+      if (explicitLocateRef.current) {
+        explicitLocateRef.current = false;
+        reportLocateOutcome(location.status, location.match?.stationId ?? null);
+      }
+    }
+    prevStatusRef.current = location.status;
+  }, [location.match?.stationId, location.status, reportLocateOutcome]);
 
   const openSearch = useCallback((role: PickRole): void => {
     haptic('tap');
@@ -186,6 +266,8 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
           plannedRoute={activeRoute}
           alarmStationId={alarmStationId}
           currentStationId={currentStationId}
+          locating={location.status === 'locating'}
+          onLocatePress={isTripLocked ? undefined : handleLocatePress}
           onSelectHub={handleMapSelect}
         />
       </TourTarget>
@@ -213,6 +295,12 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
         onChangeRole={setSearchRole}
         onPick={handleSearchPick}
         onClose={() => setSearchOpen(false)}
+      />
+
+      <LocationPermissionSheet
+        visible={location.explainerVisible}
+        onContinue={handleConfirmLocation}
+        onCancel={location.dismissExplainer}
       />
 
       <AlarmOverlay

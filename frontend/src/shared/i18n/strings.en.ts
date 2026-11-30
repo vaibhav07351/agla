@@ -66,6 +66,52 @@ export const en = {
   'tour.trip.share.title': 'Share your trip',
   'tour.trip.share.body':
     'Send a link to whoever is waiting. They see your station, no app needed.',
+
+  'pack.errorTitle': 'Could not load metro map',
+  'pack.errorBody': 'The Delhi NCR station pack could not be verified. Try loading again.',
+
+  'map.zoomIn': 'Zoom in',
+  'map.zoomOut': 'Zoom out',
+  'map.reset': 'Reset map view',
+  'map.from': 'From',
+  'map.to': 'To',
+  'map.alarmDot': 'Alarm',
+
+  'home.pickOrigin': 'Pick boarding stop',
+  'home.pickDestination': 'Pick destination',
+  'home.searchPrompt': 'Search station (EN / हिंदी)',
+  'home.tapPrompt': 'Tap a station on the map or search above',
+  'home.fromPrefix': 'From',
+  'home.toPrefix': 'To',
+
+  'search.title': 'Choose station',
+  'search.tabFrom': 'From',
+  'search.tabTo': 'To',
+  'search.label': 'Station or line name',
+  'search.placeholder': 'e.g. Hauz Khas or हौज़ खास',
+  'search.noResults': 'No matching stations found',
+
+  'trip.toStation': 'To {station}',
+  'trip.fromStation': 'From {station}',
+  'trip.swapA11y': 'Swap origin and destination',
+  'trip.summaryLine': 'Arrive {time} · {mins} min · {stops} stops',
+  'trip.alarmEarlyChip': 'Alarm 1 stop early: {station} ({time})',
+  'trip.sameTicketCount': '{n} transfer (same ticket)',
+  'trip.separateTicketCount': '{n} transfer (separate ticket)',
+  'trip.start': 'Start trip',
+  'trip.estimatedStatus': 'Now (timetable estimate)',
+  'trip.nextStop': 'Next: {station}',
+  'trip.arriveLabel': 'Arrive {time}',
+  'trip.minLeft': '{mins} min left',
+  'trip.alarmLabel': 'Wake-up alarm',
+  'trip.end': 'End trip',
+  'trip.arrivedTitle': 'You reached {station}',
+  'trip.newTrip': 'Plan another trip',
+
+  'alarm.wakeUp': 'Wake up!',
+  'alarm.nextIs': '{station} is next',
+  'alarm.nowAt': 'One stop early · now at {station}',
+  'alarm.ack': "I'm awake",
 } as const;
 
 export type StringKey = keyof typeof en;

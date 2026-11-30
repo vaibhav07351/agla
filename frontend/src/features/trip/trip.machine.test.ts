@@ -1,0 +1,54 @@
+import { describe, expect, it } from '@jest/globals';
+
+import { getDelhiNcrIndex } from '@/features/cities/services/city.service';
+import { planRoute } from '@/features/cities/services/route.service';
+import { transitionTrip } from '@/features/trip/trip.machine';
+import type { TripState } from '@/features/trip/types';
+import { AppError } from '@/shared/errors/app-error';
+
+describe('trip.machine', () => {
+  const { pack } = getDelhiNcrIndex();
+  const route = planRoute(pack, 'dmrc-yellow:kashmere-gate', 'dmrc-yellow:hauz-khas');
+  const alarmStopIndex = route.stops.length - 2; // Green Park (1 stop early)
+
+  it('walks through the happy path idle -> planned -> active -> alarming -> arrived', () => {
+    const t0 = 1_700_000_000_000;
+    let state: TripState = { status: 'idle' };
+
+    state = transitionTrip(state, { type: 'plan', route, alarmStopIndex });
+    expect(state.status).toBe('planned');
+
+    state = transitionTrip(state, { type: 'start', startedAtMs: t0 });
+    expect(state.status).toBe('active');
+    if (state.status === 'active') {
+      expect(state.plan.alarmStationId).toBe('dmrc-yellow:green-park');
+      expect(state.plan.arriveAtMs).toBe(t0 + route.totalSeconds * 1000);
+    }
+
+    state = transitionTrip(state, { type: 'estimate', stopIndex: 5 });
+    expect(state.status).toBe('active');
+    if (state.status === 'active') {
+      expect(state.currentStopIndex).toBe(5);
+    }
+
+    state = transitionTrip(state, { type: 'alarm' });
+    expect(state.status).toBe('alarming');
+
+    state = transitionTrip(state, { type: 'ack' });
+    expect(state.status).toBe('arrived');
+  });
+
+  it('allows cancelling a planned or active trip', () => {
+    let state: TripState = { status: 'idle' };
+    state = transitionTrip(state, { type: 'plan', route, alarmStopIndex });
+    state = transitionTrip(state, { type: 'cancel' });
+    expect(state.status).toBe('cancelled');
+  });
+
+  it('throws a typed AppError on illegal transitions', () => {
+    const idle: TripState = { status: 'idle' };
+    expect(() => transitionTrip(idle, { type: 'start', startedAtMs: 0 })).toThrow(AppError);
+    expect(() => transitionTrip(idle, { type: 'alarm' })).toThrow(AppError);
+    expect(() => transitionTrip(idle, { type: 'ack' })).toThrow(AppError);
+  });
+});

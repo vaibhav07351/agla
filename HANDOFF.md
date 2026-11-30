@@ -7,16 +7,16 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 
 | | |
 |---|---|
-| Current step | Step 1: city pack + line map + timetable alarm (see docs/roadmap.md) |
-| Last green build | 2026-11-30: frontend tsc, lint, format, 64 tests; backend vet, tests, govulncheck clean |
-| Blocked on | Ride test data (needed before step 2, not step 1) |
+| Current step | Step 1 complete on `vimal/city-pack` (pending PR review); Step 2 next (station engine) |
+| Last green build | 2026-11-30: frontend tsc, lint, format, 94 tests (16 suites), audit:deps clean; backend vet, tests, govulncheck clean |
+| Blocked on | Ride test data (needed before step 2) |
 
 ## Who is doing what
 
 | Task | Owner | Status | Notes |
 |---|---|---|---|
-| City pack builder + Delhi NCR pack (step 1a) | Vimal (proposed) | not started | Data-heavy, independent of the UI; see roadmap step 1a |
-| Line map screen + route planning + timetable alarm (step 1b) | Vaibhav (proposed) | not started | Needs the pack format from 1a; agree the types first |
+| City pack builder + Delhi NCR pack (step 1a) | Vimal | done (`vimal/city-pack`) | 19 lines, 335 stations, 90 directed interchanges; Zod schema + validator |
+| Line map screen + route planning + timetable alarm (step 1b) | Vimal / Vaibhav | done (`vimal/city-pack`) | SVG schematic map, EN/HI search, Dijkstra router, trip machine, timetable alarm |
 | Ride test recordings (Sensor Logger + Network Cell Info Lite) | Vaibhav | not started | Raw recordings are personal location data: do not commit them (CONTRIBUTING.md) |
 | EAS Update signing key | Vaibhav | not started | Only the owner holds the private key |
 | Hosting decision | Vaibhav | open | Recommended: its own VM, shared with no other app |
@@ -35,6 +35,18 @@ Record the outcome in docs/decisions.md once decided.
 ## Session log
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
+
+### 2026-11-30, Vimal: step 1a & 1b (city pack builder, map, Dijkstra router, timetable alarm)
+- Done: Step 1a pack contract + Zod validator (`frontend/src/features/cities/`), Delhi NCR builder
+  & validator (`frontend/scripts/build-cities/`, 19 lines, 335 stations across DMRC + 2025/2026
+  extensions, Rapid Metro, Aqua Line, Namo Bharat, Meerut Metro). Step 1b map-first `HomeScreen`,
+  SVG `LineMap`, EN/HI `StationSearchSheet`, Dijkstra `route.service.ts`, `trip.machine.ts`,
+  `TripSheet`, `AlarmOverlay`, `scheduleTimetableAlarm`, EN/HI strings, and `TourTarget`s.
+  All 94 frontend tests (16 suites), `tsc`, `eslint`, `prettier`, and `audit:deps` pass; web UI
+  verified at `http://localhost:8083` in EN and HI.
+- Next: PR review & merge of `vimal/city-pack`; then Step 2 (Kotlin station engine) once ride
+  recordings are available.
+- Blockers: Ride test recordings needed before Step 2.
 
 ### 2026-11-30, Vaibhav (with Claude): coding standards and enforced boundaries
 - Done: `docs/engineering-standards.md` (design flow, SOLID-style principles with examples from our

@@ -1,0 +1,12 @@
+{
+  "$comment": "Known high/critical advisories accepted for a limited time. Every entry needs a reason, the control that limits the risk, and an expiry date; the audit gate fails once it expires. Review at each Expo SDK upgrade.",
+  "advisories": [
+    {
+      "id": "GHSA-qr28-fpjm-wq7f",
+      "package": "decode-uri-component",
+      "reason": "Transitive via expo-router 57 -> query-string 7. Patched only in an ESM-only release that query-string 7 cannot load; upstream fix ships with expo-router 58 (Expo SDK 58).",
+      "control": "src/app/+native-intent.tsx allowlists every incoming link path and drops query strings, so crafted percent-encoding never reaches query-string. No other untrusted URL is parsed by the router.",
+      "expires": "2027-03-31"
+    }
+  ]
+}

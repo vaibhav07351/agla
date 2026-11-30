@@ -1,0 +1,132 @@
+# Agla - security design and VAPT readiness
+
+Goal: the app and API should pass an external penetration test (VAPT) without rework, because every
+control below is built in from the first commit and checked automatically.
+Standards used as the checklist: OWASP MASVS v2 (mobile), OWASP ASVS 5.0 level 2 (API and web viewer),
+OWASP API Security Top 10 (2023). Each control lists the check that proves it.
+
+## 1. What we protect (assets)
+
+| Asset | Why it matters |
+|---|---|
+| A rider's live position (station) | Location of a person in real time: stalking risk. |
+| Write token of a trip | Whoever holds it can fake someone's position. |
+| View link | Whoever holds it can follow the rider until the trip ends. |
+| App update channel (OTA) | Control of it means running code on every phone. |
+| Server, database, secrets | Full compromise of all of the above. |
+
+## 2. Threat model (STRIDE)
+
+| Threat | Example | Control (section) |
+|---|---|---|
+| Spoofing | Attacker posts fake status to a trip | Write token, hashed, constant-time compare (3.1) |
+| Tampering | Modified APK or OTA bundle | Release signing, Play App Signing, EAS Update code signing (3.6) |
+| Repudiation | Abuse with no trace | Request ids, structured access logs without tokens (3.8) |
+| Information disclosure | Guessing view links; link leaking via Referer; logs with tokens | 256-bit tokens, `Referrer-Policy: no-referrer`, log redaction, expiry (3.1, 3.4, 3.8) |
+| Denial of service | Flooding trip creation or viewer polling | Rate limits, body limits, timeouts, cache (3.5) |
+| Elevation of privilege | SQL injection, SSRF, path traversal | Parameterised queries, no outbound fetch from user input, strict routing (3.2) |
+
+## 3. Controls
+
+### 3.1 Tokens and access (ASVS V6/V7/V8, API1, API2)
+- Write and view tokens: 32 bytes from a CSPRNG (`crypto/rand`), base64url. Stored only as SHA-256 hashes.
+- Comparison with `subtle.ConstantTimeCompare`.
+- Every request is authorised on the object: the token must match that exact trip (no IDOR).
+- Trips expire at arrival or after 3 h (hard cap); expired trips return 404, purged 24 h later.
+- The view token gives read access to one trip only; no listing endpoints exist.
+- The rider can end sharing at any time (`DELETE`), which works immediately.
+
+### 3.2 Input and output (ASVS V1/V2, API3, API6, API8)
+- JSON decoding with `DisallowUnknownFields`, max body 4 KB, strict types and ranges.
+- Station ids, route and alarm index validated against the embedded city pack; never trusted.
+- `displayName`: max 30 characters, Unicode letters/spaces only, stored and rendered as text.
+- All SQL through pgx with parameters; no string-built queries (lint rule + review).
+- Viewer page renders with `textContent` only; no `innerHTML` with data.
+- No endpoint fetches a URL supplied by a client (no SSRF surface).
+
+### 3.3 Transport (MASVS-NETWORK, ASVS V12)
+- TLS 1.2+ only via Caddy; HSTS `max-age=31536000; includeSubDomains`; target SSL Labs A+.
+- Android `networkSecurityConfig`: cleartext disabled, only system CAs, no user-installed CAs.
+- Certificate pinning: not in v1 (risk of locking users out on cert rotation outweighs the gain for
+  station-level data). Revisit with backup pins if threat level rises.
+
+### 3.4 Web viewer and HTTP headers (ASVS V3/V14)
+- `Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
+  connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+- `Referrer-Policy: no-referrer` (the link is a secret), `X-Content-Type-Options: nosniff`,
+  `Permissions-Policy` denying camera/mic/geolocation, `Cross-Origin-Opener-Policy: same-origin`,
+  `Cache-Control: no-store` on API responses.
+- CORS: none needed (viewer is same-origin); API rejects cross-origin browser calls by default.
+- `robots.txt` disallows `/t/` and the page sends `X-Robots-Tag: noindex`.
+
+### 3.5 Abuse and availability (API4, API6)
+- Rate limits: trip creation 10/hour per install id and 30/hour per IP; status updates 1 per 3 s per
+  trip; viewer reads 30/min per IP. 429 with `Retry-After`.
+- Server timeouts: `ReadHeaderTimeout` 5 s, `ReadTimeout` 10 s, `WriteTimeout` 10 s, `IdleTimeout` 60 s;
+  `MaxHeaderBytes` 8 KB.
+- Viewer cache (5 s) and ETags keep polling off the database.
+- v2 option: Play Integrity check on trip creation if abuse appears.
+
+### 3.6 Mobile app (MASVS-STORAGE, -PLATFORM, -RESILIENCE, -CODE)
+- Tokens in `expo-secure-store` (Android Keystore). Nothing sensitive in AsyncStorage or logs.
+- `android:allowBackup="false"`; no data in external storage.
+- Only the needed permissions, each explained in-app before the system prompt.
+- Foreground service, receivers and activities `exported="false"` unless they must be public;
+  deep links only via verified App Links (`autoVerify`), parameters validated.
+- No WebView. No dynamic code loading other than signed EAS Updates.
+- Release builds: R8 minify + resource shrink, `debuggable=false`, Hermes bytecode.
+- EAS Update **code signing** on (updates without a valid signature are rejected by the app).
+- Play App Signing; upload key kept out of the repo.
+
+### 3.7 Secrets and supply chain
+- Secrets only in environment variables / EAS secrets; placeholders in `.env.example`.
+- `gitleaks` in pre-commit and CI; the build fails on any finding.
+- Lockfiles committed; `npm audit --omit=dev`, `osv-scanner`, `govulncheck` in CI; Renovate for updates.
+- GitHub Actions pinned to commit SHAs, `permissions: read-all` by default.
+- Docker image: distroless or Alpine, non-root user, read-only root filesystem; `trivy` scan in CI.
+
+### 3.8 Logging and privacy (MASVS-PRIVACY, DPDP Act 2023)
+- Structured logs with request id; tokens, view links and IPs-with-station are never logged together.
+- Log redaction helper with a unit test that fails if a token pattern reaches the output.
+- Data stored: route station ids, latest status, optional first name. Nothing else; no accounts.
+- Retention: deleted 24 h after a trip ends. Server logs kept 14 days.
+- Privacy policy and Play Data safety form written from this list; in-app notice before first share.
+
+### 3.9 Server and hosting
+- VM: SSH keys only, no root login, firewall allows 443 (and 22 from admin IP only), unattended security
+  updates. Postgres not exposed publicly; app uses a least-privilege DB role (no DDL at runtime).
+- Encrypted backups; restore tested once before launch.
+
+## 4. Automated security testing (runs in CI from day one)
+
+| Layer | Tool | Fails the build when |
+|---|---|---|
+| Secrets | gitleaks | any secret found |
+| Go code | gosec, govulncheck, go vet | high finding or known vuln |
+| TS code | eslint-plugin-security, tsc strict | error |
+| Dependencies | npm audit, osv-scanner | high or critical |
+| Container | trivy | high or critical |
+| API (staging) | OWASP ZAP baseline + API scan against the OpenAPI file | medium or above |
+| APK | MobSF static scan of the release APK | high finding |
+| Headers / TLS | securityheaders check, testssl.sh | below A / weak cipher |
+
+**Accepted findings** live in `frontend/security/audit-allowlist.json`: each one has a reason, the
+control that limits it, and an expiry date after which the gate fails again
+(`frontend/scripts/audit-gate.mjs`). Current entry: GHSA-qr28-fpjm-wq7f (decode-uri-component via
+expo-router 57), limited by the incoming-link guard (`shared/navigation/link-guard.ts`), which drops
+query strings and unknown paths before the router parses a link. Remove it at the Expo SDK 58 upgrade.
+
+**Go toolchain:** `go.mod` requires Go 1.27.4 (fixes 11 standard-library advisories found on
+2026-11-30); the Docker build image is pinned to the same version.
+
+Unit tests that guard security behaviour: token hashing and constant-time compare, IDOR (token of
+trip A on trip B returns 404), stale `seq` rejected, oversized and unknown-field bodies rejected,
+expired trip returns 404, log redaction.
+
+## 5. Pen-test readiness pack (kept current)
+
+- `docs/architecture.md` + this file (scope, data flows, threat model).
+- `backend/api/openapi.yaml` (every endpoint, every field, error codes).
+- A staging environment and test build with a test-only API key list.
+- Latest CI reports from section 4.
+- Optional later: App Defense Alliance MASA assessment (independent security review badge on Google Play).

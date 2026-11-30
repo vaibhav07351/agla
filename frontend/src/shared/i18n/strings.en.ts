@@ -1,0 +1,71 @@
+/**
+ * English strings. The key list here is the contract: strings.hi.ts must have every key
+ * (the compiler enforces it). Placeholders use {name} and are filled by translate().
+ */
+export const en = {
+  'app.name': 'Agla',
+  'app.tagline': "Sleep. We'll wake you one stop early.",
+  'lang.switch': 'हिंदी',
+  'lang.switchA11y': 'Switch to Hindi',
+
+  'update.title': 'Update required',
+  'update.body':
+    'This version of Agla is too old. Update from the Play Store to keep your alarms working.',
+  'update.cta': 'Open Play Store',
+  'update.openFailed': 'Could not open the Play Store',
+
+  'common.retry': 'Retry',
+  'common.loading': 'Loading',
+  'common.error': 'Something went wrong',
+  'common.done': 'Done',
+  'common.cancel': 'Cancel',
+
+  'welcome.skipA11y': 'Skip the introduction',
+  'welcome.skip': 'Skip',
+  'welcome.goTo': 'Go to slide {n}',
+  'welcome.back': 'Back',
+  'welcome.next': 'Next',
+  'welcome.showMe': 'Show me around',
+  'welcome.1.eyebrow': 'Welcome to Agla',
+  'welcome.1.title': 'Never miss your metro stop',
+  'welcome.1.body': "Sleep, scroll or read. We'll wake you one stop before yours.",
+  'welcome.2.eyebrow': 'Step 1',
+  'welcome.2.title': 'Tap your stop on the map',
+  'welcome.2.body':
+    'Every Delhi NCR line: Metro, Rapid Metro, Aqua Line, Namo Bharat and Meerut Metro.',
+  'welcome.3.eyebrow': 'Step 2',
+  'welcome.3.title': 'Works underground',
+  'welcome.3.body': 'No signal? Your phone counts the stops, so the alarm still rings on time.',
+  'welcome.4.eyebrow': 'Step 3',
+  'welcome.4.title': 'Let them know where you are',
+  'welcome.4.body': 'Share a link. Whoever is waiting sees your station until you arrive.',
+
+  'tour.skip': 'Skip',
+  'tour.notNow': 'Not now',
+  'tour.next': 'Next',
+  'tour.done': 'Done',
+  'tour.stepOf': 'Step {n} of {total}',
+  'tour.previousA11y': 'Previous tip',
+  'tour.nextA11y': '{title}. Next tip',
+  'tour.whatsNew.title': 'New: a quick tour',
+  'tour.whatsNew.body':
+    'Take 30 seconds to see where everything lives. Replay it anytime from Settings.',
+  'tour.whatsNew.cta': 'Show me around',
+  'tour.home.map.title': 'Your metro map',
+  'tour.home.map.body': 'Your train is the dark marker. Tap the station where you want to get off.',
+  'tour.home.search.title': 'Or search a station',
+  'tour.home.search.body': 'Type a name in English or Hindi.',
+  'tour.home.lang.title': 'English or Hindi',
+  'tour.home.lang.body': 'This button switches the whole app, on every screen.',
+  'tour.home.cta': "Let's go",
+  'tour.trip.status.title': 'Where you are',
+  'tour.trip.status.body':
+    'Works underground too. "Estimated" means no signal, so we are counting stops.',
+  'tour.trip.alarm.title': 'Your alarm',
+  'tour.trip.alarm.body': 'It rings one stop early, even over videos and in your earphones.',
+  'tour.trip.share.title': 'Share your trip',
+  'tour.trip.share.body':
+    'Send a link to whoever is waiting. They see your station, no app needed.',
+} as const;
+
+export type StringKey = keyof typeof en;

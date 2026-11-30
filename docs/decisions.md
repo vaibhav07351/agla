@@ -1,0 +1,17 @@
+# Decision log
+
+One line per decision so nobody re-argues a settled question. Newest on top.
+Change a decision by adding a new row that replaces it, never by editing the old one.
+
+| Date | Decision | Why | Decided by |
+|---|---|---|---|
+| 2026-11-30 | Dependency exceptions only via frontend/security/audit-allowlist.json with reason, control, expiry | Keeps the security gate strict without blocking on unfixable upstream issues | Vaibhav |
+| 2026-11-30 | Go 1.27.4 minimum | Fixes 11 standard-library advisories that our code reaches | Vaibhav |
+| 2026-11-30 | Security-first and design-first: docs/architecture.md and docs/security.md are the source of truth | Built to pass a pen test (VAPT) without rework | Vaibhav |
+| 2026-11-30 | In-house typed i18n (EN + HI), no i18n library | Two languages, compile-time completeness, no extra dependency | Vaibhav |
+| 2026-11-30 | Capability links instead of accounts in v1 | Nothing to log in to; tokens hashed, expire with the trip | Vaibhav |
+| 2026-11-30 | Station engine in Kotlin (pure core + Android shell) | Must keep running while the app is in the background | Vaibhav |
+| 2026-11-30 | Viewer uses the schematic line map, street map is v2 | Street maps need paid or offline map tiles | Vaibhav |
+| 2026-11-30 | Stack: Expo SDK 57 + Go + PostgreSQL | Proven in production by the team; one typed language per side; small, fast server | Vaibhav |
+| 2026-11-30 | v1 scope: Delhi NCR incl. Rapid Metro, Aqua Line, Namo Bharat, Meerut Metro; Android only | Real trips cross operators; Android can read tower ids | Vaibhav |
+| 2026-11-30 | Name: Agla (backup: Utro) | Every NCR announcement starts with "Agla station"; no app conflict found | Vaibhav |

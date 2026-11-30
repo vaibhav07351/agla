@@ -7,8 +7,10 @@ Welcome. This page gets you from zero to a green build, and explains how we work
 1. `HANDOFF.md` - what is happening now, who owns what, the session log.
 2. `docs/roadmap.md` - the build steps and what v1 is.
 3. `docs/architecture.md` - system design and code structure (where everything goes).
-4. `docs/security.md` - threat model and the rules every change must follow.
-5. `CLAUDE.md` - conventions (also read automatically by Claude Code).
+4. `docs/engineering-standards.md` - how we design and write code: principles, patterns, layer
+   rules (enforced by lint and tests), and the short LLD to write before a new feature.
+5. `docs/security.md` - threat model and the rules every change must follow.
+6. `CLAUDE.md` - conventions (also read automatically by Claude Code).
 
 ## Setup
 
@@ -52,7 +54,10 @@ You do not need any secrets to build or test. `frontend/.env.example` lists the 
 
 ## Rules that CI or review will hold you to
 
-- Code goes in the layer and module described in `docs/architecture.md`.
+- Code goes in the layer and module described in `docs/architecture.md`, following
+  `docs/engineering-standards.md`; layer boundaries are checked by lint and an architecture test.
+- New feature, module, endpoint or data shape: the short LLD (engineering-standards.md section 7)
+  goes in the PR description and is agreed before the code.
 - Every user-visible string goes through i18n with both English and Hindi.
 - Every API answer is parsed with a zod schema; every server input is validated and size-limited.
 - No secrets, tokens or personal data in code, logs, tests, fixtures or commits.

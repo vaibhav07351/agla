@@ -5,7 +5,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-import { placeTooltip, spotlightRect, TOOLTIP_GAP } from '@/features/tour/services/tour-layout';
+import { placeTooltip, spotlightRect, TOOLTIP_GAP } from '@/features/tour/utils/tour-layout';
 import { TOUR_SCRIPTS, tourChain } from '@/features/tour/services/tour-scripts';
 import {
   decideFirstRun,

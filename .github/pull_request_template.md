@@ -8,7 +8,8 @@
 
 ## Checklist
 
-- [ ] Code sits in the right layer and module (docs/architecture.md); docs updated if structure changed
+- [ ] New feature, module, endpoint or data shape: LLD written above and agreed (docs/engineering-standards.md section 7)
+- [ ] Code sits in the right layer and module (docs/architecture.md, docs/engineering-standards.md); docs updated if structure changed
 - [ ] Security: new attack surface named and controlled (docs/security.md); doc updated if the threat model changed
 - [ ] No secrets, tokens or personal data in code, logs, tests or fixtures
 - [ ] Every new user-visible string has English and Hindi

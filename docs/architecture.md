@@ -3,6 +3,7 @@
 Status: v1 design, 2026-11-30. Scope: Android app + share backend for Delhi NCR rail
 (DMRC incl. Airport Express, Rapid Metro, Noida Aqua Line, Namo Bharat, Meerut Metro).
 Security design lives in `docs/security.md`; every component below must meet it.
+How to design and code within this structure: `docs/engineering-standards.md`.
 
 ## 1. Requirements that shape the design
 

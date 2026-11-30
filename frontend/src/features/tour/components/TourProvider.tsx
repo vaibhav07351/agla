@@ -8,7 +8,7 @@ import {
   type TourController,
   type TourTargetHandle,
 } from '@/features/tour/hooks/use-tour';
-import { spotlightRect } from '@/features/tour/services/tour-layout';
+import { spotlightRect } from '@/features/tour/utils/tour-layout';
 import { TOUR_SCRIPTS } from '@/features/tour/services/tour-scripts';
 import * as tourService from '@/features/tour/services/tour.service';
 import type { TourId, TourRect, TourStep, TourTargetId } from '@/features/tour/types/tour.types';

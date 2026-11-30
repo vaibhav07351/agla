@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { EDGE_MARGIN, placeTooltip } from '@/features/tour/services/tour-layout';
+import { EDGE_MARGIN, placeTooltip } from '@/features/tour/utils/tour-layout';
 import type { TourRect, TourStep } from '@/features/tour/types/tour.types';
 import { useT } from '@/shared/i18n/LanguageProvider';
 import { usePalette, useStyles } from '@/theme/ThemeProvider';

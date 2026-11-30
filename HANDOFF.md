@@ -36,6 +36,14 @@ Record the outcome in docs/decisions.md once decided.
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
 
+### 2026-11-30, Vaibhav (with Claude): coding standards and enforced boundaries
+- Done: `docs/engineering-standards.md` (design flow, SOLID-style principles with examples from our
+  code, allowed patterns, layer import rules, coding style, feature LLD template). Boundaries now
+  enforced: ESLint `no-restricted-imports` generated per feature (frontend/eslint.config.js) and
+  `backend/internal/app/architecture_test.go`. Refactors to comply: update gate logic moved to
+  `features/update/hooks/use-update-required.ts`; tour layout maths moved to `features/tour/utils/`.
+- Next: step 1 starts with the 1a/1b pack-format LLD (template section 7).
+
 ### 2026-11-30, Vaibhav (with Claude): repo made self-contained for a second contributor
 - Done: handoff set (this file, CONTRIBUTING.md, docs/roadmap.md, docs/decisions.md, PR template,
   README). Removed every reference to tools and projects outside this repo from docs, CLAUDE.md

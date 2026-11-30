@@ -5,6 +5,8 @@ Change a decision by adding a new row that replaces it, never by editing the old
 
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-11-30 | Layer boundaries enforced by tooling: ESLint no-restricted-imports per feature, Go architecture test | Design rules that only live in docs drift; CI catches violations | Vaibhav |
+| 2026-11-30 | docs/engineering-standards.md is the coding standard; new features get a short LLD before code | Two contributors need one shared way to design and write code | Vaibhav |
 | 2026-11-30 | Dependency exceptions only via frontend/security/audit-allowlist.json with reason, control, expiry | Keeps the security gate strict without blocking on unfixable upstream issues | Vaibhav |
 | 2026-11-30 | Go 1.27.4 minimum | Fixes 11 standard-library advisories that our code reaches | Vaibhav |
 | 2026-11-30 | Security-first and design-first: docs/architecture.md and docs/security.md are the source of truth | Built to pass a pen test (VAPT) without rework | Vaibhav |

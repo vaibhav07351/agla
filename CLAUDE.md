@@ -13,7 +13,10 @@ Backend: Go + PostgreSQL behind Caddy.
 never only in a chat or a local file.
 
 **Source of truth before any change:** `docs/architecture.md` (system design + LLD),
-`docs/security.md` (threat model, controls, security gates), `docs/lessons-applied.md`.
+`docs/engineering-standards.md` (how to design and code: principles, patterns, layer rules,
+feature LLD template), `docs/security.md` (threat model, controls, security gates),
+`docs/lessons-applied.md`. New feature, module, endpoint or data shape: write the short LLD
+(engineering-standards.md section 7) and agree it BEFORE coding.
 Security and design come first: follow these docs in full for every change, however small.
 Workflow: `CONTRIBUTING.md`.
 
@@ -67,6 +70,11 @@ change. Animations use Reanimated (transform and opacity) and respect reduce mot
 default, Light / Dark / System. Keep UI files under ~300 lines, services under ~500.
 
 ## Done means
+
+Layer boundaries are enforced: `npm run lint` (no-restricted-imports per feature) and
+`go test ./...` (internal/app/architecture_test.go) fail on a violation. Never disable them to
+make a change pass; fix the design instead.
+
 
 Types, lint, format, tests and both security scans pass; the change sits in the right layer and
 module per architecture.md; security.md updated if the attack surface changed; touched screens

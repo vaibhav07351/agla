@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { loadAlarmSettings } from '@/features/alarm/services/alarm-settings.service';
 import { scheduleTimetableAlarm } from '@/features/alarm/services/timetable-alarm.service';
@@ -14,6 +14,8 @@ import {
   estimateStopIndexByTime,
   routeErrorKey,
   shouldRingFromGps,
+  tripMapView,
+  type TripMapView,
 } from '@/features/trip/services/trip.service';
 import { transitionTrip } from '@/features/trip/trip.machine';
 import type { TripState } from '@/features/trip/types';
@@ -26,6 +28,8 @@ const GPS_STALE_MS = 45_000;
 
 export interface TripController {
   readonly state: TripState;
+  /** Route, alarm and current station for the map, and whether picks are locked. */
+  readonly view: TripMapView;
   readonly alarmSettings: AlarmSettings;
   /** i18n key of the last planning failure, shown translated by the screen. */
   readonly routeError: StringKey | null;
@@ -236,8 +240,11 @@ export function useTrip(): TripController {
     setState({ status: 'idle' });
   }, []);
 
+  const view = useMemo(() => tripMapView(state), [state]);
+
   return {
     state,
+    view,
     alarmSettings,
     routeError,
     nowMs,

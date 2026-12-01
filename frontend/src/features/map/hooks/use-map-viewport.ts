@@ -22,6 +22,12 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
+/** How far the map may be dragged at a zoom level: more room the further you zoom in. */
+function panLimit(scale: number): number {
+  'worklet';
+  return (scale - 1) * 260 + 80;
+}
+
 export interface MapTapPoint {
   readonly x: number;
   readonly y: number;
@@ -76,8 +82,14 @@ export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
   );
 
   const animateTo = useCallback(
-    (nextScale: number, nextX: number, nextY: number): void => {
+    (nextScale: number, targetX: number, targetY: number): void => {
+      let nextX = targetX;
+      let nextY = targetY;
       const clamped = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale));
+      // Keep the pan inside the limit of the new zoom, or zooming out leaves the map off-screen.
+      const limit = panLimit(clamped);
+      nextX = clamp(nextX, -limit, limit);
+      nextY = clamp(nextY, -limit, limit);
       setZoomFactor(clamped);
       savedScale.value = clamped;
       savedX.value = nextX;
@@ -111,7 +123,7 @@ export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
       const svgScale = Math.min(width, height) / VIEWBOX_SIZE;
       const screenX = (width - VIEWBOX_SIZE * svgScale) / 2 + cx * svgScale;
       const screenY = (height - VIEWBOX_SIZE * svgScale) / 2 + cy * svgScale;
-      const limit = (nextScale - 1) * 260 + 80;
+      const limit = panLimit(nextScale);
       const nextX = Math.max(-limit, Math.min(limit, -(screenX - width / 2) * nextScale));
       const nextY = Math.max(-limit, Math.min(limit, -(screenY - height / 2) * nextScale));
       animateTo(nextScale, nextX, nextY);
@@ -152,7 +164,7 @@ export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
         savedY.value = translateY.value;
       })
       .onUpdate((e) => {
-        const limit = (scale.value - 1) * 260 + 80;
+        const limit = panLimit(scale.value);
         translateX.value = clamp(savedX.value + e.translationX, -limit, limit);
         translateY.value = clamp(savedY.value + e.translationY, -limit, limit);
       })
@@ -170,11 +182,21 @@ export function useMapViewport(onMapTap?: (point: MapTapPoint) => void) {
       })
       .onEnd(() => {
         savedScale.value = scale.value;
+        // Pinching out shrinks the pan limit: pull the map back inside it.
+        const limit = panLimit(scale.value);
+        const x = clamp(translateX.value, -limit, limit);
+        const y = clamp(translateY.value, -limit, limit);
+        if (x !== translateX.value || y !== translateY.value) {
+          translateX.value = reduceMotion ? x : withTiming(x, { duration: ANIM_MS });
+          translateY.value = reduceMotion ? y : withTiming(y, { duration: ANIM_MS });
+        }
+        savedX.value = x;
+        savedY.value = y;
         scheduleOnRN(setZoomFactor, scale.value);
       });
 
     return Gesture.Race(tap, Gesture.Simultaneous(pan, pinch));
-  }, [handleTapOnJs, savedScale, savedX, savedY, scale, translateX, translateY]);
+  }, [handleTapOnJs, reduceMotion, savedScale, savedX, savedY, scale, translateX, translateY]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [

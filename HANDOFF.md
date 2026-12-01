@@ -38,6 +38,27 @@ Record the outcome in docs/decisions.md once decided.
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
 
+### 2026-12-01, Vaibhav (with Claude): step 1 should-fix items from the PR #1 review
+- Done: timetable adds the average platform wait (half the next line's headway) at each change
+  (`route.service.ts`, routing unchanged); screen kept on during a trip plus an in-trip "keep Agla
+  open" hint (the step 1 alarm is an in-app timer); `LineMap.tsx` split into `StationNode`,
+  `MapControls` and `utils/label-layout.ts` (grid-bucketed, O(n), tested equal to the old
+  all-pairs result); `HomeScreen.tsx` split into `home/hooks/use-journey-selection.ts` and
+  `use-locate-origin.ts`, trip map view now `tripMapView()` exposed by `useTrip`; map pan
+  re-clamped after pinch-out and button zoom-out; `mapMutedLine` palette token replaces a
+  hardcoded grey; Hindi names use 0-9 digits everywhere and `validate.mjs` now rejects
+  non-Devanagari names and Devanagari digits; roadmap marks segment seconds as estimated.
+- Checked: tsc, lint, format, 115 tests (19 suites), audit gate; web at 390 px (Rajiv Chowk ->
+  Pari Chowk, 86 min, alarm Knowledge Park II; active trip view), 0 console errors.
+- Correction to the entry below: `docs-local/plans/step-2-station-engine/` is not in the repo.
+  Local plan folders are not shared; an agreed LLD goes in the PR description or
+  `docs/architecture.md` (CONTRIBUTING.md). Next: step 3a trips API (Vaibhav); step 2 suits
+  Vimal's Android setup.
+- Still open: segment seconds need real data (GTFS or timed rides); "One stop early" alarm text
+  must follow the lead-stops setting once a settings screen lets riders pick 2; Modipuram Depot
+  (Meerut Metro) to verify against the operator list; `AlarmOverlay` uses RN `Vibration`
+  directly (looping alarm pattern, not a haptic): record as an accepted exception or wrap it.
+
 ### 2026-12-01, Vaibhav (with Claude): review of PR #1 (`vimal/city-pack`) and bug fixes on top
 - Checked: tsc, lint, format, 108 tests (18 suites), audit gate, backend vet + tests all green;
   city pack builder reproduces `delhi-ncr.pack.json` byte for byte; web check at 390 px in EN and HI

@@ -109,6 +109,7 @@ export const en = {
   'trip.arriveLabel': 'Arrive {time}',
   'trip.minLeft': '{mins} min left',
   'trip.alarmLabel': 'Wake-up alarm',
+  'trip.keepOpen': 'Keep Agla open on screen until you arrive, so the alarm can ring.',
   'trip.end': 'End trip',
   'trip.arrivedTitle': 'You reached {station}',
   'trip.newTrip': 'Plan another trip',

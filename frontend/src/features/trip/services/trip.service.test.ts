@@ -7,6 +7,7 @@ import {
   estimateStopIndexByTime,
   routeErrorKey,
   shouldRingFromGps,
+  tripMapView,
 } from '@/features/trip/services/trip.service';
 import { transitionTrip } from '@/features/trip/trip.machine';
 import { AppError } from '@/shared/errors/app-error';
@@ -56,6 +57,45 @@ describe('trip.service', () => {
     // Yellow -> (walk) Blue -> Mandi House: the alarm stop is on the final line, one ride back.
     expect(stops[planned.alarmStopIndex]?.lineId).toBe(stops[stops.length - 1]?.lineId);
     expect(computeAlarmStopIndex(planned.route, 2)).toBeLessThan(planned.alarmStopIndex);
+  });
+
+  it('derives the map view for every trip state', () => {
+    const planned = buildPlannedTrip(
+      pack,
+      ['dmrc-yellow:kashmere-gate'],
+      ['dmrc-yellow:hauz-khas'],
+      1,
+    );
+    const plannedState = {
+      status: 'planned' as const,
+      route: planned.route,
+      alarmStopIndex: planned.alarmStopIndex,
+    };
+    expect(tripMapView({ status: 'idle' })).toEqual({
+      route: null,
+      alarmStationId: null,
+      currentStationId: null,
+      locked: false,
+    });
+    expect(tripMapView(plannedState)).toMatchObject({
+      alarmStationId: 'dmrc-yellow:green-park',
+      currentStationId: null,
+      locked: false,
+    });
+
+    const active = transitionTrip(plannedState, { type: 'start', startedAtMs: 0 });
+    expect(tripMapView(active)).toMatchObject({
+      currentStationId: 'dmrc-yellow:kashmere-gate',
+      locked: true,
+    });
+    expect(tripMapView(transitionTrip(active, { type: 'alarm' })).locked).toBe(true);
+    if (active.status !== 'active') {
+      throw new Error('Expected active trip');
+    }
+    expect(tripMapView({ status: 'arrived', plan: active.plan })).toMatchObject({
+      route: planned.route,
+      locked: false,
+    });
   });
 
   it('maps planning failures to i18n keys, never raw English', () => {

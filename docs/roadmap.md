@@ -28,7 +28,9 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
       Magenta Majlis Park-Deepali Chowk and Pink Majlis Park-Maujpur (Mar 2026)
 - [x] Rapid Metro, Noida Aqua Line, Namo Bharat, Meerut Metro included
 - [x] Station names in English and Hindi; interchanges marked same-ticket or separate-ticket
-- [x] Seconds between stations per segment; per-line engine settings (Namo Bharat differs)
+- [x] Seconds between stations per segment; per-line engine settings (Namo Bharat differs).
+      **Estimated**, not measured: `segments.mjs` derives them from distance, line top speed and
+      dwell. Replace with official GTFS stop times or timed rides before step 2 calibration.
 - [x] Schematic map coordinates precomputed by the builder
 - [x] Validation script: every line connected, no duplicate ids, every interchange both ways
 - Confirmed pack shape: `{ version, lines: [{ id, operator, name: {en, hi}, color, stations: [stationId], segmentSeconds: [n], engine }], stations: { [id]: { name: {en, hi}, lat, lon, map: {x, y}, underground? } }, interchanges: [{ a, b, walkSeconds, sameTicket }] }`

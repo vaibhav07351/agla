@@ -8,6 +8,46 @@ import type { ActiveTripPlan, TripState } from '@/features/trip/types';
 import { AppError } from '@/shared/errors/app-error';
 import type { StringKey } from '@/shared/i18n/strings.en';
 
+/** What the map and selectors need to know about the trip, whatever state it is in. */
+export interface TripMapView {
+  readonly route: PlannedRoute | null;
+  readonly alarmStationId: string | null;
+  readonly currentStationId: string | null;
+  /** A trip is running: origin and destination cannot change until it ends or is cancelled. */
+  readonly locked: boolean;
+}
+
+/** Derive the map's view of a trip (route, alarm and current station, lock) from its state. */
+export function tripMapView(state: TripState): TripMapView {
+  switch (state.status) {
+    case 'planned':
+      return {
+        route: state.route,
+        alarmStationId: state.route.stops[state.alarmStopIndex]?.stationId ?? null,
+        currentStationId: null,
+        locked: false,
+      };
+    case 'active':
+    case 'alarming':
+      return {
+        route: state.plan.route,
+        alarmStationId: state.plan.alarmStationId,
+        currentStationId: state.plan.route.stops[state.currentStopIndex]?.stationId ?? null,
+        locked: true,
+      };
+    case 'arrived':
+      return {
+        route: state.plan.route,
+        alarmStationId: null,
+        currentStationId: null,
+        locked: false,
+      };
+    case 'idle':
+    case 'cancelled':
+      return { route: null, alarmStationId: null, currentStationId: null, locked: false };
+  }
+}
+
 /** True when a GPS match has reached the alarm stop and the rider has not been woken yet. */
 export function shouldRingFromGps(state: TripState, matchedStopIndex: number): boolean {
   return (

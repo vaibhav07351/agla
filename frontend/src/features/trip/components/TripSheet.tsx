@@ -175,6 +175,9 @@ export function TripSheet({
           />
         </TourTarget>
 
+        {/* Step 1 alarm is an in-app timer; the background alarm arrives with the station engine. */}
+        <Text style={styles.meta}>{t('trip.keepOpen')}</Text>
+
         <Button
           label={t('trip.end')}
           variant="danger"

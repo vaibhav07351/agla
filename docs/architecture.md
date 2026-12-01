@@ -77,12 +77,16 @@ frontend/src/
   app/                       Expo Router routes (thin)
   features/
     cities/   types.ts (CityPack, Line, Station, Interchange) | city.repository.ts (load + Zod-validate pack)
-              | route.service.ts (Dijkstra over station graph: weight = seconds + transfer penalty)
+              | route.service.ts (Dijkstra over station graph: weight = seconds + transfer penalty;
+                timetable adds walk + half the next line's headway at each change)
               | location-match.service.ts (nearest station & monotonic forward GPS matching)
-    map/      components/LineMap.tsx (react-native-svg, octilinear schematic coords, 2D label filter) | hooks
+    map/      components/LineMap.tsx (react-native-svg, octilinear schematic coords) | StationNode.tsx
+              | MapControls.tsx | utils/label-layout.ts (label collision, grid bucketed, O(n)) | hooks
+    home/     screens/HomeScreen.tsx | hooks/use-journey-selection.ts (origin/destination picks, plans
+              when both are known) | hooks/use-locate-origin.ts (GPS origin, auto-locate on open)
     location/ adapters/location.adapter.ts (Web geolocation + expo-location) | location.service.ts | LocationPermissionSheet.tsx
-    trip/     trip.machine.ts (idle -> planned -> active -> alarming -> arrived | cancelled)
-              | trip.service.ts | hooks/useTrip.ts | screens/
+    trip/     trip.machine.ts (idle -> planned -> active -> alarming -> active (acknowledged) -> arrived
+              | cancelled) | trip.service.ts (alarm stop, timetable estimate, map view) | hooks/useTrip.ts | screens/
     engine/   engine.adapter.ts (typed wrapper over the native module; the only importer of it) | types.ts
     alarm/    alarm-settings.service.ts (lead stops, sound/vibrate/earphones)
     share/    share.service.ts | share.repository.ts (API client) | hooks

@@ -104,6 +104,7 @@ export const hi: Record<StringKey, string> = {
   'trip.arriveLabel': 'पहुँच {time}',
   'trip.minLeft': '{mins} मिनट बाकी',
   'trip.alarmLabel': 'जगाने का अलार्म',
+  'trip.keepOpen': 'पहुँचने तक अगला को स्क्रीन पर खुला रखें, ताकि अलार्म बज सके।',
   'trip.end': 'यात्रा समाप्त करें',
   'trip.arrivedTitle': 'आप {station} पहुँच गए',
   'trip.newTrip': 'नई यात्रा योजना बनाएँ',

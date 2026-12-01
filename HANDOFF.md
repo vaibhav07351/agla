@@ -38,6 +38,27 @@ Record the outcome in docs/decisions.md once decided.
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
 
+### 2026-12-01, Vaibhav (with Claude): review of PR #1 (`vimal/city-pack`) and bug fixes on top
+- Checked: tsc, lint, format, 108 tests (18 suites), audit gate, backend vet + tests all green;
+  city pack builder reproduces `delhi-ncr.pack.json` byte for byte; web check at 390 px in EN and HI
+  (Kashmere Gate -> Hauz Khas: 13 stops, alarm at Green Park, 0 console errors).
+- Fixed: alarm rang on the alighting platform when a route ends with a walking interchange
+  (`computeAlarmStopIndex` now counts train rides only); "I'm awake" ended the trip one stop
+  early (ack now returns to `active` with `alarmFired`, trip ends on reaching the last stop, alarm
+  never rings twice); timetable alarm scheduled from an effect, not inside state updaters; GPS
+  watch start failure now caught and logged; native GPS read now times out; route errors shown
+  via i18n keys (EN + HI); picking the destination first now plans once the origin is set (map
+  tap and auto-locate); empty catches now log; builder fails loudly if prettier is missing;
+  `docs/security.md` covers foreground-only location.
+- Still open from the review (not done): segment seconds are a distance formula, not GTFS data
+  (say "estimated" or source real times); transfer wait time not added to the timetable;
+  `HomeScreen.tsx` (~430 lines) and `LineMap.tsx` (478) over the ~300-line UI limit; label
+  collision is O(n^2) on zoom; `location-match.service.ts` arguably belongs in `location/`;
+  timetable alarm is a JS timer (foreground only) until step 2; `docs-local/plans/...` referenced
+  below is not in the repo; Hindi digits mixed (Devanagari vs Western); Modipuram Depot missing.
+- Decisions needed together: accept `expo-location` + GPS scope into step 1 (added without prior
+  agreement); co-sign the two 2026-12-01 rows in `docs/decisions.md`.
+
 ### 2026-12-01, Vimal: octilinear map, GPS auto-location, and local Android release APK
 - Done: Upgraded `layout.mjs` to a `0/45/90` octilinear NCR transit grid and added 2D label collision
   filtering + auto-framing in `LineMap.tsx` / `map-geometry.ts`. Added `features/location/`

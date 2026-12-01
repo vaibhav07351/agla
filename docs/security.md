@@ -10,6 +10,7 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 | Asset | Why it matters |
 |---|---|
 | A rider's live position (station) | Location of a person in real time: stalking risk. |
+| On-device GPS coordinates (`features/location/`) | Precise location; must never leave the phone, be stored, or be logged. |
 | Write token of a trip | Whoever holds it can fake someone's position. |
 | View link | Whoever holds it can follow the rider until the trip ends. |
 | App update channel (OTA) | Control of it means running code on every phone. |
@@ -71,6 +72,12 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 - Tokens in `expo-secure-store` (Android Keystore). Nothing sensitive in AsyncStorage or logs.
 - `android:allowBackup="false"`; no data in external storage.
 - Only the needed permissions, each explained in-app before the system prompt.
+- Location (`expo-location`, added 2026-12-01): **foreground only** (`ACCESS_FINE_LOCATION` /
+  `ACCESS_COARSE_LOCATION`), asked only after `LocationPermissionSheet` explains why. No
+  `ACCESS_BACKGROUND_LOCATION`, the `expo-location` config plugin is not registered, so no
+  background task. Raw coordinates are used in memory to match the nearest station and are
+  discarded: never persisted, never sent to the server, never logged (logs carry error codes
+  only). Step 2's foreground service must re-review this entry before it adds background use.
 - Foreground service, receivers and activities `exported="false"` unless they must be public;
   deep links only via verified App Links (`autoVerify`), parameters validated.
 - No WebView. No dynamic code loading other than signed EAS Updates.
@@ -89,6 +96,7 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 - Structured logs with request id; tokens, view links and IPs-with-station are never logged together.
 - Log redaction helper with a unit test that fails if a token pattern reaches the output.
 - Data stored: route station ids, latest status, optional first name. Nothing else; no accounts.
+  GPS coordinates are never part of it: only the derived station id ever leaves the device.
 - Retention: deleted 24 h after a trip ends. Server logs kept 14 days.
 - Privacy policy and Play Data safety form written from this list; in-app notice before first share.
 

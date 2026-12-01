@@ -68,5 +68,8 @@ coverage.out
 # security scan reports (CI uploads them as artifacts)
 reports/
 
+# Playwright MCP browser snapshots and console logs from local UI checks
+.playwright-mcp/
+
 # EAS Update code signing: the public certificate IS committed; private keys never are
 !frontend/certs/certificate.pem

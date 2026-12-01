@@ -11,7 +11,7 @@ describe('trip.machine', () => {
   const route = planRoute(pack, 'dmrc-yellow:kashmere-gate', 'dmrc-yellow:hauz-khas');
   const alarmStopIndex = route.stops.length - 2; // Green Park (1 stop early)
 
-  it('walks through the happy path idle -> planned -> active -> alarming -> arrived', () => {
+  it('walks through the happy path idle -> planned -> active -> alarming -> active -> arrived', () => {
     const t0 = 1_700_000_000_000;
     let state: TripState = { status: 'idle' };
 
@@ -42,8 +42,45 @@ describe('trip.machine', () => {
     state = transitionTrip(state, { type: 'alarm' });
     expect(state.status).toBe('alarming');
 
+    // "I'm awake" at Green Park: the rider is not at Hauz Khas yet, so tracking continues.
     state = transitionTrip(state, { type: 'ack' });
+    expect(state.status).toBe('active');
+    if (state.status === 'active') {
+      expect(state.alarmFired).toBe(true);
+    }
+
+    state = transitionTrip(state, {
+      type: 'estimate',
+      stopIndex: route.stops.length - 1,
+      source: 'timetable',
+      atMs: t0 + route.totalSeconds * 1000,
+    });
     expect(state.status).toBe('arrived');
+  });
+
+  it('never rings a second time after the rider acknowledged the alarm', () => {
+    let state: TripState = { status: 'planned', route, alarmStopIndex };
+    state = transitionTrip(state, { type: 'start', startedAtMs: 0 });
+    state = transitionTrip(state, { type: 'alarm' });
+    state = transitionTrip(state, { type: 'ack' });
+    const afterAck = state;
+    state = transitionTrip(state, { type: 'alarm' });
+    expect(state).toBe(afterAck);
+    expect(state.status).toBe('active');
+  });
+
+  it('stays active at the final stop until the alarm has fired', () => {
+    let state: TripState = { status: 'planned', route, alarmStopIndex };
+    state = transitionTrip(state, { type: 'start', startedAtMs: 0 });
+    state = transitionTrip(state, {
+      type: 'estimate',
+      stopIndex: route.stops.length - 1,
+      source: 'timetable',
+      atMs: 1,
+    });
+    expect(state.status).toBe('active');
+    state = transitionTrip(state, { type: 'alarm' });
+    expect(state.status).toBe('alarming');
   });
 
   it('allows cancelling a planned or active trip', () => {

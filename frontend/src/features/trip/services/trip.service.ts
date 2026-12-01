@@ -4,12 +4,52 @@ import {
   type PlannedRoute,
 } from '@/features/cities/services/route.service';
 import type { CityPack } from '@/features/cities/types';
-import type { ActiveTripPlan } from '@/features/trip/types';
+import type { ActiveTripPlan, TripState } from '@/features/trip/types';
+import { AppError } from '@/shared/errors/app-error';
+import type { StringKey } from '@/shared/i18n/strings.en';
 
-/** Compute the stop index where the wake-up alarm should ring (never below index 0). */
+/** True when a GPS match has reached the alarm stop and the rider has not been woken yet. */
+export function shouldRingFromGps(state: TripState, matchedStopIndex: number): boolean {
+  return (
+    state.status === 'active' && !state.alarmFired && matchedStopIndex >= state.plan.alarmStopIndex
+  );
+}
+
+/** Map a route planning failure to the i18n key the screen shows (never raw English text). */
+export function routeErrorKey(error: unknown): StringKey {
+  if (error instanceof AppError) {
+    if (error.code === 'ROUTE_NOT_FOUND') return 'trip.error.noRoute';
+    if (error.code === 'SAME_STATION') return 'trip.error.sameStation';
+    if (error.code === 'STATION_NOT_FOUND') return 'trip.error.invalidStation';
+  }
+  return 'common.error';
+}
+
+/** A stop reached by walking an interchange (not by train) changes line from the previous stop. */
+function isWalkArrival(route: PlannedRoute, index: number): boolean {
+  return index > 0 && route.stops[index]!.lineId !== route.stops[index - 1]!.lineId;
+}
+
+/**
+ * Compute the stop index where the wake-up alarm should ring (never below index 0).
+ * `route.stops` includes both sides of every interchange, so counting stops naively puts the
+ * alarm on the alighting platform when a route ends with a walk (e.g. Yellow New Delhi ->
+ * Airport New Delhi). We count back `leadStops` train rides from the last train arrival.
+ */
 export function computeAlarmStopIndex(route: PlannedRoute, leadStops: number): number {
-  const destinationIndex = route.stops.length - 1;
-  return Math.max(0, destinationIndex - Math.max(1, leadStops));
+  let index = route.stops.length - 1;
+  while (index > 0 && isWalkArrival(route, index)) {
+    index -= 1;
+  }
+  let ridesBack = 0;
+  const wanted = Math.max(1, leadStops);
+  while (index > 0 && ridesBack < wanted) {
+    if (!isWalkArrival(route, index)) {
+      ridesBack += 1;
+    }
+    index -= 1;
+  }
+  return Math.max(0, index);
 }
 
 /** Plan a route and resolve its alarm stop index for the rider's lead-stop preference. */

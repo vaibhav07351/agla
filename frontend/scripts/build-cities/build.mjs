@@ -94,14 +94,12 @@ export function buildCityPack(source) {
   };
 }
 
+// Fails loudly if prettier is missing: an unformatted pack would only surface later as a
+// confusing format:check failure in CI.
 async function formatJson(raw) {
-  try {
-    const prettier = await import('prettier');
-    const config = await prettier.resolveConfig(OUTPUT_PATH);
-    return await prettier.format(raw, { ...config, filepath: OUTPUT_PATH });
-  } catch {
-    return raw;
-  }
+  const prettier = await import('prettier');
+  const config = await prettier.resolveConfig(OUTPUT_PATH);
+  return prettier.format(raw, { ...config, filepath: OUTPUT_PATH });
 }
 
 async function main() {

@@ -1,10 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { loadAlarmSettings } from '@/features/alarm/services/alarm-settings.service';
-import {
-  scheduleTimetableAlarm,
-  type ScheduledAlarm,
-} from '@/features/alarm/services/timetable-alarm.service';
+import { scheduleTimetableAlarm } from '@/features/alarm/services/timetable-alarm.service';
 import { DEFAULT_ALARM_SETTINGS, type AlarmSettings } from '@/features/alarm/types';
 import { matchRouteStopByGps } from '@/features/cities/services/location-match.service';
 import type { CityPack } from '@/features/cities/types';
@@ -12,10 +9,16 @@ import {
   getLocationPermission,
   subscribeGpsFixes,
 } from '@/features/location/services/location.service';
-import { buildPlannedTrip, estimateStopIndexByTime } from '@/features/trip/services/trip.service';
+import {
+  buildPlannedTrip,
+  estimateStopIndexByTime,
+  routeErrorKey,
+  shouldRingFromGps,
+} from '@/features/trip/services/trip.service';
 import { transitionTrip } from '@/features/trip/trip.machine';
 import type { TripState } from '@/features/trip/types';
-import { AppError, toUserMessage } from '@/shared/errors/app-error';
+import { AppError } from '@/shared/errors/app-error';
+import type { StringKey } from '@/shared/i18n/strings.en';
 import { logger } from '@/shared/logging/logger';
 
 const PROGRESS_TICK_MS = 1_000;
@@ -24,7 +27,8 @@ const GPS_STALE_MS = 45_000;
 export interface TripController {
   readonly state: TripState;
   readonly alarmSettings: AlarmSettings;
-  readonly routeError: string | null;
+  /** i18n key of the last planning failure, shown translated by the screen. */
+  readonly routeError: StringKey | null;
   readonly nowMs: number;
   readonly plan: (
     pack: CityPack,
@@ -44,9 +48,8 @@ export interface TripController {
 export function useTrip(): TripController {
   const [state, setState] = useState<TripState>({ status: 'idle' });
   const [alarmSettings, setAlarmSettings] = useState<AlarmSettings>(DEFAULT_ALARM_SETTINGS);
-  const [routeError, setRouteError] = useState<string | null>(null);
+  const [routeError, setRouteError] = useState<StringKey | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
-  const scheduledRef = useRef<ScheduledAlarm | null>(null);
   const packRef = useRef<CityPack | null>(null);
 
   useEffect(() => {
@@ -67,14 +70,21 @@ export function useTrip(): TripController {
     };
   }, []);
 
-  const clearScheduledAlarm = useCallback((): void => {
-    if (scheduledRef.current) {
-      scheduledRef.current.cancel();
-      scheduledRef.current = null;
+  // Timetable backup alarm: armed while the trip is active and the rider has not been woken.
+  // The plan object keeps its identity across estimates, so this re-arms only for a new trip;
+  // the cleanup cancels it when the alarm rings, is acknowledged, or the trip ends.
+  const armedPlan = state.status === 'active' && !state.alarmFired ? state.plan : null;
+  useEffect(() => {
+    if (!armedPlan) {
+      return;
     }
-  }, []);
-
-  useEffect(() => clearScheduledAlarm, [clearScheduledAlarm]);
+    const scheduled = scheduleTimetableAlarm(armedPlan.alarmAtMs, () => {
+      setState((current) =>
+        current.status === 'active' ? transitionTrip(current, { type: 'alarm' }) : current,
+      );
+    });
+    return () => scheduled.cancel();
+  }, [armedPlan]);
 
   // Live GPS tracking while trip is active (when permission is already granted).
   useEffect(() => {
@@ -89,7 +99,7 @@ export function useTrip(): TripController {
     let cancelled = false;
     let stopWatch: (() => void) | null = null;
 
-    void (async () => {
+    const startWatch = async (): Promise<void> => {
       const perm = await getLocationPermission();
       if (cancelled || perm !== 'granted') {
         return;
@@ -108,8 +118,7 @@ export function useTrip(): TripController {
               source: 'gps',
               atMs: fix.timestampMs,
             });
-            if (updated.status === 'active' && matched.stopIndex >= updated.plan.alarmStopIndex) {
-              clearScheduledAlarm();
+            if (shouldRingFromGps(updated, matched.stopIndex)) {
               return transitionTrip(updated, { type: 'alarm' });
             }
             return updated;
@@ -126,13 +135,20 @@ export function useTrip(): TripController {
       } else {
         stopWatch = sub.stop;
       }
-    })();
+    };
+
+    startWatch().catch((error: unknown) => {
+      // Location services off or the watch failed to start: the timetable keeps the trip going.
+      logger.warn('trip.hook', 'GPS watch could not start; timetable backup active', {
+        shape: error instanceof Error ? error.name : 'unknown',
+      });
+    });
 
     return () => {
       cancelled = true;
       stopWatch?.();
     };
-  }, [clearScheduledAlarm, state.status]);
+  }, [state.status]);
 
   // Timetable tick: updates countdown and takes over if GPS drops underground (>45s).
   useEffect(() => {
@@ -173,7 +189,6 @@ export function useTrip(): TripController {
 
   const plan = useCallback(
     (pack: CityPack, originIds: readonly string[], destinationIds: readonly string[]): void => {
-      clearScheduledAlarm();
       packRef.current = pack;
       setNowMs(Date.now());
       try {
@@ -189,50 +204,37 @@ export function useTrip(): TripController {
           });
         });
       } catch (error) {
-        const message = error instanceof AppError ? error.message : toUserMessage(error);
-        setRouteError(message);
+        logger.warn('trip.hook', 'Route planning failed', {
+          code: error instanceof AppError ? error.code : 'unknown',
+        });
+        setRouteError(routeErrorKey(error));
         setState({ status: 'idle' });
       }
     },
-    [alarmSettings.leadStops, clearScheduledAlarm],
+    [alarmSettings.leadStops],
   );
 
   const start = useCallback((): void => {
     const startedAtMs = Date.now();
     setNowMs(startedAtMs);
-    setState((prev) => {
-      if (prev.status !== 'planned') {
-        return prev;
-      }
-      const next = transitionTrip(prev, { type: 'start', startedAtMs });
-      if (next.status === 'active') {
-        clearScheduledAlarm();
-        scheduledRef.current = scheduleTimetableAlarm(next.plan.alarmAtMs, () => {
-          setState((current) =>
-            current.status === 'active' ? transitionTrip(current, { type: 'alarm' }) : current,
-          );
-        });
-      }
-      return next;
-    });
-  }, [clearScheduledAlarm]);
+    setState((prev) =>
+      prev.status === 'planned' ? transitionTrip(prev, { type: 'start', startedAtMs }) : prev,
+    );
+  }, []);
 
   const acknowledgeAlarm = useCallback((): void => {
-    clearScheduledAlarm();
     setState((prev) => (prev.status === 'alarming' ? transitionTrip(prev, { type: 'ack' }) : prev));
-  }, [clearScheduledAlarm]);
+  }, []);
 
   const cancel = useCallback((): void => {
-    clearScheduledAlarm();
     setRouteError(null);
     setState((prev) => (prev.status === 'idle' ? prev : transitionTrip(prev, { type: 'cancel' })));
-  }, [clearScheduledAlarm]);
+  }, []);
 
   const clear = useCallback((): void => {
-    clearScheduledAlarm();
     setRouteError(null);
     setState({ status: 'idle' });
-  }, [clearScheduledAlarm]);
+  }, []);
 
   return {
     state,

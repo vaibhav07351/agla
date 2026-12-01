@@ -53,6 +53,12 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
     [index.pack.stations, lang],
   );
 
+  // Latest picks for async callbacks that resolve after the rider may have chosen a destination.
+  const originIdsRef = useRef(originIds);
+  originIdsRef.current = originIds;
+  const destinationIdsRef = useRef(destinationIds);
+  destinationIdsRef.current = destinationIds;
+
   // If location permission was already granted previously, fill From silently on open.
   useEffect(() => {
     if (autoLocatedRef.current) {
@@ -60,11 +66,15 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
     }
     autoLocatedRef.current = true;
     void location.tryAutoLocate(index).then((found) => {
-      if (found) {
-        setOriginIds((prev) => (prev.length === 0 ? found.hubStationIds : prev));
+      if (!found || originIdsRef.current.length > 0) {
+        return;
+      }
+      setOriginIds(found.hubStationIds);
+      if (destinationIdsRef.current.length > 0) {
+        trip.plan(index.pack, found.hubStationIds, destinationIdsRef.current);
       }
     });
-  }, [index, location]);
+  }, [index, location, trip]);
 
   const applyLocatedOrigin = useCallback(
     (hubStationIds: readonly string[], matchedId: string): void => {
@@ -137,12 +147,16 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
       }
       if (originIds.length === 0) {
         setOriginIds(hubStationIds);
+        // Destination may already be chosen from search; plan as soon as both ends are known.
+        if (destinationIds.length > 0) {
+          trip.plan(index.pack, hubStationIds, destinationIds);
+        }
         return;
       }
       setDestinationIds(hubStationIds);
       trip.plan(index.pack, originIds, hubStationIds);
     },
-    [index.pack, originIds, trip],
+    [destinationIds, index.pack, originIds, trip],
   );
 
   const handleSearchPick = useCallback(
@@ -272,7 +286,7 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
         />
       </TourTarget>
 
-      {trip.routeError ? <Text style={styles.errorText}>{trip.routeError}</Text> : null}
+      {trip.routeError ? <Text style={styles.errorText}>{t(trip.routeError)}</Text> : null}
 
       {trip.state.status === 'idle' || trip.state.status === 'cancelled' ? (
         <Text style={styles.hint}>{t('home.tapPrompt')}</Text>

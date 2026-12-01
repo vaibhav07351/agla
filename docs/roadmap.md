@@ -54,10 +54,13 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
 
 ## Step 3: sharing and the web viewer
 
-- [ ] trips module (model, service, handler, pgrepo) with hashed 256-bit tokens, seq ordering, expiry
-- [ ] IDOR, stale-seq, oversized-body, expired-trip tests
+- [x] trips module (model, service, handler, pgrepo) with hashed 256-bit tokens, seq ordering, expiry
+      (step 3a, 2026-12-01; pgrepo tests run in CI against Postgres)
+- [x] IDOR, stale-seq, oversized-body, expired-trip tests
+- [ ] App side (step 3b): share service + publisher in `features/share`, install id for rate limits
 - [ ] Viewer page with strict CSP; estimates between updates; "Leave home at" nudge
-- [ ] Purge job (24 h after expiry); OpenAPI file; ZAP scan in CI against staging
+- [x] Purge job (24 h after expiry or end)
+- [ ] OpenAPI file; ZAP scan in CI against staging
 - [ ] Deploy: compose, Caddy, backups, hardening, rollback, smoke test
 
 ## Step 4: polish and release

@@ -33,6 +33,8 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 - Write and view tokens: 32 bytes from a CSPRNG (`crypto/rand`), base64url. Stored only as SHA-256 hashes.
 - Comparison with `subtle.ConstantTimeCompare`.
 - Every request is authorised on the object: the token must match that exact trip (no IDOR).
+  A malformed id, an unknown trip and a wrong token all answer the same 404 (no probing oracle);
+  tokens and ids are shape-checked before any hash or query (`internal/trips/tokens.go`).
 - Trips expire at arrival or after 3 h (hard cap); expired trips return 404, purged 24 h later.
 - The view token gives read access to one trip only; no listing endpoints exist.
 - The rider can end sharing at any time (`DELETE`), which works immediately.
@@ -62,7 +64,9 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 
 ### 3.5 Abuse and availability (API4, API6)
 - Rate limits: trip creation 10/hour per install id and 30/hour per IP; status updates 1 per 3 s per
-  trip; viewer reads 30/min per IP. 429 with `Retry-After`.
+  trip; viewer reads 30/min per IP. 429 with `Retry-After`. The status limit is keyed by trip AND
+  presented token (hashed), so someone who learns a trip id cannot use up the rider's quota
+  (tested). Install-id limit lands with step 3b, when the app sends one.
 - Server timeouts: `ReadHeaderTimeout` 5 s, `ReadTimeout` 10 s, `WriteTimeout` 10 s, `IdleTimeout` 60 s;
   `MaxHeaderBytes` 8 KB.
 - Viewer cache (5 s) and ETags keep polling off the database.

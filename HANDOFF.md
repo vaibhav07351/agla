@@ -7,8 +7,8 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 
 | | |
 |---|---|
-| Current step | Step 1 + GPS auto-location + local Android APK verified on `vimal/city-pack` (pending PR review); Step 2 next |
-| Last green build | 2026-12-01: frontend tsc, lint, format, 100 tests (18 suites), audit:deps, and Android `assembleRelease` APK clean; backend vet, tests, govulncheck clean |
+| Current step | Step 1 done (PR from `vaibhav/step1-review-fixes`); step 3a trips API on `vaibhav/trips-api`; next 3b (app share + viewer page) |
+| Last green build | 2026-12-01: frontend tsc, lint, format, 115 tests, audit:deps; backend gofmt, vet, all tests, govulncheck clean (pgrepo tests need Postgres: CI only) |
 | Blocked on | Ride test data (needed before calibrating Step 2 Kotlin engine) |
 
 ## Who is doing what
@@ -19,6 +19,8 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 | Line map screen + route planning + timetable alarm (step 1b) | Vimal | done (`vimal/city-pack`) | SVG octilinear map with 2D label collision filter, EN/HI search, Dijkstra router, trip machine, timetable alarm |
 | GPS auto-boarding & live surface tracking (`features/location/`) | Vimal | done (`vimal/city-pack`) | `expo-location` + Web geolocation adapter, pre-prompt explainer, `LIVE (GPS)` vs `ESTIMATED` fallback |
 | App icons/splash + local Android release APK | Vimal | done (`vimal/city-pack`) | `frontend/assets/` generated; `app-release.apk` (`arm64-v8a`, `armeabi-v7a`) built & manifest security verified |
+| Trips sharing API (step 3a) | Vaibhav | done (`vaibhav/trips-api`) | POST/PUT/DELETE/GET view, hashed tokens, seq ordering, expiry, purge; LLD in architecture.md section 6 |
+| Station engine (step 2) | Vimal (proposed) | not started | Needs the Android toolchain and ride recordings |
 | Ride test recordings (Sensor Logger + Network Cell Info Lite) | Vaibhav | not started | Raw recordings are personal location data: do not commit them (CONTRIBUTING.md) |
 | EAS Update signing key | Vaibhav | not started | Only the owner holds the private key |
 | Hosting decision | Vaibhav | open | Recommended: its own VM, shared with no other app |
@@ -37,6 +39,18 @@ Record the outcome in docs/decisions.md once decided.
 ## Session log
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
+
+### 2026-12-01, Vaibhav (with Claude): step 3a trips sharing API
+- Done: `backend/internal/citypack` (embedded pack copy, route path check + duration; builder now
+  writes both copies, a test fails if they differ), `backend/internal/trips` (model, tokens,
+  service, handler, pgrepo, 5 s view cache, hourly purge), routes and rate limits in
+  `internal/app/router.go`, purge started and awaited in `cmd/api/main.go`, CI Postgres service
+  for the repository tests. Status limit keyed by trip + token so a leaked trip id cannot starve
+  the rider. Docs: architecture.md section 6 LLD, security.md 3.1/3.5, decisions, roadmap.
+- Checked: gofmt, vet, all backend tests, govulncheck. Not verified locally: pgrepo against real
+  Postgres (runs in CI) and gosec (local run crashes on the Go 1.27 toolchain; CI runs it).
+- Next: step 3b, app side (`features/share`: create, publish status with seq, end; install id)
+  and the viewer page at `/t/{token}` with strict CSP.
 
 ### 2026-12-01, Vaibhav (with Claude): step 1 should-fix items from the PR #1 review
 - Done: timetable adds the average platform wait (half the next line's headway) at each change

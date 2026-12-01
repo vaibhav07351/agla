@@ -53,9 +53,24 @@ func run() error {
 		return err
 	}
 
+	handler, runJobs, err := app.New(cfg, pool)
+	if err != nil {
+		return err
+	}
+	jobsDone := make(chan struct{})
+	go func() {
+		defer close(jobsDone)
+		runJobs(ctx)
+	}()
+	// Background jobs stop with ctx; wait for them so none is cut off mid-query on exit.
+	defer func() {
+		stop()
+		<-jobsDone
+	}()
+
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           app.NewRouter(cfg, pool),
+		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

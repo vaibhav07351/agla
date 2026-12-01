@@ -17,7 +17,7 @@ func (f fakeDB) Ping(context.Context) error { return f.err }
 
 func serve(t *testing.T, db Pinger, method, path string) *httptest.ResponseRecorder {
 	t.Helper()
-	router := NewRouter(config.Config{MinAppVersion: "1.2.0", CriticalUpdate: true}, db)
+	router := NewRouter(config.Config{MinAppVersion: "1.2.0", CriticalUpdate: true}, db, testModules())
 	rec := httptest.NewRecorder()
 	router.ServeHTTP(rec, httptest.NewRequest(method, path, nil))
 	return rec
@@ -60,7 +60,7 @@ func TestEveryResponseCarriesSecurityHeaders(t *testing.T) {
 }
 
 func TestCrossOriginRequestsGetNoCORSHeaders(t *testing.T) {
-	router := NewRouter(config.Config{MinAppVersion: "1.0.0"}, fakeDB{})
+	router := NewRouter(config.Config{MinAppVersion: "1.0.0"}, fakeDB{}, testModules())
 	req := httptest.NewRequest(http.MethodGet, "/v1/config", nil)
 	req.Header.Set("Origin", "https://evil.example")
 	rec := httptest.NewRecorder()

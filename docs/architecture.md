@@ -127,8 +127,10 @@ backend/
                              request id, recover, access log w/o tokens, security headers, body limit,
                              timeouts, CORS allowlist, rate limit) | ratelimit
   internal/app/              router + wiring (dependency injection by constructors)
-  internal/citypack/         embedded pack, station/route validation
-  internal/trips/            model.go | service.go | handler.go | pgrepo.go | tokens.go | *_test.go
+  internal/citypack/         embedded pack copy (written by the app's pack builder, test-checked
+                             byte-identical), RouteSeconds: route is a real path + its duration
+  internal/trips/            model.go | service.go | handler.go | pgrepo.go | tokens.go |
+                             view_cache.go | purge.go | *_test.go
   internal/appconfig/        GET /v1/config (minVersion, critical update flag)
   internal/viewer/           static viewer page + assets
   internal/platform/db/migrations/
@@ -138,10 +140,13 @@ backend/
 
 | Method + path | Auth | Body / result |
 |---|---|---|
-| `POST /v1/trips` | none (rate limited per IP + per install id) | `{packVersion, route[], alarmAt, displayName?}` -> `201 {tripId, writeToken, viewUrl, expiresAt}` |
-| `PUT /v1/trips/{tripId}/status` | `Authorization: Bearer <writeToken>` | `{seq, stationIndex, state, confidence, at}` -> `204`; `409` stale seq |
-| `DELETE /v1/trips/{tripId}` | write token | ends sharing now -> `204` |
-| `GET /v1/view/{viewToken}` | the token is the capability | `200 {route, status, displayName}` with ETag; `404` unknown or expired |
+| `POST /v1/trips` | none (30/hour per IP; per install id once the app sends one) | `{packVersion, route[], alarmAt, displayName?}` -> `201 {tripId, writeToken, viewUrl, expiresAt}`; `400` bad route or field; `422 pack_outdated` |
+| `PUT /v1/trips/{tripId}/status` | `Authorization: Bearer <writeToken>` | `{seq, stationIndex, state, confidence, at}` -> `204`; `409 stale_seq`; `429` over 1 per 3 s per trip+token; `401` no token |
+| `DELETE /v1/trips/{tripId}` | write token | ends sharing now -> `204` (repeat is a no-op) |
+| `GET /v1/view/{viewToken}` | the token is the capability | `200 {packVersion, route, alarmAt, displayName, status | null, startedAt, expiresAt}` with ETag; `304` when unchanged; `404` unknown, expired or ended |
+
+For every trip endpoint, a malformed id, an unknown trip and a wrong token all answer the same
+`404`, so nobody can probe which trips exist.
 | `GET /v1/config` | none | `{minVersion, criticalUpdate}` |
 
 **Data model (PostgreSQL)**
@@ -164,6 +169,24 @@ index on expires_at   -- hourly purge job deletes rows 24 h after expiry
 
 Hot path: `GET /v1/view` reads through a small in-memory cache keyed by view-token hash (TTL 5 s) so
 50,000 viewers polling every 10 s stay off the database.
+
+**Trips LLD (step 3a, agreed 2026-12-01)**
+- State: `state` is `riding | alarm | arrived`; `seq` (1 to 2^31-1) orders updates. The service
+  rejects `seq <= stored` with 409; `pgrepo` re-checks `last_seq < $seq AND ended_at IS NULL AND
+  expires_at > now` in the same UPDATE, so racing retries cannot both win.
+- Expiry: created + timetable seconds (from citypack, incl. half-headway waits) + 30 min, capped
+  at 3 h. `arrived` moves expiry to now + 15 min. `DELETE` sets `ended_at`; the viewer cache entry
+  is dropped at once. Purge (hourly, at start too) deletes rows 24 h after expiry or end.
+- Validation: unknown JSON fields rejected (so server-owned fields like `lastSeq` cannot be sent);
+  route must be a real path in the pack; `alarmAt` and `stationIndex` inside the route;
+  `confidence` 0 to 100; `at` between trip start - 1 min and now + 1 min; `displayName` letters
+  (any script, with marks) and spaces, max 30.
+- Layers: handler (decode/encode) -> `trips.Service` (rules, depends on `Repository` and
+  `RouteChecker` interfaces) -> `PgRepository` (pgx, parameterised). `internal/app` wires
+  `citypack.Pack` as the RouteChecker and runs `trips.RunPurge` until shutdown.
+- Tests: service rules with an in-memory repository; HTTP wiring and limits in
+  `internal/app/trips_routes_test.go`; `pgrepo` against real Postgres in CI
+  (`AGLA_TEST_DATABASE_URL`, skipped when unset).
 
 ## 7. Failure modes
 

@@ -5,6 +5,9 @@ Change a decision by adding a new row that replaces it, never by editing the old
 
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-01 | Trip endpoints answer 404 for a malformed id, unknown trip and wrong token alike | No way to probe which trips exist (IDOR oracle) | Vaibhav |
+| 2026-12-01 | Server embeds a byte-identical copy of the city pack, written by the app's pack builder and test-checked | Go can only embed files inside its module; one source keeps app and server in agreement | Vaibhav |
+| 2026-12-01 | Trip status states are riding, alarm, arrived; arrived keeps the link 15 min more | Enough for the viewer; no extra states until the engine needs them | Vaibhav |
 | 2026-12-01 | Use `expo-location` (Android) + `navigator.geolocation` (Web) behind `features/location/adapters/location.adapter.ts` | Enables offline GPS auto-boarding and live surface/elevated station tracking before Step 2 Kotlin sensors | Vimal |
 | 2026-12-01 | Octilinear (`0/45/90` deg) precomputed schematic layout with 2D label collision filtering | Prevents label overlap in dense central Delhi and matches familiar NCR metro map geometry | Vimal |
 | 2026-11-30 | Layer boundaries enforced by tooling: ESLint no-restricted-imports per feature, Go architecture test | Design rules that only live in docs drift; CI catches violations | Vaibhav |

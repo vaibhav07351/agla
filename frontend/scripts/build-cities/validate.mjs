@@ -24,6 +24,17 @@ export function validatePack(pack) {
     return errors;
   }
 
+  // Hindi names must be real Devanagari (not a copy of the English) and use Western digits,
+  // as on DMRC signage ("सेक्टर 18"), so search and display stay consistent.
+  const checkHindi = (owner, hi) => {
+    if (hi && !/[ऀ-ॣ॰-ॿ]/.test(hi)) {
+      errors.push(`${owner} Hindi name has no Devanagari letters: ${hi}`);
+    }
+    if (hi && /[०-९]/.test(hi)) {
+      errors.push(`${owner} Hindi name uses Devanagari digits, use 0-9: ${hi}`);
+    }
+  };
+
   const stationIds = new Set(Object.keys(pack.stations));
   const referencedStations = new Set();
   const seenLineIds = new Set();
@@ -32,6 +43,7 @@ export function validatePack(pack) {
     if (!station.name?.en?.trim() || !station.name?.hi?.trim()) {
       errors.push(`Station ${id} is missing English or Hindi name`);
     }
+    checkHindi(`Station ${id}`, station.name?.hi);
     if (!Number.isFinite(station.lat) || !Number.isFinite(station.lon)) {
       errors.push(`Station ${id} has invalid lat/lon`);
     }
@@ -49,6 +61,7 @@ export function validatePack(pack) {
     if (!line.name?.en?.trim() || !line.name?.hi?.trim()) {
       errors.push(`Line ${line.id} is missing English or Hindi name`);
     }
+    checkHindi(`Line ${line.id}`, line.name?.hi);
     if (!/^#[0-9a-fA-F]{6}$/.test(line.color ?? '')) {
       errors.push(`Line ${line.id} has invalid hex color: ${line.color}`);
     }

@@ -7,6 +7,7 @@ import type {
   LocationSubscription,
 } from '@/features/location/types';
 import { AppError } from '@/shared/errors/app-error';
+import { logger } from '@/shared/logging/logger';
 
 interface WebGeoPosition {
   readonly coords: {
@@ -73,7 +74,11 @@ export async function getLocationPermission(): Promise<LocationPermissionState> 
       if (result.state === 'granted') return 'granted';
       if (result.state === 'denied') return 'denied';
       return 'prompt';
-    } catch {
+    } catch (error: unknown) {
+      // Some browsers reject the Permissions API query; asking in-app is the safe fallback.
+      logger.warn('location.adapter', 'Permission query failed; treating as prompt', {
+        shape: error instanceof Error ? error.name : 'unknown',
+      });
       return 'prompt';
     }
   }
@@ -137,9 +142,19 @@ export async function getCurrentFix(timeoutMs = 10_000): Promise<GpsFix> {
     });
   }
 
-  const pos = await ExpoLocation.getCurrentPositionAsync({
-    accuracy: ExpoLocation.Accuracy.Balanced,
+  // expo-location has no timeout of its own: underground or indoors the read can hang forever,
+  // leaving the UI stuck on "locating". Race it against a timer; a late result is ignored.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new AppError('LOCATION_UNAVAILABLE', 'GPS position timed out')),
+      timeoutMs,
+    );
   });
+  const pos = await Promise.race([
+    ExpoLocation.getCurrentPositionAsync({ accuracy: ExpoLocation.Accuracy.Balanced }),
+    timeout,
+  ]).finally(() => clearTimeout(timer));
   return {
     lat: pos.coords.latitude,
     lon: pos.coords.longitude,

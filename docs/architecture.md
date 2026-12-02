@@ -77,15 +77,21 @@ frontend/src/
   app/                       Expo Router routes (thin)
   features/
     cities/   types.ts (CityPack, Line, Station, Interchange) | city.repository.ts (load + Zod-validate pack)
-              | route.service.ts (Dijkstra over station graph: weight = seconds + transfer penalty)
+              | route.service.ts (Dijkstra over station graph: weight = seconds + transfer penalty;
+                timetable adds walk + half the next line's headway at each change)
               | location-match.service.ts (nearest station & monotonic forward GPS matching)
-    map/      components/LineMap.tsx (react-native-svg, octilinear schematic coords, 2D label filter) | hooks
+    map/      components/LineMap.tsx (react-native-svg, octilinear schematic coords) | StationNode.tsx
+              | MapControls.tsx | utils/label-layout.ts (label collision, grid bucketed, O(n)) | hooks
+    home/     screens/HomeScreen.tsx | hooks/use-journey-selection.ts (origin/destination picks, plans
+              when both are known) | hooks/use-locate-origin.ts (GPS origin, auto-locate on open)
     location/ adapters/location.adapter.ts (Web geolocation + expo-location) | location.service.ts | LocationPermissionSheet.tsx
-    trip/     trip.machine.ts (idle -> planned -> active -> alarming -> arrived | cancelled)
-              | trip.service.ts | hooks/useTrip.ts | screens/
+    trip/     trip.machine.ts (idle -> planned -> active -> alarming -> active (acknowledged) -> arrived
+              | cancelled) | trip.service.ts (alarm stop, timetable estimate, map view) | hooks/useTrip.ts | screens/
     engine/   engine.adapter.ts (typed wrapper over the native module; the only importer of it) | types.ts
     alarm/    alarm-settings.service.ts (lead stops, sound/vibrate/earphones)
-    share/    share.service.ts | share.repository.ts (API client) | hooks
+    share/    repositories/share.repository.ts (API calls + zod) | services/share.service.ts (start,
+              end) | services/status-publisher.ts (seq, newest-only outbox, retry) | hooks/use-share.ts
+              | components/ShareControls.tsx (rendered in TripSheet through a slot prop)
     settings/ language, theme (light default), OEM battery setup guide
     update/   forced-update gate + OTA
     tour/     welcome story + spotlight tours
@@ -123,10 +129,12 @@ backend/
                              request id, recover, access log w/o tokens, security headers, body limit,
                              timeouts, CORS allowlist, rate limit) | ratelimit
   internal/app/              router + wiring (dependency injection by constructors)
-  internal/citypack/         embedded pack, station/route validation
-  internal/trips/            model.go | service.go | handler.go | pgrepo.go | tokens.go | *_test.go
+  internal/citypack/         embedded pack copy (written by the app's pack builder, test-checked
+                             byte-identical), RouteSeconds: route is a real path + its duration
+  internal/trips/            model.go | service.go | handler.go | pgrepo.go | tokens.go |
+                             view_cache.go | purge.go | *_test.go
   internal/appconfig/        GET /v1/config (minVersion, critical update flag)
-  internal/viewer/           static viewer page + assets
+  internal/viewer/           viewer page + assets (embedded), served at /t/{token} and /t/assets/*
   internal/platform/db/migrations/
 ```
 
@@ -134,11 +142,16 @@ backend/
 
 | Method + path | Auth | Body / result |
 |---|---|---|
-| `POST /v1/trips` | none (rate limited per IP + per install id) | `{packVersion, route[], alarmAt, displayName?}` -> `201 {tripId, writeToken, viewUrl, expiresAt}` |
-| `PUT /v1/trips/{tripId}/status` | `Authorization: Bearer <writeToken>` | `{seq, stationIndex, state, confidence, at}` -> `204`; `409` stale seq |
-| `DELETE /v1/trips/{tripId}` | write token | ends sharing now -> `204` |
-| `GET /v1/view/{viewToken}` | the token is the capability | `200 {route, status, displayName}` with ETag; `404` unknown or expired |
+| `POST /v1/trips` | none (30/hour per IP, and 10/hour per `X-Install-Id`) | `{packVersion, route[], alarmAt, displayName?}` -> `201 {tripId, writeToken, viewUrl, expiresAt}`; `400` bad route or field; `422 pack_outdated` |
+| `PUT /v1/trips/{tripId}/status` | `Authorization: Bearer <writeToken>` | `{seq, stationIndex, state, confidence, at}` -> `204`; `409 stale_seq`; `429` over 1 per 3 s per trip+token; `401` no token |
+| `DELETE /v1/trips/{tripId}` | write token | ends sharing now -> `204` (repeat is a no-op) |
+| `GET /v1/view/{viewToken}` | the token is the capability | `200 {packVersion, route, elapsedSeconds | null, alarmAt, displayName, status | null, startedAt, expiresAt}` with ETag; `304` when unchanged; `404` unknown, expired or ended |
 | `GET /v1/config` | none | `{minVersion, criticalUpdate}` |
+| `GET /t/{viewToken}` | none (page only; data comes from `/v1/view`) | viewer HTML, `no-store`, viewer CSP |
+| `GET /t/assets/{file}` | none | viewer JS, CSS and the public city pack (`pack.json`) |
+
+For every trip endpoint, a malformed id, an unknown trip and a wrong token all answer the same
+`404`, so nobody can probe which trips exist.
 
 **Data model (PostgreSQL)**
 
@@ -160,6 +173,63 @@ index on expires_at   -- hourly purge job deletes rows 24 h after expiry
 
 Hot path: `GET /v1/view` reads through a small in-memory cache keyed by view-token hash (TTL 5 s) so
 50,000 viewers polling every 10 s stay off the database.
+
+**Trips LLD (step 3a, agreed 2026-12-01)**
+- State: `state` is `riding | alarm | arrived`; `seq` (1 to 2^31-1) orders updates. The service
+  rejects `seq <= stored` with 409; `pgrepo` re-checks `last_seq < $seq AND ended_at IS NULL AND
+  expires_at > now` in the same UPDATE, so racing retries cannot both win.
+- Expiry: created + timetable seconds (from citypack, incl. half-headway waits) + 30 min, capped
+  at 3 h. `arrived` moves expiry to now + 15 min. `DELETE` sets `ended_at`; the viewer cache entry
+  is dropped at once. Purge (hourly, at start too) deletes rows 24 h after expiry or end.
+- Validation: unknown JSON fields rejected (so server-owned fields like `lastSeq` cannot be sent);
+  route must be a real path in the pack; `alarmAt` and `stationIndex` inside the route;
+  `confidence` 0 to 100; `at` between trip start - 1 min and now + 1 min; `displayName` letters
+  (any script, with marks) and spaces, max 30.
+- Layers: handler (decode/encode) -> `trips.Service` (rules, depends on `Repository` and
+  `RouteChecker` interfaces) -> `PgRepository` (pgx, parameterised). `internal/app` wires
+  `citypack.Pack` as the RouteChecker and runs `trips.RunPurge` until shutdown.
+- Tests: service rules with an in-memory repository; HTTP wiring and limits in
+  `internal/app/trips_routes_test.go`; `pgrepo` against real Postgres in CI
+  (`AGLA_TEST_DATABASE_URL`, skipped when unset).
+
+**Share and viewer LLD (step 3b, agreed 2026-12-02)**
+- App, `features/share`: `useShare(tripState, packVersion)` is called by HomeScreen (it must
+  outlive the TripSheet, which unmounts on cancel) and passed to `ShareControls`. States:
+  `off -> starting -> on {tripId, viewUrl} -> ended {reason: arrived | stopped | expired}`, or
+  `failed {errorKey}` back to `off` on retry. First share asks once for the privacy notice
+  (preference `share.noticeSeen`).
+- Start: `POST /v1/trips` with the planned route's station ids, alarm index and `X-Install-Id`;
+  the write token goes to SecureStore (`shared/api/tokens.ts`), the link to the system share sheet
+  (React Native `Share`). Then the current position is published at once.
+- Publishing: one update per change of station index or state (`active -> riding`,
+  `alarming -> alarm`, `arrived -> arrived`); confidence 90 from GPS, 50 from the timetable.
+  `StatusPublisher` numbers updates (seq from 1, in memory), keeps only the newest unsent one,
+  sends at most one per 3.1 s, retries transient failures with backoff (5, 10, 20, 40, 60 s) and
+  at once when the network returns; `409 stale_seq` drops that update; `404` means the link
+  expired or ended, so it stops and the UI shows "Sharing ended".
+- End: rider cancels or clears the trip -> `DELETE /v1/trips/{id}` (retried like updates), token
+  deleted. Arrival -> publish `arrived`, then stop (the link lives 15 more minutes for the viewer).
+- Install id: random id stored in preferences (not a secret; a rate-limit key only). The server
+  accepts it only in UUID shape; without a valid one the per-install limit counts per IP.
+- `GET /v1/view` adds `elapsedSeconds[i]` (timetable seconds from the first stop to stop i,
+  from `citypack.RouteElapsed`, the same maths that sets expiry); `null` if the pack changed.
+- Viewer, `internal/viewer` (plain HTML + ES modules, embedded with `go:embed`, no build step):
+  `index.html`, `viewer.css`, `viewer.mjs` (poll every 10 s with `If-None-Match`, pause while
+  the tab is hidden, render with `textContent` only, EN/HI from `navigator.language` with a
+  toggle, Light / Dark / Auto switch with light default), `strings.mjs` (EN/HI copy),
+  `estimate.mjs` (pure: estimated stop from the last confirmed stop + elapsed time, arrival
+  time, "leave home at"), self-hosted Baloo 2 and Hind fonts (woff2, Latin + Devanagari), and
+  `pack.json` (the server's embedded pack, for station names and line colours). `.mjs` so Node
+  runs the same files as modules in tests. The page reads
+  the token from `location.pathname`; it never sends it anywhere except `/v1/view`.
+- Viewer headers: CSP `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
+  connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`; the page is
+  `no-store`; assets `public, max-age=300` (page and scripts stay in step after a deploy), fonts
+  30 days; `/robots.txt` disallows `/t/`. Page routes are limited to 120/min per IP.
+- Tests: publisher (order, newest only, spacing, retry, 409, 404), service and hook wiring,
+  `nextShareStep` (the hook's decisions, kept pure because there is no hook test library);
+  viewer handler headers, routes and traversal (Go); `estimate.mjs` and `strings.mjs` with
+  `node --test` (no new dependency), run in CI.
 
 ## 7. Failure modes
 

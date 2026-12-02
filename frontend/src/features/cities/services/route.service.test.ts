@@ -1,7 +1,11 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { getDelhiNcrIndex } from '@/features/cities/services/city.service';
-import { planHubRoute, planRoute } from '@/features/cities/services/route.service';
+import {
+  averageWaitSeconds,
+  planHubRoute,
+  planRoute,
+} from '@/features/cities/services/route.service';
 import { AppError } from '@/shared/errors/app-error';
 
 describe('route.service', () => {
@@ -38,6 +42,21 @@ describe('route.service', () => {
           !t.sameTicket,
       ),
     ).toBe(true);
+  });
+
+  it('adds the walk and the average platform wait to the timetable at each change', () => {
+    const route = planRoute(pack, 'dmrc-blue:rajiv-chowk', 'nmrc-aqua:pari-chowk');
+    const transfer = route.transfers.find((t) => t.toStationId === 'nmrc-aqua:noida-sector-51');
+    const aqua = pack.lines.find((l) => l.id === 'nmrc-aqua');
+    const fromIndex = route.stops.findIndex((s) => s.stationId === transfer?.fromStationId);
+    const from = route.stops[fromIndex];
+    const to = route.stops[fromIndex + 1];
+
+    expect(transfer && aqua && from && to).toBeTruthy();
+    expect(to!.elapsedSeconds - from!.elapsedSeconds).toBe(
+      transfer!.walkSeconds + averageWaitSeconds(aqua!),
+    );
+    expect(averageWaitSeconds(aqua!)).toBe(Math.round(aqua!.engine.typicalGapSeconds / 2));
   });
 
   it('picks the direct line when planning across shared interchange hubs', () => {

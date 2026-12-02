@@ -20,6 +20,8 @@ export type TripState =
       readonly currentStopIndex: number;
       readonly estimateSource: EstimateSource;
       readonly lastGpsAtMs: number | null;
+      /** True once the rider acknowledged the wake-up alarm; it must not ring again. */
+      readonly alarmFired: boolean;
     }
   | {
       readonly status: 'alarming';

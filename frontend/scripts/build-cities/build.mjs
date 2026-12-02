@@ -23,6 +23,19 @@ const OUTPUT_PATH = join(
   'data',
   'delhi-ncr.pack.json',
 );
+// The Go API embeds its own byte-identical copy to validate shared trips (Go can only embed
+// files inside its module). backend/internal/citypack tests fail if the two ever differ.
+const SERVER_COPY_PATH = join(
+  HERE,
+  '..',
+  '..',
+  '..',
+  'backend',
+  'internal',
+  'citypack',
+  'data',
+  'delhi-ncr.pack.json',
+);
 
 export function buildCityPack(source) {
   const stationMap = new Map();
@@ -94,14 +107,12 @@ export function buildCityPack(source) {
   };
 }
 
+// Fails loudly if prettier is missing: an unformatted pack would only surface later as a
+// confusing format:check failure in CI.
 async function formatJson(raw) {
-  try {
-    const prettier = await import('prettier');
-    const config = await prettier.resolveConfig(OUTPUT_PATH);
-    return await prettier.format(raw, { ...config, filepath: OUTPUT_PATH });
-  } catch {
-    return raw;
-  }
+  const prettier = await import('prettier');
+  const config = await prettier.resolveConfig(OUTPUT_PATH);
+  return prettier.format(raw, { ...config, filepath: OUTPUT_PATH });
 }
 
 async function main() {
@@ -117,9 +128,11 @@ async function main() {
     return;
   }
 
-  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
   const formatted = await formatJson(`${JSON.stringify(pack, null, 2)}\n`);
+  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
   writeFileSync(OUTPUT_PATH, formatted, 'utf8');
+  mkdirSync(dirname(SERVER_COPY_PATH), { recursive: true });
+  writeFileSync(SERVER_COPY_PATH, formatted, 'utf8');
   console.log(
     `Built ${pack.version}: ${pack.lines.length} lines, ${Object.keys(pack.stations).length} stations, ${pack.interchanges.length} directed interchanges.`,
   );

@@ -7,8 +7,8 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 
 | | |
 |---|---|
-| Current step | Step 1 + GPS auto-location + local Android APK verified on `vimal/city-pack` (pending PR review); Step 2 next |
-| Last green build | 2026-12-01: frontend tsc, lint, format, 100 tests (18 suites), audit:deps, and Android `assembleRelease` APK clean; backend vet, tests, govulncheck clean |
+| Current step | Step 1 merged to `main` (PR #1). Step 3a on `vaibhav/trips-api` (PR to open). Step 3b done on `vaibhav/share-app` (built on 3a). Next: deploy decision, ride recordings, step 2 |
+| Last green build | 2026-12-02: frontend tsc, lint, format, 135 tests, audit:deps; backend gofmt, vet, all tests, viewer node tests (13), govulncheck clean (pgrepo tests need Postgres: CI only) |
 | Blocked on | Ride test data (needed before calibrating Step 2 Kotlin engine) |
 
 ## Who is doing what
@@ -19,6 +19,9 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 | Line map screen + route planning + timetable alarm (step 1b) | Vimal | done (`vimal/city-pack`) | SVG octilinear map with 2D label collision filter, EN/HI search, Dijkstra router, trip machine, timetable alarm |
 | GPS auto-boarding & live surface tracking (`features/location/`) | Vimal | done (`vimal/city-pack`) | `expo-location` + Web geolocation adapter, pre-prompt explainer, `LIVE (GPS)` vs `ESTIMATED` fallback |
 | App icons/splash + local Android release APK | Vimal | done (`vimal/city-pack`) | `frontend/assets/` generated; `app-release.apk` (`arm64-v8a`, `armeabi-v7a`) built & manifest security verified |
+| Trips sharing API (step 3a) | Vaibhav | done (`vaibhav/trips-api`) | POST/PUT/DELETE/GET view, hashed tokens, seq ordering, expiry, purge; LLD in architecture.md section 6 |
+| Share from the app + viewer page (step 3b) | Vaibhav | done (`vaibhav/share-app`) | `features/share`, `backend/internal/viewer`; LLD in architecture.md section 6 |
+| Station engine (step 2) | Vimal (proposed) | not started | Needs the Android toolchain and ride recordings |
 | Ride test recordings (Sensor Logger + Network Cell Info Lite) | Vaibhav | not started | Raw recordings are personal location data: do not commit them (CONTRIBUTING.md) |
 | EAS Update signing key | Vaibhav | not started | Only the owner holds the private key |
 | Hosting decision | Vaibhav | open | Recommended: its own VM, shared with no other app |
@@ -37,6 +40,79 @@ Record the outcome in docs/decisions.md once decided.
 ## Session log
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
+
+### 2026-12-02, Vaibhav (with Claude): step 3b share from the app + viewer page
+- Done: app `features/share` (repository with zod, `StatusPublisher`: seq, newest-only outbox,
+  3.1 s spacing, backoff retry, 409 drop, 404 stop; `share.service` with `nextShareStep`;
+  `useShare` in HomeScreen; `ShareControls` in TripSheet via a `tripSlot` prop), install id
+  (`shared/storage/install-id.ts`, sent as `X-Install-Id`), one-time privacy notice, EN/HI
+  strings. Server: `internal/viewer` (page at `/t/{token}`, assets, `robots.txt`, strict CSP,
+  self-hosted Baloo 2 + Hind), `/v1/view` now returns `elapsedSeconds`, `citypack.RouteElapsed`
+  replaces `RouteSeconds`, 10/hour per-install creation limit. CI runs `node --test
+  internal/viewer/`. PRODUCT.md and `.impeccable/config.json` added (design tool context).
+- Checked: all frontend and backend checks above. Viewer page looked at with fake trips at
+  390 px and 1440 px, EN and HI, light and dark, live, underground estimate, line change,
+  alarm, arrived, ended. App share flow at phone width in EN and HI against a local fake API:
+  POST (14 stops, alarm 12, install id), PUT seq 1, DELETE on End trip; 0 console errors.
+- Not verified: against the real Go server + Postgres (needs a deployed or local DB), the
+  Android share sheet on a real phone (dev build), and Hindi time format ("7:01 pm") wording.
+- Decision to confirm with Vimal: the viewer shows a stop list, not the schematic map
+  (docs/decisions.md 2026-12-02).
+- Next: hosting decision and deploy (Caddy, compose, backups); ride recordings for step 2.
+
+### 2026-12-01, Vaibhav (with Claude): step 3a trips sharing API
+- Done: `backend/internal/citypack` (embedded pack copy, route path check + duration; builder now
+  writes both copies, a test fails if they differ), `backend/internal/trips` (model, tokens,
+  service, handler, pgrepo, 5 s view cache, hourly purge), routes and rate limits in
+  `internal/app/router.go`, purge started and awaited in `cmd/api/main.go`, CI Postgres service
+  for the repository tests. Status limit keyed by trip + token so a leaked trip id cannot starve
+  the rider. Docs: architecture.md section 6 LLD, security.md 3.1/3.5, decisions, roadmap.
+- Checked: gofmt, vet, all backend tests, govulncheck. Not verified locally: pgrepo against real
+  Postgres (runs in CI) and gosec (local run crashes on the Go 1.27 toolchain; CI runs it).
+- Next: step 3b, app side (`features/share`: create, publish status with seq, end; install id)
+  and the viewer page at `/t/{token}` with strict CSP.
+
+### 2026-12-01, Vaibhav (with Claude): step 1 should-fix items from the PR #1 review
+- Done: timetable adds the average platform wait (half the next line's headway) at each change
+  (`route.service.ts`, routing unchanged); screen kept on during a trip plus an in-trip "keep Agla
+  open" hint (the step 1 alarm is an in-app timer); `LineMap.tsx` split into `StationNode`,
+  `MapControls` and `utils/label-layout.ts` (grid-bucketed, O(n), tested equal to the old
+  all-pairs result); `HomeScreen.tsx` split into `home/hooks/use-journey-selection.ts` and
+  `use-locate-origin.ts`, trip map view now `tripMapView()` exposed by `useTrip`; map pan
+  re-clamped after pinch-out and button zoom-out; `mapMutedLine` palette token replaces a
+  hardcoded grey; Hindi names use 0-9 digits everywhere and `validate.mjs` now rejects
+  non-Devanagari names and Devanagari digits; roadmap marks segment seconds as estimated.
+- Checked: tsc, lint, format, 115 tests (19 suites), audit gate; web at 390 px (Rajiv Chowk ->
+  Pari Chowk, 86 min, alarm Knowledge Park II; active trip view), 0 console errors.
+- Correction to the entry below: `docs-local/plans/step-2-station-engine/` is not in the repo.
+  Local plan folders are not shared; an agreed LLD goes in the PR description or
+  `docs/architecture.md` (CONTRIBUTING.md). Next: step 3a trips API (Vaibhav); step 2 suits
+  Vimal's Android setup.
+- Still open: segment seconds need real data (GTFS or timed rides); "One stop early" alarm text
+  must follow the lead-stops setting once a settings screen lets riders pick 2; Modipuram Depot
+  (Meerut Metro) to verify against the operator list; `AlarmOverlay` uses RN `Vibration`
+  directly (looping alarm pattern, not a haptic): record as an accepted exception or wrap it.
+
+### 2026-12-01, Vaibhav (with Claude): review of PR #1 (`vimal/city-pack`) and bug fixes on top
+- Checked: tsc, lint, format, 108 tests (18 suites), audit gate, backend vet + tests all green;
+  city pack builder reproduces `delhi-ncr.pack.json` byte for byte; web check at 390 px in EN and HI
+  (Kashmere Gate -> Hauz Khas: 13 stops, alarm at Green Park, 0 console errors).
+- Fixed: alarm rang on the alighting platform when a route ends with a walking interchange
+  (`computeAlarmStopIndex` now counts train rides only); "I'm awake" ended the trip one stop
+  early (ack now returns to `active` with `alarmFired`, trip ends on reaching the last stop, alarm
+  never rings twice); timetable alarm scheduled from an effect, not inside state updaters; GPS
+  watch start failure now caught and logged; native GPS read now times out; route errors shown
+  via i18n keys (EN + HI); picking the destination first now plans once the origin is set (map
+  tap and auto-locate); empty catches now log; builder fails loudly if prettier is missing;
+  `docs/security.md` covers foreground-only location.
+- Still open from the review (not done): segment seconds are a distance formula, not GTFS data
+  (say "estimated" or source real times); transfer wait time not added to the timetable;
+  `HomeScreen.tsx` (~430 lines) and `LineMap.tsx` (478) over the ~300-line UI limit; label
+  collision is O(n^2) on zoom; `location-match.service.ts` arguably belongs in `location/`;
+  timetable alarm is a JS timer (foreground only) until step 2; `docs-local/plans/...` referenced
+  below is not in the repo; Hindi digits mixed (Devanagari vs Western); Modipuram Depot missing.
+- Decisions needed together: accept `expo-location` + GPS scope into step 1 (added without prior
+  agreement); co-sign the two 2026-12-01 rows in `docs/decisions.md`.
 
 ### 2026-12-01, Vimal: octilinear map, GPS auto-location, and local Android release APK
 - Done: Upgraded `layout.mjs` to a `0/45/90` octilinear NCR transit grid and added 2D label collision

@@ -23,6 +23,8 @@ interface TripSheetProps {
   readonly onCancel: () => void;
   readonly onClear: () => void;
   readonly onSwapStations?: () => void;
+  /** Extra controls for a trip under way or just finished (the share controls). */
+  readonly tripSlot?: ReactNode;
 }
 
 /**
@@ -36,6 +38,7 @@ export function TripSheet({
   onCancel,
   onClear,
   onSwapStations,
+  tripSlot,
 }: TripSheetProps): ReactNode {
   const styles = useStyles(makeStyles);
   const palette = usePalette();
@@ -175,6 +178,11 @@ export function TripSheet({
           />
         </TourTarget>
 
+        {/* Step 1 alarm is an in-app timer; the background alarm arrives with the station engine. */}
+        <Text style={styles.meta}>{t('trip.keepOpen')}</Text>
+
+        {tripSlot}
+
         <Button
           label={t('trip.end')}
           variant="danger"
@@ -193,6 +201,7 @@ export function TripSheet({
     return (
       <Card style={styles.sheet} tone="highlight">
         <Text style={styles.heading}>{t('trip.arrivedTitle', { station: destName })}</Text>
+        {tripSlot}
         <Button
           label={t('trip.newTrip')}
           onPress={() => {

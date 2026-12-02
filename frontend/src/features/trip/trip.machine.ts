@@ -28,7 +28,8 @@ function invalidTransition(state: TripState, event: TripEvent): never {
 }
 
 /**
- * Pure trip lifecycle state machine (`idle -> planned -> active -> alarming -> arrived | cancelled`).
+ * Pure trip lifecycle state machine
+ * (`idle -> planned -> active -> alarming -> active (acknowledged) -> arrived | cancelled`).
  * Every invalid transition throws a typed `AppError`.
  */
 export function transitionTrip(state: TripState, event: TripEvent): TripState {
@@ -59,6 +60,7 @@ export function transitionTrip(state: TripState, event: TripEvent): TripState {
         currentStopIndex: 0,
         estimateSource: 'timetable',
         lastGpsAtMs: null,
+        alarmFired: false,
       };
     }
 
@@ -66,19 +68,31 @@ export function transitionTrip(state: TripState, event: TripEvent): TripState {
       if (state.status !== 'active') {
         return invalidTransition(state, event);
       }
-      const clamped = Math.max(0, Math.min(event.stopIndex, state.plan.route.stops.length - 1));
+      const lastIndex = state.plan.route.stops.length - 1;
+      const clamped = Math.max(0, Math.min(event.stopIndex, lastIndex));
+      const currentStopIndex = Math.max(state.currentStopIndex, clamped);
+      // Reaching the final stop after the rider was woken ends the trip. Before the alarm
+      // has fired we stay active so the alarm still rings (late is better than never).
+      if (state.alarmFired && currentStopIndex >= lastIndex) {
+        return { status: 'arrived', plan: state.plan };
+      }
       return {
         status: 'active',
         plan: state.plan,
-        currentStopIndex: Math.max(state.currentStopIndex, clamped),
+        currentStopIndex,
         estimateSource: event.source,
         lastGpsAtMs: event.source === 'gps' ? event.atMs : state.lastGpsAtMs,
+        alarmFired: state.alarmFired,
       };
     }
 
     case 'alarm': {
       if (state.status !== 'active') {
         return invalidTransition(state, event);
+      }
+      if (state.alarmFired) {
+        // Already woken once (GPS and timetable can both trigger); never ring twice.
+        return state;
       }
       return {
         status: 'alarming',
@@ -93,9 +107,15 @@ export function transitionTrip(state: TripState, event: TripEvent): TripState {
       if (state.status !== 'alarming') {
         return invalidTransition(state, event);
       }
+      // The rider is awake but not there yet (the alarm rings one stop early): keep tracking
+      // so the sheet shows progress and the trip ends on arrival, not at the alarm stop.
       return {
-        status: 'arrived',
+        status: 'active',
         plan: state.plan,
+        currentStopIndex: state.currentStopIndex,
+        estimateSource: state.estimateSource,
+        lastGpsAtMs: state.lastGpsAtMs,
+        alarmFired: true,
       };
     }
 

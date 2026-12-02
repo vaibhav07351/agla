@@ -28,7 +28,9 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
       Magenta Majlis Park-Deepali Chowk and Pink Majlis Park-Maujpur (Mar 2026)
 - [x] Rapid Metro, Noida Aqua Line, Namo Bharat, Meerut Metro included
 - [x] Station names in English and Hindi; interchanges marked same-ticket or separate-ticket
-- [x] Seconds between stations per segment; per-line engine settings (Namo Bharat differs)
+- [x] Seconds between stations per segment; per-line engine settings (Namo Bharat differs).
+      **Estimated**, not measured: `segments.mjs` derives them from distance, line top speed and
+      dwell. Replace with official GTFS stop times or timed rides before step 2 calibration.
 - [x] Schematic map coordinates precomputed by the builder
 - [x] Validation script: every line connected, no duplicate ids, every interchange both ways
 - Confirmed pack shape: `{ version, lines: [{ id, operator, name: {en, hi}, color, stations: [stationId], segmentSeconds: [n], engine }], stations: { [id]: { name: {en, hi}, lat, lon, map: {x, y}, underground? } }, interchanges: [{ a, b, walkSeconds, sameTicket }] }`
@@ -52,10 +54,15 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
 
 ## Step 3: sharing and the web viewer
 
-- [ ] trips module (model, service, handler, pgrepo) with hashed 256-bit tokens, seq ordering, expiry
-- [ ] IDOR, stale-seq, oversized-body, expired-trip tests
-- [ ] Viewer page with strict CSP; estimates between updates; "Leave home at" nudge
-- [ ] Purge job (24 h after expiry); OpenAPI file; ZAP scan in CI against staging
+- [x] trips module (model, service, handler, pgrepo) with hashed 256-bit tokens, seq ordering, expiry
+      (step 3a, 2026-12-01; pgrepo tests run in CI against Postgres)
+- [x] IDOR, stale-seq, oversized-body, expired-trip tests
+- [x] App side (step 3b, 2026-12-02): share service + publisher in `features/share`, install id for
+      rate limits, one-time privacy notice, ends the link on cancel
+- [x] Viewer page with strict CSP; estimates between updates; "Leave home at" nudge (step 3b,
+      `backend/internal/viewer`, EN/HI, light default with a theme switch)
+- [x] Purge job (24 h after expiry or end)
+- [ ] OpenAPI file; ZAP scan in CI against staging
 - [ ] Deploy: compose, Caddy, backups, hardening, rollback, smoke test
 
 ## Step 4: polish and release

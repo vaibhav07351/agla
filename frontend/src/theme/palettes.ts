@@ -48,6 +48,8 @@ export interface Palette {
   /** Heavy dim behind a spotlight (app tour): the lit element must be the only thing to read. */
   scrim: string;
   chartTrack: string;
+  /** Metro lines that are not part of the planned route (drawn behind it). */
+  mapMutedLine: string;
   /** Categorical series colours for charts, in order. */
   chart: readonly string[];
 }
@@ -88,6 +90,7 @@ const daylight: Palette = {
   overlay: 'rgba(10, 12, 16, 0.45)',
   scrim: 'rgba(10, 12, 16, 0.72)',
   chartTrack: 'rgba(21, 23, 26, 0.10)',
+  mapMutedLine: '#9CA3AF',
   chart: ['#FFB000', '#2F6BFF', '#1B8F5A', '#D7263D', '#7A4FD8', '#0E9AA7'],
 };
 
@@ -123,6 +126,7 @@ const night: Palette = {
   overlay: 'rgba(0, 0, 0, 0.6)',
   scrim: 'rgba(0, 0, 0, 0.82)',
   chartTrack: 'rgba(255, 255, 255, 0.10)',
+  mapMutedLine: 'rgba(255, 176, 0, 0.5)',
   chart: ['#FFB000', '#7EA6FF', '#3DCB8A', '#FF5A5F', '#B8A6FF', '#4FD1C5'],
 };
 

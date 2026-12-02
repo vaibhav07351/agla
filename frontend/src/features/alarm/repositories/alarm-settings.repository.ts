@@ -1,4 +1,5 @@
 import { DEFAULT_ALARM_SETTINGS, type AlarmSettings } from '@/features/alarm/types';
+import { logger } from '@/shared/logging/logger';
 import { readPreference, writePreference } from '@/shared/storage/preferences';
 
 const SETTINGS_KEY = 'alarm.settings';
@@ -24,7 +25,10 @@ export async function readAlarmSettings(): Promise<AlarmSettings> {
       vibrate: typeof obj.vibrate === 'boolean' ? obj.vibrate : DEFAULT_ALARM_SETTINGS.vibrate,
       sound: typeof obj.sound === 'boolean' ? obj.sound : DEFAULT_ALARM_SETTINGS.sound,
     };
-  } catch {
+  } catch (error: unknown) {
+    logger.warn('alarm.repository', 'Stored alarm settings are corrupt; using defaults', {
+      shape: error instanceof Error ? error.name : 'unknown',
+    });
     return DEFAULT_ALARM_SETTINGS;
   }
 }

@@ -36,6 +36,8 @@ export interface RequestOptions {
    * never in the URL, so it cannot end up in proxy or server access logs.
    */
   bearer?: string;
+  /** Random per-install id, sent as X-Install-Id so the server can rate-limit per phone. */
+  installId?: string;
   timeoutMs?: number;
 }
 
@@ -55,13 +57,23 @@ function buildUrl(path: string, query?: Query): string {
 }
 
 async function send(path: string, options: RequestOptions): Promise<Response> {
-  const { method = 'GET', body, query, bearer, timeoutMs = DEFAULT_TIMEOUT_MS } = options;
+  const {
+    method = 'GET',
+    body,
+    query,
+    bearer,
+    installId,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+  } = options;
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
   }
   if (bearer) {
     headers.Authorization = `Bearer ${bearer}`;
+  }
+  if (installId) {
+    headers['X-Install-Id'] = installId;
   }
   // Built before the try: a bad path is a programming error, not a network failure.
   const url = buildUrl(path, query);

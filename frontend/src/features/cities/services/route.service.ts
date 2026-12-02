@@ -22,6 +22,11 @@ interface GraphEdge {
   readonly interchange?: Interchange;
 }
 
+/** Average platform wait after changing lines: half the line's typical gap between trains. */
+export function averageWaitSeconds(line: Line): number {
+  return Math.round(line.engine.typicalGapSeconds / 2);
+}
+
 function buildGraph(
   pack: CityPack,
   sameTicketPenaltySeconds: number,
@@ -61,7 +66,9 @@ function buildGraph(
     adj.get(edge.a)?.push({
       to: edge.b,
       lineId: toLine.id,
-      actualSeconds: edge.walkSeconds,
+      // Timetable time: walk to the other platform, then on average wait half the next line's
+      // headway. Routing still uses walk + penalty, so the chosen route is unchanged.
+      actualSeconds: edge.walkSeconds + averageWaitSeconds(toLine),
       weight: edge.walkSeconds + penalty,
       interchange: edge,
     });

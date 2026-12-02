@@ -1,16 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BrandLogo } from '@/features/brand/components/BrandLogo';
 import { useCityPack } from '@/features/cities/hooks/use-city-pack';
 import type { CityIndex, StationSearchHit } from '@/features/cities/types';
+import { useJourneySelection } from '@/features/home/hooks/use-journey-selection';
+import { useLocateOrigin } from '@/features/home/hooks/use-locate-origin';
 import { LocationPermissionSheet } from '@/features/location/components/LocationPermissionSheet';
-import {
-  useCurrentLocation,
-  type LocateStatus,
-} from '@/features/location/hooks/use-current-location';
+import { useCurrentLocation } from '@/features/location/hooks/use-current-location';
 import { LineMap } from '@/features/map/components/LineMap';
+import { ShareControls } from '@/features/share/components/ShareControls';
+import { useShare } from '@/features/share/hooks/use-share';
 import { StationSearchSheet, type PickRole } from '@/features/map/components/StationSearchSheet';
 import { TourTarget } from '@/features/tour/components/TourTarget';
 import { useFirstRunTour } from '@/features/tour/hooks/use-tour';
@@ -18,11 +19,11 @@ import { AlarmOverlay } from '@/features/trip/components/AlarmOverlay';
 import { TripSheet } from '@/features/trip/components/TripSheet';
 import { useTrip } from '@/features/trip/hooks/use-trip';
 import { haptic } from '@/shared/feedback/haptics';
+import { useKeepScreenOn } from '@/shared/hooks/use-keep-screen-on';
 import { useLanguage, useT } from '@/shared/i18n/LanguageProvider';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LanguagePill } from '@/shared/ui/LanguagePill';
 import { LoadingState } from '@/shared/ui/LoadingState';
-import { notify } from '@/shared/ui/notify';
 import { Screen } from '@/shared/ui/Screen';
 import { usePalette, useStyles } from '@/theme/ThemeProvider';
 import { TOUCH_TARGET, fonts, radii, spacing, typeScale, type Palette } from '@/theme/tokens';
@@ -33,96 +34,24 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
   const t = useT();
   const { lang } = useLanguage();
   const trip = useTrip();
+  const share = useShare(trip.state, index.pack.version);
   const location = useCurrentLocation();
-
-  const [originIds, setOriginIds] = useState<readonly string[]>([]);
-  const [destinationIds, setDestinationIds] = useState<readonly string[]>([]);
+  const journey = useJourneySelection(index, trip);
+  const { originIds, destinationIds } = journey;
+  const { view } = trip;
+  const isTripLocked = view.locked;
+  const locator = useLocateOrigin(index, location, journey, isTripLocked);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchRole, setSearchRole] = useState<PickRole>('origin');
-  const autoLocatedRef = useRef(false);
-  const explicitLocateRef = useRef(false);
 
   useFirstRunTour(true, false);
+  // The step 1 alarm is an in-app timer: keep the screen on during a trip so it can ring.
+  useKeepScreenOn(isTripLocked, 'trip');
 
-  const labelFor = useCallback(
-    (ids: readonly string[]): string | null => {
-      const firstId = ids[0];
-      if (!firstId) return null;
-      return index.pack.stations[firstId]?.name[lang] ?? null;
-    },
-    [index.pack.stations, lang],
-  );
-
-  // If location permission was already granted previously, fill From silently on open.
-  useEffect(() => {
-    if (autoLocatedRef.current) {
-      return;
-    }
-    autoLocatedRef.current = true;
-    void location.tryAutoLocate(index).then((found) => {
-      if (found) {
-        setOriginIds((prev) => (prev.length === 0 ? found.hubStationIds : prev));
-      }
-    });
-  }, [index, location]);
-
-  const applyLocatedOrigin = useCallback(
-    (hubStationIds: readonly string[], matchedId: string): void => {
-      setOriginIds(hubStationIds);
-      const name = index.pack.stations[matchedId]?.name[lang] ?? matchedId;
-      notify.success(t('location.matchedToast', { station: name }));
-      if (destinationIds.length > 0) {
-        trip.plan(index.pack, hubStationIds, destinationIds);
-      }
-    },
-    [destinationIds, index.pack, lang, t, trip],
-  );
-
-  const reportLocateOutcome = useCallback(
-    (status: LocateStatus, foundStationId: string | null): void => {
-      if (foundStationId) return;
-      if (status === 'not-found') {
-        notify.info(t('location.notFoundToast'));
-      } else if (status === 'denied') {
-        notify.info(t('location.deniedToast'));
-      } else if (status === 'error') {
-        notify.error(t('location.errorToast'));
-      }
-    },
-    [t],
-  );
-
-  const handleLocatePress = useCallback((): void => {
-    if (trip.state.status === 'active' || trip.state.status === 'alarming') {
-      return;
-    }
-    explicitLocateRef.current = true;
-    void location.locateStation(index).then((found) => {
-      if (found) {
-        applyLocatedOrigin(found.hubStationIds, found.stationId);
-      }
-    });
-  }, [applyLocatedOrigin, index, location, trip.state.status]);
-
-  const handleConfirmLocation = useCallback((): void => {
-    explicitLocateRef.current = true;
-    void location.confirmPermissionAndLocate(index).then((found) => {
-      if (found) {
-        applyLocatedOrigin(found.hubStationIds, found.stationId);
-      }
-    });
-  }, [applyLocatedOrigin, index, location]);
-
-  const prevStatusRef = useRef(location.status);
-  useEffect(() => {
-    if (prevStatusRef.current === 'locating' && location.status !== 'locating') {
-      if (explicitLocateRef.current) {
-        explicitLocateRef.current = false;
-        reportLocateOutcome(location.status, location.match?.stationId ?? null);
-      }
-    }
-    prevStatusRef.current = location.status;
-  }, [location.match?.stationId, location.status, reportLocateOutcome]);
+  const labelFor = (ids: readonly string[]): string | null => {
+    const firstId = ids[0];
+    return firstId ? (index.pack.stations[firstId]?.name[lang] ?? null) : null;
+  };
 
   const openSearch = useCallback((role: PickRole): void => {
     haptic('tap');
@@ -132,78 +61,27 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
 
   const handleMapSelect = useCallback(
     (hubStationIds: readonly string[]): void => {
-      if (trip.state.status === 'active' || trip.state.status === 'alarming') {
-        return;
+      if (!isTripLocked) {
+        journey.selectFromMap(hubStationIds);
       }
-      if (originIds.length === 0) {
-        setOriginIds(hubStationIds);
-        return;
-      }
-      setDestinationIds(hubStationIds);
-      trip.plan(index.pack, originIds, hubStationIds);
     },
-    [index.pack, originIds, trip],
+    [isTripLocked, journey],
   );
 
   const handleSearchPick = useCallback(
     (role: PickRole, hit: StationSearchHit): void => {
       setSearchOpen(false);
       if (role === 'origin') {
-        setOriginIds(hit.hubStationIds);
-        if (destinationIds.length > 0) {
-          trip.plan(index.pack, hit.hubStationIds, destinationIds);
-        }
-        return;
-      }
-      setDestinationIds(hit.hubStationIds);
-      if (originIds.length > 0) {
-        trip.plan(index.pack, originIds, hit.hubStationIds);
+        journey.setOrigin(hit.hubStationIds);
+      } else {
+        journey.setDestination(hit.hubStationIds);
       }
     },
-    [destinationIds, index.pack, originIds, trip],
+    [journey],
   );
-
-  const handleSwap = useCallback((): void => {
-    if (originIds.length === 0 || destinationIds.length === 0) {
-      return;
-    }
-    const nextOrigin = destinationIds;
-    const nextDest = originIds;
-    setOriginIds(nextOrigin);
-    setDestinationIds(nextDest);
-    trip.plan(index.pack, nextOrigin, nextDest);
-  }, [destinationIds, index.pack, originIds, trip]);
-
-  const handleClear = useCallback((): void => {
-    setOriginIds([]);
-    setDestinationIds([]);
-    trip.clear();
-  }, [trip]);
-
-  const activeRoute =
-    trip.state.status === 'planned'
-      ? trip.state.route
-      : trip.state.status === 'active' ||
-          trip.state.status === 'alarming' ||
-          trip.state.status === 'arrived'
-        ? trip.state.plan.route
-        : null;
-
-  const alarmStationId =
-    trip.state.status === 'planned'
-      ? (trip.state.route.stops[trip.state.alarmStopIndex]?.stationId ?? null)
-      : trip.state.status === 'active' || trip.state.status === 'alarming'
-        ? trip.state.plan.alarmStationId
-        : null;
-
-  const currentStationId =
-    trip.state.status === 'active' || trip.state.status === 'alarming'
-      ? (trip.state.plan.route.stops[trip.state.currentStopIndex]?.stationId ?? null)
-      : null;
 
   const originLabel = labelFor(originIds);
   const destLabel = labelFor(destinationIds);
-  const isTripLocked = trip.state.status === 'active' || trip.state.status === 'alarming';
 
   return (
     <Screen scroll={false} contentStyle={styles.screenBody}>
@@ -263,16 +141,16 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
           index={index}
           originIds={originIds}
           destinationIds={destinationIds}
-          plannedRoute={activeRoute}
-          alarmStationId={alarmStationId}
-          currentStationId={currentStationId}
+          plannedRoute={view.route}
+          alarmStationId={view.alarmStationId}
+          currentStationId={view.currentStationId}
           locating={location.status === 'locating'}
-          onLocatePress={isTripLocked ? undefined : handleLocatePress}
+          onLocatePress={isTripLocked ? undefined : locator.locate}
           onSelectHub={handleMapSelect}
         />
       </TourTarget>
 
-      {trip.routeError ? <Text style={styles.errorText}>{trip.routeError}</Text> : null}
+      {trip.routeError ? <Text style={styles.errorText}>{t(trip.routeError)}</Text> : null}
 
       {trip.state.status === 'idle' || trip.state.status === 'cancelled' ? (
         <Text style={styles.hint}>{t('home.tapPrompt')}</Text>
@@ -283,8 +161,9 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
           nowMs={trip.nowMs}
           onStart={trip.start}
           onCancel={trip.cancel}
-          onClear={handleClear}
-          onSwapStations={handleSwap}
+          onClear={journey.clear}
+          onSwapStations={journey.swap}
+          tripSlot={<ShareControls share={share} />}
         />
       )}
 
@@ -299,7 +178,7 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
 
       <LocationPermissionSheet
         visible={location.explainerVisible}
-        onContinue={handleConfirmLocation}
+        onContinue={locator.confirmPermission}
         onCancel={location.dismissExplainer}
       />
 

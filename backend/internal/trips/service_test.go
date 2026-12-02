@@ -301,3 +301,36 @@ func TestStorageFailuresAreNotClientErrors(t *testing.T) {
 		t.Fatalf("err = %v, want an internal error (500), not a client error", err)
 	}
 }
+
+func TestViewCarriesTimetableSecondsPerStop(t *testing.T) {
+	f := newFixture()
+	created := f.create(t)
+	v, err := f.svc.View(context.Background(), strings.TrimPrefix(created.ViewURL, "https://agla.example/t/"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(v.ElapsedSeconds) != 14 || v.ElapsedSeconds[0] != 0 || v.ElapsedSeconds[13] != 13*60 {
+		t.Fatalf("elapsed = %v, want 0..780 for 14 stops", v.ElapsedSeconds)
+	}
+}
+
+// A trip made just before a pack update keeps working; the viewer only loses estimates.
+func TestViewOfATripFromAnOlderPackHasNoElapsedSeconds(t *testing.T) {
+	f := newFixture()
+	viewToken, viewHash, err := newToken()
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := f.clock.now()
+	old := Trip{
+		ID: "00000000-0000-4000-8000-000000000001", WriteTokenHash: []byte("w"), ViewTokenHash: viewHash,
+		PackVersion: "pack-0", Route: riyaRoute, AlarmAt: 12, CreatedAt: now, ExpiresAt: now.Add(time.Hour),
+	}
+	if err := f.repo.Create(context.Background(), old); err != nil {
+		t.Fatal(err)
+	}
+	v, err := f.svc.View(context.Background(), viewToken)
+	if err != nil || v.ElapsedSeconds != nil || len(v.Route) != 14 {
+		t.Fatalf("view = %+v, %v; want the trip without elapsed seconds", v, err)
+	}
+}

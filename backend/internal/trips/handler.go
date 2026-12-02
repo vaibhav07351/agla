@@ -53,13 +53,14 @@ type statusBody struct {
 }
 
 type viewResponse struct {
-	PackVersion string      `json:"packVersion"`
-	Route       []string    `json:"route"`
-	AlarmAt     int         `json:"alarmAt"`
-	DisplayName *string     `json:"displayName"`
-	Status      *statusBody `json:"status"`
-	StartedAt   time.Time   `json:"startedAt"`
-	ExpiresAt   time.Time   `json:"expiresAt"`
+	PackVersion    string      `json:"packVersion"`
+	Route          []string    `json:"route"`
+	ElapsedSeconds []int       `json:"elapsedSeconds"`
+	AlarmAt        int         `json:"alarmAt"`
+	DisplayName    *string     `json:"displayName"`
+	Status         *statusBody `json:"status"`
+	StartedAt      time.Time   `json:"startedAt"`
+	ExpiresAt      time.Time   `json:"expiresAt"`
 }
 
 // Create handles POST /v1/trips.
@@ -151,12 +152,13 @@ func (h *Handler) View(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	resp := viewResponse{
-		PackVersion: v.PackVersion,
-		Route:       v.Route,
-		AlarmAt:     v.AlarmAt,
-		DisplayName: v.DisplayName,
-		StartedAt:   v.StartedAt,
-		ExpiresAt:   v.ExpiresAt,
+		PackVersion:    v.PackVersion,
+		Route:          v.Route,
+		ElapsedSeconds: v.ElapsedSeconds,
+		AlarmAt:        v.AlarmAt,
+		DisplayName:    v.DisplayName,
+		StartedAt:      v.StartedAt,
+		ExpiresAt:      v.ExpiresAt,
 	}
 	if v.Status != nil {
 		resp.Status = &statusBody{

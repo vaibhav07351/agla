@@ -44,7 +44,11 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 - Station ids, route and alarm index validated against the embedded city pack; never trusted.
 - `displayName`: max 30 characters, Unicode letters/spaces only, stored and rendered as text.
 - All SQL through pgx with parameters; no string-built queries (lint rule + review).
-- Viewer page renders with `textContent` only; no `innerHTML` with data.
+- Viewer page renders with `textContent` only; no `innerHTML` with data (checked in review: the
+  page script never assigns HTML). Every `/v1/view` answer is shape-checked (`isTripView`) before
+  rendering; line colours from the pack are accepted only as `#RRGGBB`.
+- The app checks every share API answer with zod; it shares only an `https://` link of the exact
+  `/t/{43-char token}` shape, so a bad answer cannot make it share another address.
 - No endpoint fetches a URL supplied by a client (no SSRF surface).
 
 ### 3.3 Transport (MASVS-NETWORK, ASVS V12)
@@ -55,7 +59,17 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 
 ### 3.4 Web viewer and HTTP headers (ASVS V3/V14)
 - `Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
-  connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+  font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+  on the viewer page and its assets (`internal/viewer`); API responses keep the deny-all policy.
+  No inline script or style (a Go test fails if the page gains one). Fonts are self-hosted
+  (SIL OFL, licences in `internal/viewer/static/licenses/`); nothing loads from another origin.
+- The page at `/t/{token}` is the same static file for every token, so it reveals nothing about
+  which trips exist; only `/v1/view` answers 404. Assets are served from an allowlist built at
+  start-up (exact names, no file system path from the request; traversal tested).
+- The page is `Cache-Control: no-store` (its address holds the secret); assets are public and
+  cached 5 minutes, fonts 30 days.
+- The token never leaves the page except to `/v1/view` (same origin, `credentials: 'omit'`,
+  `referrerPolicy: 'no-referrer'`). The access log records the route pattern, not the path.
 - `Referrer-Policy: no-referrer` (the link is a secret), `X-Content-Type-Options: nosniff`,
   `Permissions-Policy` denying camera/mic/geolocation, `Cross-Origin-Opener-Policy: same-origin`,
   `Cache-Control: no-store` on API responses.
@@ -66,7 +80,12 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 - Rate limits: trip creation 10/hour per install id and 30/hour per IP; status updates 1 per 3 s per
   trip; viewer reads 30/min per IP. 429 with `Retry-After`. The status limit is keyed by trip AND
   presented token (hashed), so someone who learns a trip id cannot use up the rider's quota
-  (tested). Install-id limit lands with step 3b, when the app sends one.
+  (tested). The install id (`X-Install-Id`, a random v4 UUID kept in app preferences) is not a
+  secret and can be faked, so the per-IP limit stays the real backstop; ids of any other shape
+  are ignored and count per IP. Viewer page and assets: 120/min per IP.
+- Known trade-off: Indian mobile networks put many phones behind one IP (carrier NAT), so the
+  30/hour per-IP creation limit may block real riders at scale. Revisit with real traffic (raise
+  it, or rely on install id plus Play Integrity).
 - Server timeouts: `ReadHeaderTimeout` 5 s, `ReadTimeout` 10 s, `WriteTimeout` 10 s, `IdleTimeout` 60 s;
   `MaxHeaderBytes` 8 KB.
 - Viewer cache (5 s) and ETags keep polling off the database.
@@ -102,7 +121,11 @@ OWASP API Security Top 10 (2023). Each control lists the check that proves it.
 - Data stored: route station ids, latest status, optional first name. Nothing else; no accounts.
   GPS coordinates are never part of it: only the derived station id ever leaves the device.
 - Retention: deleted 24 h after a trip ends. Server logs kept 14 days.
-- Privacy policy and Play Data safety form written from this list; in-app notice before first share.
+- Privacy policy and Play Data safety form written from this list; in-app notice before first share
+  (done in step 3b: "Anyone with the link can see which station you are at until the trip ends.
+  Agla never sends your exact location.", shown once, remembered in preferences).
+- The app deletes its copy of the write token when the trip arrives, is cancelled or the link
+  is gone; the viewer link stops working at once on cancel and 15 minutes after arrival.
 
 ### 3.9 Server and hosting
 - VM: SSH keys only, no root login, firewall allows 443 (and 22 from admin IP only), unattended security

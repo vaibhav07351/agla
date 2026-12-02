@@ -7,8 +7,8 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 
 | | |
 |---|---|
-| Current step | Step 1 done (PR from `vaibhav/step1-review-fixes`); step 3a trips API on `vaibhav/trips-api`; next 3b (app share + viewer page) |
-| Last green build | 2026-12-01: frontend tsc, lint, format, 115 tests, audit:deps; backend gofmt, vet, all tests, govulncheck clean (pgrepo tests need Postgres: CI only) |
+| Current step | Step 1 merged to `main` (PR #1). Step 3a on `vaibhav/trips-api` (PR to open). Step 3b done on `vaibhav/share-app` (built on 3a). Next: deploy decision, ride recordings, step 2 |
+| Last green build | 2026-12-02: frontend tsc, lint, format, 135 tests, audit:deps; backend gofmt, vet, all tests, viewer node tests (13), govulncheck clean (pgrepo tests need Postgres: CI only) |
 | Blocked on | Ride test data (needed before calibrating Step 2 Kotlin engine) |
 
 ## Who is doing what
@@ -20,6 +20,7 @@ The shared status board for everyone working on Agla (Vaibhav, Vimal, and any Cl
 | GPS auto-boarding & live surface tracking (`features/location/`) | Vimal | done (`vimal/city-pack`) | `expo-location` + Web geolocation adapter, pre-prompt explainer, `LIVE (GPS)` vs `ESTIMATED` fallback |
 | App icons/splash + local Android release APK | Vimal | done (`vimal/city-pack`) | `frontend/assets/` generated; `app-release.apk` (`arm64-v8a`, `armeabi-v7a`) built & manifest security verified |
 | Trips sharing API (step 3a) | Vaibhav | done (`vaibhav/trips-api`) | POST/PUT/DELETE/GET view, hashed tokens, seq ordering, expiry, purge; LLD in architecture.md section 6 |
+| Share from the app + viewer page (step 3b) | Vaibhav | done (`vaibhav/share-app`) | `features/share`, `backend/internal/viewer`; LLD in architecture.md section 6 |
 | Station engine (step 2) | Vimal (proposed) | not started | Needs the Android toolchain and ride recordings |
 | Ride test recordings (Sensor Logger + Network Cell Info Lite) | Vaibhav | not started | Raw recordings are personal location data: do not commit them (CONTRIBUTING.md) |
 | EAS Update signing key | Vaibhav | not started | Only the owner holds the private key |
@@ -39,6 +40,25 @@ Record the outcome in docs/decisions.md once decided.
 ## Session log
 
 Format: date, who, what changed, what is next. Keep entries short; link files instead of pasting.
+
+### 2026-12-02, Vaibhav (with Claude): step 3b share from the app + viewer page
+- Done: app `features/share` (repository with zod, `StatusPublisher`: seq, newest-only outbox,
+  3.1 s spacing, backoff retry, 409 drop, 404 stop; `share.service` with `nextShareStep`;
+  `useShare` in HomeScreen; `ShareControls` in TripSheet via a `tripSlot` prop), install id
+  (`shared/storage/install-id.ts`, sent as `X-Install-Id`), one-time privacy notice, EN/HI
+  strings. Server: `internal/viewer` (page at `/t/{token}`, assets, `robots.txt`, strict CSP,
+  self-hosted Baloo 2 + Hind), `/v1/view` now returns `elapsedSeconds`, `citypack.RouteElapsed`
+  replaces `RouteSeconds`, 10/hour per-install creation limit. CI runs `node --test
+  internal/viewer/`. PRODUCT.md and `.impeccable/config.json` added (design tool context).
+- Checked: all frontend and backend checks above. Viewer page looked at with fake trips at
+  390 px and 1440 px, EN and HI, light and dark, live, underground estimate, line change,
+  alarm, arrived, ended. App share flow at phone width in EN and HI against a local fake API:
+  POST (14 stops, alarm 12, install id), PUT seq 1, DELETE on End trip; 0 console errors.
+- Not verified: against the real Go server + Postgres (needs a deployed or local DB), the
+  Android share sheet on a real phone (dev build), and Hindi time format ("7:01 pm") wording.
+- Decision to confirm with Vimal: the viewer shows a stop list, not the schematic map
+  (docs/decisions.md 2026-12-02).
+- Next: hosting decision and deploy (Caddy, compose, backups); ride recordings for step 2.
 
 ### 2026-12-01, Vaibhav (with Claude): step 3a trips sharing API
 - Done: `backend/internal/citypack` (embedded pack copy, route path check + duration; builder now

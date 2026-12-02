@@ -10,6 +10,8 @@ import { useLocateOrigin } from '@/features/home/hooks/use-locate-origin';
 import { LocationPermissionSheet } from '@/features/location/components/LocationPermissionSheet';
 import { useCurrentLocation } from '@/features/location/hooks/use-current-location';
 import { LineMap } from '@/features/map/components/LineMap';
+import { ShareControls } from '@/features/share/components/ShareControls';
+import { useShare } from '@/features/share/hooks/use-share';
 import { StationSearchSheet, type PickRole } from '@/features/map/components/StationSearchSheet';
 import { TourTarget } from '@/features/tour/components/TourTarget';
 import { useFirstRunTour } from '@/features/tour/hooks/use-tour';
@@ -32,6 +34,7 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
   const t = useT();
   const { lang } = useLanguage();
   const trip = useTrip();
+  const share = useShare(trip.state, index.pack.version);
   const location = useCurrentLocation();
   const journey = useJourneySelection(index, trip);
   const { originIds, destinationIds } = journey;
@@ -160,6 +163,7 @@ function HomeMapView({ index }: { readonly index: CityIndex }): ReactNode {
           onCancel={trip.cancel}
           onClear={journey.clear}
           onSwapStations={journey.swap}
+          tripSlot={<ShareControls share={share} />}
         />
       )}
 

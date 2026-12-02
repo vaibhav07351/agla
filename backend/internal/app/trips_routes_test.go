@@ -13,6 +13,7 @@ import (
 	"github.com/vaibhav/agla-server/internal/citypack"
 	"github.com/vaibhav/agla-server/internal/platform/config"
 	"github.com/vaibhav/agla-server/internal/trips"
+	"github.com/vaibhav/agla-server/internal/viewer"
 )
 
 // riyaTrip is the worked example: Yellow Line, Kashmere Gate to Hauz Khas, alarm at Green Park.
@@ -88,7 +89,11 @@ var testPack = func() *citypack.Pack {
 
 func testModules() Modules {
 	svc := trips.NewService(&stubRepo{trips: map[string]trips.Trip{}}, testPack, "https://agla.example", time.Now)
-	return Modules{Trips: trips.NewHandler(svc)}
+	page, err := viewer.New(citypack.JSON())
+	if err != nil {
+		panic(err)
+	}
+	return Modules{Trips: trips.NewHandler(svc), Viewer: page}
 }
 
 func do(t *testing.T, h http.Handler, method, path, body string, headers map[string]string) *httptest.ResponseRecorder {
@@ -211,6 +216,57 @@ func TestTripEndpointsRejectBadRequests(t *testing.T) {
 		}
 		if ct := rec.Header().Get("Content-Type"); rec.Code >= 400 && !strings.HasPrefix(ct, "application/json") {
 			t.Errorf("%s: error content-type = %q", c.name, ct)
+		}
+	}
+}
+
+func TestViewerPageAndAssetsAreMounted(t *testing.T) {
+	router := NewRouter(config.Config{}, fakeDB{}, testModules())
+	rec := do(t, router, http.MethodGet, "/t/"+strings.Repeat("A", 43), "", nil)
+	if rec.Code != http.StatusOK || rec.Header().Get("Content-Security-Policy") != viewer.CSP {
+		t.Fatalf("page = %d, CSP %q", rec.Code, rec.Header().Get("Content-Security-Policy"))
+	}
+	// The global security headers still apply to the page.
+	if rec.Header().Get("Referrer-Policy") != "no-referrer" || rec.Header().Get("X-Frame-Options") != "DENY" {
+		t.Errorf("page lost the shared security headers: %v", rec.Header())
+	}
+	if rec = do(t, router, http.MethodGet, "/t/assets/pack.json", "", nil); rec.Code != http.StatusOK ||
+		!strings.Contains(rec.Body.String(), testPack.Version()) {
+		t.Fatalf("pack.json = %d", rec.Code)
+	}
+	if rec = do(t, router, http.MethodGet, "/robots.txt", "", nil); rec.Code != http.StatusOK {
+		t.Fatalf("robots = %d", rec.Code)
+	}
+}
+
+func TestTripCreationIsLimitedPerInstall(t *testing.T) {
+	router := NewRouter(config.Config{}, fakeDB{}, testModules())
+	body := strings.Replace(riyaTrip, "%s", testPack.Version(), 1)
+	phone := map[string]string{"X-Install-Id": "3f1c2a4e-9b7d-4c1e-8a2f-6d5e4c3b2a10"}
+	for i := 0; i < createPerInstallLimit; i++ {
+		if rec := do(t, router, http.MethodPost, "/v1/trips", body, phone); rec.Code != http.StatusCreated {
+			t.Fatalf("trip %d = %d", i+1, rec.Code)
+		}
+	}
+	if rec := do(t, router, http.MethodPost, "/v1/trips", body, phone); rec.Code != http.StatusTooManyRequests {
+		t.Fatalf("trip over the install limit = %d, want 429", rec.Code)
+	}
+	// Another phone behind the same IP (common on mobile networks) is not blocked by it.
+	other := map[string]string{"X-Install-Id": "0a1b2c3d-4e5f-4a6b-9c7d-8e9f0a1b2c3d"}
+	if rec := do(t, router, http.MethodPost, "/v1/trips", body, other); rec.Code != http.StatusCreated {
+		t.Fatalf("other phone = %d, want 201", rec.Code)
+	}
+}
+
+func TestMalformedInstallIDFallsBackToTheIPLimit(t *testing.T) {
+	if got := installID(httptest.NewRequest(http.MethodPost, "/v1/trips", nil)); got != "" {
+		t.Errorf("no header: key %q, want empty (IP fallback)", got)
+	}
+	for _, bad := range []string{"x", strings.Repeat("a", 500), "3F1C2A4E-9B7D-4C1E-8A2F-6D5E4C3B2A10", "../../etc"} {
+		req := httptest.NewRequest(http.MethodPost, "/v1/trips", nil)
+		req.Header.Set("X-Install-Id", bad)
+		if got := installID(req); got != "" {
+			t.Errorf("%q: key %q, want empty", bad, got)
 		}
 	}
 }

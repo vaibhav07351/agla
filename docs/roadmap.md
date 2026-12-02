@@ -57,8 +57,10 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
 - [x] trips module (model, service, handler, pgrepo) with hashed 256-bit tokens, seq ordering, expiry
       (step 3a, 2026-12-01; pgrepo tests run in CI against Postgres)
 - [x] IDOR, stale-seq, oversized-body, expired-trip tests
-- [ ] App side (step 3b): share service + publisher in `features/share`, install id for rate limits
-- [ ] Viewer page with strict CSP; estimates between updates; "Leave home at" nudge
+- [x] App side (step 3b, 2026-12-02): share service + publisher in `features/share`, install id for
+      rate limits, one-time privacy notice, ends the link on cancel
+- [x] Viewer page with strict CSP; estimates between updates; "Leave home at" nudge (step 3b,
+      `backend/internal/viewer`, EN/HI, light default with a theme switch)
 - [x] Purge job (24 h after expiry or end)
 - [ ] OpenAPI file; ZAP scan in CI against staging
 - [ ] Deploy: compose, Caddy, backups, hardening, rollback, smoke test

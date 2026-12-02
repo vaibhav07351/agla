@@ -106,16 +106,18 @@ type fakeRoutes struct{}
 
 func (fakeRoutes) Version() string { return "pack-1" }
 
-func (fakeRoutes) RouteSeconds(route []string) (int, error) {
+func (fakeRoutes) RouteElapsed(route []string) ([]int, error) {
 	if len(route) < 2 {
-		return 0, errors.New("too short")
+		return nil, errors.New("too short")
 	}
-	for _, id := range route {
+	elapsed := make([]int, len(route))
+	for i, id := range route {
 		if len(id) < 3 || id[:3] != "ok:" {
-			return 0, errors.New("bad station")
+			return nil, errors.New("bad station")
 		}
+		elapsed[i] = 60 * i
 	}
-	return 60 * (len(route) - 1), nil
+	return elapsed, nil
 }
 
 // clock is a controllable time source.

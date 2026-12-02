@@ -62,6 +62,14 @@ describe('apiRequest', () => {
     expect(init.headers?.Authorization).toBe('Bearer secret');
   });
 
+  it('sends the install id as its own header only when given', async () => {
+    fetchMock.mockResolvedValue(respond(204));
+    await apiSend('/v1/trips', { method: 'POST', body: {}, installId: 'install-1' });
+    await apiSend('/v1/trips', { method: 'POST', body: {} });
+    expect(fetchMock.mock.calls[0]![1].headers?.['X-Install-Id']).toBe('install-1');
+    expect(fetchMock.mock.calls[1]![1].headers?.['X-Install-Id']).toBeUndefined();
+  });
+
   it('refuses paths that are not API paths', async () => {
     await expect(apiRequest('https://evil.test/x', Config)).rejects.toThrow('Invalid API path');
     expect(fetchMock).not.toHaveBeenCalled();

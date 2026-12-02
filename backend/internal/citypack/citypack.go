@@ -111,25 +111,30 @@ func averageWaitSeconds(line rawLine) int {
 // Version is the pack version id; the app sends the version it planned with.
 func (p *Pack) Version() string { return p.version }
 
-// RouteSeconds checks that route is a real path (2 to 200 stops, every step a line neighbour
-// or an interchange) and returns its timetable duration in seconds.
-func (p *Pack) RouteSeconds(route []string) (int, error) {
+// RouteElapsed checks that route is a real path (2 to 200 stops, every step a line neighbour
+// or an interchange) and returns, for each stop, the timetable seconds from the first stop.
+// The last value is the trip's duration.
+func (p *Pack) RouteElapsed(route []string) ([]int, error) {
 	if len(route) < MinRouteStops || len(route) > MaxRouteStops {
-		return 0, fmt.Errorf("%w: %d stops", ErrInvalidRoute, len(route))
+		return nil, fmt.Errorf("%w: %d stops", ErrInvalidRoute, len(route))
 	}
-	total := 0
+	elapsed := make([]int, len(route))
 	for i, id := range route {
 		if _, ok := p.edges[id]; !ok {
-			return 0, fmt.Errorf("%w: unknown station at %d", ErrInvalidRoute, i)
+			return nil, fmt.Errorf("%w: unknown station at %d", ErrInvalidRoute, i)
 		}
 		if i == 0 {
 			continue
 		}
 		seconds, ok := p.edges[route[i-1]][id]
 		if !ok {
-			return 0, fmt.Errorf("%w: stops %d and %d are not connected", ErrInvalidRoute, i-1, i)
+			return nil, fmt.Errorf("%w: stops %d and %d are not connected", ErrInvalidRoute, i-1, i)
 		}
-		total += seconds
+		elapsed[i] = elapsed[i-1] + seconds
 	}
-	return total, nil
+	return elapsed, nil
 }
+
+// JSON is the embedded pack file itself. It is public data (the same file ships in the app);
+// the trip viewer page uses it for station names and line colours.
+func JSON() []byte { return packJSON }

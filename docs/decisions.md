@@ -5,6 +5,11 @@ Change a decision by adding a new row that replaces it, never by editing the old
 
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| 2026-12-02 | Viewer v1 shows the route as a vertical list of stops in line colours, not the schematic map (replaces the 2026-11-30 row) | Readable on any small phone, no map code on a public page; the map can come later | Vaibhav (to confirm with Vimal) |
+| 2026-12-02 | Viewer page is plain HTML + ES modules served by the Go API (`internal/viewer`), no build step; fonts self-hosted | Smallest attack surface under a strict CSP; nothing loads from another origin | Vaibhav |
+| 2026-12-02 | `GET /v1/view` adds `elapsedSeconds` per stop, computed by the server from its pack | One timetable calculation (server) instead of a third copy in the page | Vaibhav |
+| 2026-12-02 | Trip creation also limited to 10/hour per `X-Install-Id` (random id, not a secret); IP limit stays | Per-phone fairness behind carrier NAT; the IP limit remains the real backstop | Vaibhav |
+| 2026-12-02 | First share shows a one-time privacy notice; cancel ends the link, arrival keeps it 15 min | Privacy before sharing (DPDP); the person waiting sees "arrived" | Vaibhav |
 | 2026-12-01 | Trip endpoints answer 404 for a malformed id, unknown trip and wrong token alike | No way to probe which trips exist (IDOR oracle) | Vaibhav |
 | 2026-12-01 | Server embeds a byte-identical copy of the city pack, written by the app's pack builder and test-checked | Go can only embed files inside its module; one source keeps app and server in agreement | Vaibhav |
 | 2026-12-01 | Trip status states are riding, alarm, arrived; arrived keeps the link 15 min more | Enough for the viewer; no extra states until the engine needs them | Vaibhav |

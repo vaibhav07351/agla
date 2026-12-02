@@ -99,8 +99,9 @@ type Repository interface {
 // RouteChecker validates routes against the server's city pack (citypack.Pack implements it).
 type RouteChecker interface {
 	Version() string
-	// RouteSeconds returns the timetable duration, or an error if route is not a real path.
-	RouteSeconds(route []string) (int, error)
+	// RouteElapsed returns the timetable seconds from the first stop to each stop (the last
+	// value is the trip's duration), or an error if route is not a real path.
+	RouteElapsed(route []string) ([]int, error)
 }
 
 // Errors returned to clients ({code, message}, docs/architecture.md section 6).

@@ -66,10 +66,19 @@ func TestWorkedExampleIsAValid13StopRoute(t *testing.T) {
 	if len(route) != 14 {
 		t.Fatalf("stops = %d, want 14 (13 rides)", len(route))
 	}
-	seconds, err := p.RouteSeconds(route)
+	elapsed, err := p.RouteElapsed(route)
 	if err != nil {
 		t.Fatalf("route rejected: %v", err)
 	}
+	if len(elapsed) != len(route) || elapsed[0] != 0 {
+		t.Fatalf("elapsed = %v, want one value per stop starting at 0", elapsed)
+	}
+	for i := 1; i < len(elapsed); i++ {
+		if elapsed[i] <= elapsed[i-1] {
+			t.Fatalf("elapsed not increasing at %d: %v", i, elapsed)
+		}
+	}
+	seconds := elapsed[len(elapsed)-1]
 	// About half an hour of riding, like the app's "Arrive 9:28" for a 9:02 start.
 	if seconds < 20*60 || seconds > 40*60 {
 		t.Fatalf("seconds = %d, want roughly 20 to 40 minutes", seconds)
@@ -83,10 +92,11 @@ func TestInterchangeAddsWalkAndAverageWait(t *testing.T) {
 	p := mustLoad(t)
 	// Yellow Rajiv Chowk -> walk -> Blue Rajiv Chowk -> one ride to Barakhambha Road.
 	route := []string{"dmrc-yellow:rajiv-chowk", "dmrc-blue:rajiv-chowk", "dmrc-blue:barakhambha-road"}
-	seconds, err := p.RouteSeconds(route)
+	elapsed, err := p.RouteElapsed(route)
 	if err != nil {
 		t.Fatalf("route rejected: %v", err)
 	}
+	seconds := elapsed[2]
 	transfer := p.edges["dmrc-yellow:rajiv-chowk"]["dmrc-blue:rajiv-chowk"]
 	ride := p.edges["dmrc-blue:rajiv-chowk"]["dmrc-blue:barakhambha-road"]
 	if transfer == 0 || ride == 0 || seconds != transfer+ride {
@@ -111,7 +121,7 @@ func TestRejectsRoutesThatAreNotRealPaths(t *testing.T) {
 		"walk to wrong hub": {"dmrc-yellow:kashmere-gate", "dmrc-blue:rajiv-chowk"},
 	}
 	for name, route := range cases {
-		if _, err := p.RouteSeconds(route); !errors.Is(err, ErrInvalidRoute) {
+		if _, err := p.RouteElapsed(route); !errors.Is(err, ErrInvalidRoute) {
 			t.Errorf("%s: err = %v, want ErrInvalidRoute", name, err)
 		}
 	}
@@ -129,5 +139,11 @@ func TestParseRejectsMalformedPacks(t *testing.T) {
 		if _, err := parse([]byte(data)); err == nil {
 			t.Errorf("%s: parsed without error", name)
 		}
+	}
+}
+
+func TestJSONIsTheEmbeddedPack(t *testing.T) {
+	if _, err := parse(JSON()); err != nil {
+		t.Fatalf("JSON() is not a valid pack: %v", err)
 	}
 }

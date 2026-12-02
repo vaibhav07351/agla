@@ -56,11 +56,14 @@ type StatusInput struct {
 type View struct {
 	PackVersion string
 	Route       []string
-	AlarmAt     int
-	DisplayName *string
-	Status      *Status
-	StartedAt   time.Time
-	ExpiresAt   time.Time
+	// ElapsedSeconds[i] is the timetable time from the first stop to stop i, so the viewer can
+	// estimate progress between updates. Nil when the trip was made with another pack version.
+	ElapsedSeconds []int
+	AlarmAt        int
+	DisplayName    *string
+	Status         *Status
+	StartedAt      time.Time
+	ExpiresAt      time.Time
 }
 
 // Create validates the trip against the city pack, issues the two tokens and stores only
@@ -69,10 +72,11 @@ func (s *Service) Create(ctx context.Context, in CreateInput) (Created, error) {
 	if in.PackVersion != s.routes.Version() {
 		return Created{}, ErrPackOutdated
 	}
-	seconds, err := s.routes.RouteSeconds(in.Route)
+	elapsed, err := s.routes.RouteElapsed(in.Route)
 	if err != nil {
 		return Created{}, httpx.BadRequest("Route is not a valid trip.")
 	}
+	seconds := elapsed[len(elapsed)-1]
 	if in.AlarmAt < 0 || in.AlarmAt >= len(in.Route) {
 		return Created{}, httpx.BadRequest("Alarm stop is not on the route.")
 	}
@@ -194,16 +198,32 @@ func (s *Service) View(ctx context.Context, viewToken string) (View, error) {
 		return View{}, ErrNotFound
 	}
 	v := View{
-		PackVersion: trip.PackVersion,
-		Route:       trip.Route,
-		AlarmAt:     trip.AlarmAt,
-		DisplayName: trip.DisplayName,
-		Status:      trip.Status,
-		StartedAt:   trip.CreatedAt,
-		ExpiresAt:   trip.ExpiresAt,
+		PackVersion:    trip.PackVersion,
+		Route:          trip.Route,
+		ElapsedSeconds: s.elapsedFor(trip),
+		AlarmAt:        trip.AlarmAt,
+		DisplayName:    trip.DisplayName,
+		Status:         trip.Status,
+		StartedAt:      trip.CreatedAt,
+		ExpiresAt:      trip.ExpiresAt,
 	}
 	s.views.put(hash, v, now)
 	return v, nil
+}
+
+// elapsedFor times the trip's route with the current pack. A trip created with an older pack
+// (the server was updated mid-trip) gets nil: the viewer then shows confirmed stops only.
+func (s *Service) elapsedFor(trip Trip) []int {
+	if trip.PackVersion != s.routes.Version() {
+		return nil
+	}
+	elapsed, err := s.routes.RouteElapsed(trip.Route)
+	if err != nil {
+		// Cannot happen: the route was checked against this same pack version at creation.
+		// Nil is still a safe answer (no estimates), so the viewer keeps working.
+		return nil
+	}
+	return elapsed
 }
 
 // PurgeExpired deletes trips that expired more than retention ago (docs/security.md 3.8).

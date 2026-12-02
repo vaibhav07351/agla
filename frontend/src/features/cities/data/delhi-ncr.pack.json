@@ -1,0 +1,5609 @@
+{
+  "version": "delhi-ncr-2026-03",
+  "lines": [
+    {
+      "id": "dmrc-yellow",
+      "operator": "dmrc",
+      "name": {
+        "en": "Yellow Line",
+        "hi": "येलो लाइन"
+      },
+      "color": "#FFCD00",
+      "stations": [
+        "dmrc-yellow:samaypur-badli",
+        "dmrc-yellow:rohini-sector-18-19",
+        "dmrc-yellow:haiderpur-badli-mor",
+        "dmrc-yellow:jahangirpuri",
+        "dmrc-yellow:adarsh-nagar",
+        "dmrc-yellow:azadpur",
+        "dmrc-yellow:model-town",
+        "dmrc-yellow:gtb-nagar",
+        "dmrc-yellow:vishwa-vidyalaya",
+        "dmrc-yellow:vidhan-sabha",
+        "dmrc-yellow:civil-lines",
+        "dmrc-yellow:kashmere-gate",
+        "dmrc-yellow:chandni-chowk",
+        "dmrc-yellow:chawri-bazaar",
+        "dmrc-yellow:new-delhi",
+        "dmrc-yellow:rajiv-chowk",
+        "dmrc-yellow:patel-chowk",
+        "dmrc-yellow:central-secretariat",
+        "dmrc-yellow:udyog-bhawan",
+        "dmrc-yellow:lok-kalyan-marg",
+        "dmrc-yellow:jor-bagh",
+        "dmrc-yellow:dilli-haat-ina",
+        "dmrc-yellow:aiims",
+        "dmrc-yellow:green-park",
+        "dmrc-yellow:hauz-khas",
+        "dmrc-yellow:malviya-nagar",
+        "dmrc-yellow:saket",
+        "dmrc-yellow:qutab-minar",
+        "dmrc-yellow:chhatarpur",
+        "dmrc-yellow:sultanpur",
+        "dmrc-yellow:ghitorni",
+        "dmrc-yellow:arjan-garh",
+        "dmrc-yellow:guru-dronacharya",
+        "dmrc-yellow:sikanderpur",
+        "dmrc-yellow:m-g-road",
+        "dmrc-yellow:iffco-chowk",
+        "dmrc-yellow:millennium-city-centre-gurugram"
+      ],
+      "segmentSeconds": [
+        102, 148, 155, 147, 159, 157, 149, 115, 139, 132, 132, 126, 131, 104, 144, 140, 110, 102,
+        152, 141, 156, 111, 124, 166, 179, 118, 186, 149, 169, 150, 257, 226, 118, 148, 131, 159
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 135,
+        "underground": true
+      }
+    },
+    {
+      "id": "dmrc-red",
+      "operator": "dmrc",
+      "name": {
+        "en": "Red Line",
+        "hi": "रेड लाइन"
+      },
+      "color": "#E1251B",
+      "stations": [
+        "dmrc-red:rithala",
+        "dmrc-red:rohini-west",
+        "dmrc-red:rohini-east",
+        "dmrc-red:madhuban-chowk",
+        "dmrc-red:kohat-enclave",
+        "dmrc-red:netaji-subhash-place",
+        "dmrc-red:keshav-puram",
+        "dmrc-red:kanhaiya-nagar",
+        "dmrc-red:inderlok",
+        "dmrc-red:shastri-nagar",
+        "dmrc-red:pratap-nagar",
+        "dmrc-red:pul-bangash",
+        "dmrc-red:tis-hazari",
+        "dmrc-red:kashmere-gate",
+        "dmrc-red:shastri-park",
+        "dmrc-red:seelampur",
+        "dmrc-red:welcome",
+        "dmrc-red:shahdara",
+        "dmrc-red:mansarovar-park",
+        "dmrc-red:jhilmil",
+        "dmrc-red:vivek-vihar",
+        "dmrc-red:shaheed-nagar",
+        "dmrc-red:raj-bagh",
+        "dmrc-red:rajendra-nagar",
+        "dmrc-red:shyam-park",
+        "dmrc-red:mohan-nagar",
+        "dmrc-red:arthala",
+        "dmrc-red:hindon-river",
+        "dmrc-red:shaheed-sthal"
+      ],
+      "segmentSeconds": [
+        127, 149, 93, 139, 139, 140, 108, 137, 146, 189, 102, 117, 135, 216, 171, 132, 139, 132,
+        134, 97, 169, 145, 133, 142, 148, 108, 162, 119
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 130,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-blue",
+      "operator": "dmrc",
+      "name": {
+        "en": "Blue Line",
+        "hi": "ब्लू लाइन"
+      },
+      "color": "#0072CE",
+      "stations": [
+        "dmrc-blue:dwarka-sector-21",
+        "dmrc-blue:dwarka-sector-8",
+        "dmrc-blue:dwarka-sector-9",
+        "dmrc-blue:dwarka-sector-10",
+        "dmrc-blue:dwarka-sector-11",
+        "dmrc-blue:dwarka-sector-12",
+        "dmrc-blue:dwarka-sector-13",
+        "dmrc-blue:dwarka-sector-14",
+        "dmrc-blue:dwarka",
+        "dmrc-blue:dwarka-mor",
+        "dmrc-blue:nawada",
+        "dmrc-blue:uttam-nagar-west",
+        "dmrc-blue:uttam-nagar-east",
+        "dmrc-blue:janakpuri-west",
+        "dmrc-blue:janakpuri-east",
+        "dmrc-blue:tilak-nagar",
+        "dmrc-blue:subhash-nagar",
+        "dmrc-blue:tagore-garden",
+        "dmrc-blue:rajouri-garden",
+        "dmrc-blue:ramesh-nagar",
+        "dmrc-blue:moti-nagar",
+        "dmrc-blue:kirti-nagar",
+        "dmrc-blue:shadipur",
+        "dmrc-blue:patel-nagar",
+        "dmrc-blue:rajendra-place",
+        "dmrc-blue:karol-bagh",
+        "dmrc-blue:jhandewalan",
+        "dmrc-blue:ramakrishna-ashram-marg",
+        "dmrc-blue:rajiv-chowk",
+        "dmrc-blue:barakhambha-road",
+        "dmrc-blue:mandi-house",
+        "dmrc-blue:supreme-court",
+        "dmrc-blue:indraprastha",
+        "dmrc-blue:yamuna-bank",
+        "dmrc-blue:akshardham",
+        "dmrc-blue:mayur-vihar-i",
+        "dmrc-blue:mayur-vihar-extension",
+        "dmrc-blue:new-ashok-nagar",
+        "dmrc-blue:noida-sector-15",
+        "dmrc-blue:noida-sector-16",
+        "dmrc-blue:noida-sector-18",
+        "dmrc-blue:botanical-garden",
+        "dmrc-blue:noida-golf-course",
+        "dmrc-blue:noida-city-centre",
+        "dmrc-blue:noida-sector-34",
+        "dmrc-blue:noida-sector-52",
+        "dmrc-blue:noida-sector-61",
+        "dmrc-blue:noida-sector-59",
+        "dmrc-blue:noida-sector-62",
+        "dmrc-blue:noida-electronic-city"
+      ],
+      "segmentSeconds": [
+        181, 123, 130, 124, 130, 115, 120, 159, 135, 137, 129, 124, 152, 119, 127, 121, 111, 135,
+        122, 140, 112, 115, 148, 118, 126, 133, 126, 148, 95, 125, 113, 106, 189, 146, 188, 138,
+        117, 132, 122, 136, 133, 142, 145, 120, 139, 140, 124, 137, 145
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 125,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-blue-branch",
+      "operator": "dmrc",
+      "name": {
+        "en": "Blue Line (Vaishali)",
+        "hi": "ब्लू लाइन (वैशाली)"
+      },
+      "color": "#0072CE",
+      "stations": [
+        "dmrc-blue-branch:yamuna-bank",
+        "dmrc-blue-branch:laxmi-nagar",
+        "dmrc-blue-branch:nirman-vihar",
+        "dmrc-blue-branch:preet-vihar",
+        "dmrc-blue-branch:karkarduma",
+        "dmrc-blue-branch:anand-vihar",
+        "dmrc-blue-branch:kaushambi",
+        "dmrc-blue-branch:vaishali"
+      ],
+      "segmentSeconds": [143, 134, 124, 145, 126, 112, 168],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 125,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-green",
+      "operator": "dmrc",
+      "name": {
+        "en": "Green Line",
+        "hi": "ग्रीन लाइन"
+      },
+      "color": "#009E49",
+      "stations": [
+        "dmrc-green:inderlok",
+        "dmrc-green:ashok-park-main",
+        "dmrc-green:punjabi-bagh",
+        "dmrc-green:punjabi-bagh-west",
+        "dmrc-green:shivaji-park",
+        "dmrc-green:madipur",
+        "dmrc-green:paschim-vihar-east",
+        "dmrc-green:paschim-vihar-west",
+        "dmrc-green:peera-garhi",
+        "dmrc-green:udyog-nagar",
+        "dmrc-green:surajmal-stadium",
+        "dmrc-green:nangloi",
+        "dmrc-green:nangloi-railway",
+        "dmrc-green:rajdhani-park",
+        "dmrc-green:mundka",
+        "dmrc-green:mundka-industrial-area",
+        "dmrc-green:ghevra",
+        "dmrc-green:tikri-kalan",
+        "dmrc-green:tikri-border",
+        "dmrc-green:pandit-shree-ram-sharma",
+        "dmrc-green:bahadurgarh-city",
+        "dmrc-green:brigadier-hoshiyar-singh"
+      ],
+      "segmentSeconds": [
+        153, 117, 99, 116, 132, 101, 124, 120, 137, 99, 117, 111, 140, 148, 149, 207, 191, 147, 145,
+        167, 183
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 130,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-green-branch",
+      "operator": "dmrc",
+      "name": {
+        "en": "Green Line (Kirti Nagar)",
+        "hi": "ग्रीन लाइन (कीर्ति नगर)"
+      },
+      "color": "#009E49",
+      "stations": [
+        "dmrc-green-branch:ashok-park-main",
+        "dmrc-green-branch:satguru-ramsingh-marg",
+        "dmrc-green-branch:kirti-nagar"
+      ],
+      "segmentSeconds": [131, 128],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 130,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-violet",
+      "operator": "dmrc",
+      "name": {
+        "en": "Violet Line",
+        "hi": "वायलेट लाइन"
+      },
+      "color": "#7B3F98",
+      "stations": [
+        "dmrc-violet:kashmere-gate",
+        "dmrc-violet:lal-quila",
+        "dmrc-violet:jama-masjid",
+        "dmrc-violet:delhi-gate",
+        "dmrc-violet:ito",
+        "dmrc-violet:mandi-house",
+        "dmrc-violet:janpath",
+        "dmrc-violet:central-secretariat",
+        "dmrc-violet:khan-market",
+        "dmrc-violet:jawaharlal-nehru-stadium",
+        "dmrc-violet:jangpura",
+        "dmrc-violet:lajpat-nagar",
+        "dmrc-violet:moolchand",
+        "dmrc-violet:kailash-colony",
+        "dmrc-violet:nehru-place",
+        "dmrc-violet:kalkaji-mandir",
+        "dmrc-violet:govind-puri",
+        "dmrc-violet:harkesh-nagar-okhla",
+        "dmrc-violet:jasola-apollo",
+        "dmrc-violet:sarita-vihar",
+        "dmrc-violet:mohan-estate",
+        "dmrc-violet:tughlakabad",
+        "dmrc-violet:badarpur-border",
+        "dmrc-violet:sarai",
+        "dmrc-violet:nhpc-chowk",
+        "dmrc-violet:mewala-maharajpur",
+        "dmrc-violet:sector-28",
+        "dmrc-violet:badhkal-mor",
+        "dmrc-violet:old-faridabad",
+        "dmrc-violet:neelam-chowk-ajronda",
+        "dmrc-violet:bata-chowk",
+        "dmrc-violet:escorts-mujesar",
+        "dmrc-violet:sant-surdas-sihi",
+        "dmrc-violet:raja-nahar-singh"
+      ],
+      "segmentSeconds": [
+        163, 112, 143, 142, 104, 161, 135, 221, 173, 108, 157, 103, 145, 128, 105, 105, 130, 119,
+        141, 138, 187, 147, 179, 222, 126, 138, 181, 153, 169, 148, 182, 182, 173
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 130,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-pink-ring",
+      "operator": "dmrc",
+      "name": {
+        "en": "Pink Line (Ring)",
+        "hi": "पिंक लाइन (रिंग)"
+      },
+      "color": "#E966A0",
+      "stations": [
+        "dmrc-pink-ring:maujpur-babarpur",
+        "dmrc-pink-ring:jaffrabad",
+        "dmrc-pink-ring:welcome",
+        "dmrc-pink-ring:east-azad-nagar",
+        "dmrc-pink-ring:krishna-nagar",
+        "dmrc-pink-ring:karkarduma-court",
+        "dmrc-pink-ring:karkarduma",
+        "dmrc-pink-ring:anand-vihar",
+        "dmrc-pink-ring:ip-extension",
+        "dmrc-pink-ring:mandawali-west-vinod-nagar",
+        "dmrc-pink-ring:east-vinod-nagar-mayur-vihar-ii",
+        "dmrc-pink-ring:trilokpuri-sanjay-lake",
+        "dmrc-pink-ring:shree-ram-mandir-mayur-vihar",
+        "dmrc-pink-ring:mayur-vihar-i",
+        "dmrc-pink-ring:sarai-kale-khan-nizamuddin",
+        "dmrc-pink-ring:ashram",
+        "dmrc-pink-ring:vinobapuri",
+        "dmrc-pink-ring:lajpat-nagar",
+        "dmrc-pink-ring:south-extension",
+        "dmrc-pink-ring:dilli-haat-ina",
+        "dmrc-pink-ring:sarojini-nagar",
+        "dmrc-pink-ring:bhikaji-cama-place",
+        "dmrc-pink-ring:sir-m-vishweshwaraiah-moti-bagh",
+        "dmrc-pink-ring:durgabai-deshmukh-south-campus",
+        "dmrc-pink-ring:delhi-cantt",
+        "dmrc-pink-ring:naraina-vihar",
+        "dmrc-pink-ring:mayapuri",
+        "dmrc-pink-ring:rajouri-garden",
+        "dmrc-pink-ring:esi-basaidarapur",
+        "dmrc-pink-ring:punjabi-bagh-west",
+        "dmrc-pink-ring:shakurpur",
+        "dmrc-pink-ring:netaji-subhash-place",
+        "dmrc-pink-ring:shalimar-bagh",
+        "dmrc-pink-ring:azadpur",
+        "dmrc-pink-ring:majlis-park",
+        "dmrc-pink-ring:burari",
+        "dmrc-pink-ring:jharoda-majra",
+        "dmrc-pink-ring:jagatpur-wazirabad",
+        "dmrc-pink-ring:soorghat",
+        "dmrc-pink-ring:nanaksar-sonia-vihar",
+        "dmrc-pink-ring:khajuri-khas",
+        "dmrc-pink-ring:bhajanpura",
+        "dmrc-pink-ring:yamuna-vihar",
+        "dmrc-pink-ring:maujpur-babarpur"
+      ],
+      "segmentSeconds": [
+        136, 137, 136, 118, 103, 133, 122, 179, 123, 90, 110, 148, 109, 333, 188, 137, 135, 183,
+        155, 121, 138, 163, 151, 323, 186, 169, 175, 111, 203, 184, 132, 152, 176, 208, 189, 162,
+        132, 145, 162, 143, 110, 158, 138
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 130,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-pink-shiv-vihar",
+      "operator": "dmrc",
+      "name": {
+        "en": "Pink Line (Shiv Vihar)",
+        "hi": "पिंक लाइन (शिव विहार)"
+      },
+      "color": "#E966A0",
+      "stations": [
+        "dmrc-pink-shiv-vihar:maujpur-babarpur",
+        "dmrc-pink-shiv-vihar:gokulpuri",
+        "dmrc-pink-shiv-vihar:johri-enclave",
+        "dmrc-pink-shiv-vihar:shiv-vihar"
+      ],
+      "segmentSeconds": [149, 142, 121],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 130,
+        "underground": false
+      }
+    },
+    {
+      "id": "dmrc-magenta",
+      "operator": "dmrc",
+      "name": {
+        "en": "Magenta Line",
+        "hi": "मैजेंटा लाइन"
+      },
+      "color": "#B52287",
+      "stations": [
+        "dmrc-magenta:botanical-garden",
+        "dmrc-magenta:okhla-bird-sanctuary",
+        "dmrc-magenta:kalindi-kunj",
+        "dmrc-magenta:jasola-vihar-shaheen-bagh",
+        "dmrc-magenta:okhla-vihar",
+        "dmrc-magenta:jamia-millia-islamia",
+        "dmrc-magenta:sukhdev-vihar",
+        "dmrc-magenta:okhla-nsic",
+        "dmrc-magenta:kalkaji-mandir",
+        "dmrc-magenta:nehru-enclave",
+        "dmrc-magenta:greater-kailash",
+        "dmrc-magenta:chirag-delhi",
+        "dmrc-magenta:panchsheel-park",
+        "dmrc-magenta:hauz-khas",
+        "dmrc-magenta:iit-delhi",
+        "dmrc-magenta:r-k-puram",
+        "dmrc-magenta:munirka",
+        "dmrc-magenta:vasant-vihar",
+        "dmrc-magenta:shankar-vihar",
+        "dmrc-magenta:terminal-1-igi-airport",
+        "dmrc-magenta:sadar-bazar-cantonment",
+        "dmrc-magenta:palam",
+        "dmrc-magenta:dashrath-puri",
+        "dmrc-magenta:dabri-mor-janakpuri-south",
+        "dmrc-magenta:janakpuri-west",
+        "dmrc-magenta:krishna-park-extension"
+      ],
+      "segmentSeconds": [
+        179, 170, 152, 185, 92, 138, 117, 150, 102, 152, 109, 118, 169, 132, 121, 144, 153, 207,
+        185, 184, 283, 159, 169, 174, 217
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 135,
+        "underground": true
+      }
+    },
+    {
+      "id": "dmrc-magenta-north",
+      "operator": "dmrc",
+      "name": {
+        "en": "Magenta Line (North)",
+        "hi": "मैजेंटा लाइन (उत्तर)"
+      },
+      "color": "#B52287",
+      "stations": [
+        "dmrc-magenta-north:majlis-park",
+        "dmrc-magenta-north:bhalaswa",
+        "dmrc-magenta-north:haiderpur-badli-mor",
+        "dmrc-magenta-north:haiderpur-village",
+        "dmrc-magenta-north:north-pitampura-prashant-vihar",
+        "dmrc-magenta-north:madhuban-chowk",
+        "dmrc-magenta-north:deepali-chowk"
+      ],
+      "segmentSeconds": [197, 203, 113, 153, 152, 148],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 135,
+        "underground": true
+      }
+    },
+    {
+      "id": "dmrc-airport",
+      "operator": "dmrc",
+      "name": {
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस"
+      },
+      "color": "#F37021",
+      "stations": [
+        "dmrc-airport:new-delhi",
+        "dmrc-airport:shivaji-stadium",
+        "dmrc-airport:dhaula-kuan",
+        "dmrc-airport:delhi-aerocity",
+        "dmrc-airport:igi-airport",
+        "dmrc-airport:dwarka-sector-21",
+        "dmrc-airport:yashobhoomi-dwarka-sector-25"
+      ],
+      "segmentSeconds": [155, 386, 380, 235, 202, 124],
+      "engine": {
+        "dwellSeconds": 35,
+        "maxSpeedKmh": 120,
+        "typicalGapSeconds": 300,
+        "underground": true
+      }
+    },
+    {
+      "id": "dmrc-grey",
+      "operator": "dmrc",
+      "name": {
+        "en": "Grey Line",
+        "hi": "ग्रे लाइन"
+      },
+      "color": "#8C9296",
+      "stations": [
+        "dmrc-grey:dwarka",
+        "dmrc-grey:nangli",
+        "dmrc-grey:najafgarh",
+        "dmrc-grey:dhansa-bus-stand"
+      ],
+      "segmentSeconds": [139, 233, 108],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 135,
+        "underground": false
+      }
+    },
+    {
+      "id": "rapid-main",
+      "operator": "rapid",
+      "name": {
+        "en": "Rapid Metro",
+        "hi": "रैपिड मेट्रो"
+      },
+      "color": "#00A3E0",
+      "stations": [
+        "rapid-main:sector-55-56",
+        "rapid-main:sector-54-chowk",
+        "rapid-main:sector-53-54",
+        "rapid-main:sector-42-43",
+        "rapid-main:dlf-phase-1",
+        "rapid-main:sikanderpur",
+        "rapid-main:dlf-phase-2"
+      ],
+      "segmentSeconds": [144, 190, 164, 193, 144, 113],
+      "engine": {
+        "dwellSeconds": 20,
+        "maxSpeedKmh": 65,
+        "typicalGapSeconds": 110,
+        "underground": false
+      }
+    },
+    {
+      "id": "rapid-loop",
+      "operator": "rapid",
+      "name": {
+        "en": "Rapid Metro (Cyber City Loop)",
+        "hi": "रैपिड मेट्रो (साइबर सिटी लूप)"
+      },
+      "color": "#00A3E0",
+      "stations": [
+        "rapid-loop:dlf-phase-2",
+        "rapid-loop:dlf-phase-3",
+        "rapid-loop:moulsari-avenue",
+        "rapid-loop:cyber-city",
+        "rapid-loop:belvedere-towers",
+        "rapid-loop:dlf-phase-2"
+      ],
+      "segmentSeconds": [106, 119, 100, 110, 105],
+      "engine": {
+        "dwellSeconds": 20,
+        "maxSpeedKmh": 65,
+        "typicalGapSeconds": 100,
+        "underground": false
+      }
+    },
+    {
+      "id": "nmrc-aqua",
+      "operator": "nmrc",
+      "name": {
+        "en": "Aqua Line",
+        "hi": "एक्वा लाइन"
+      },
+      "color": "#00B5B8",
+      "stations": [
+        "nmrc-aqua:noida-sector-51",
+        "nmrc-aqua:noida-sector-50",
+        "nmrc-aqua:noida-sector-76",
+        "nmrc-aqua:noida-sector-101",
+        "nmrc-aqua:noida-sector-81",
+        "nmrc-aqua:nsez",
+        "nmrc-aqua:noida-sector-83",
+        "nmrc-aqua:noida-sector-137",
+        "nmrc-aqua:noida-sector-142",
+        "nmrc-aqua:noida-sector-143",
+        "nmrc-aqua:noida-sector-144",
+        "nmrc-aqua:noida-sector-145",
+        "nmrc-aqua:noida-sector-146",
+        "nmrc-aqua:noida-sector-147",
+        "nmrc-aqua:noida-sector-148",
+        "nmrc-aqua:knowledge-park-ii",
+        "nmrc-aqua:pari-chowk",
+        "nmrc-aqua:alpha-1",
+        "nmrc-aqua:delta-1",
+        "nmrc-aqua:gnida-office",
+        "nmrc-aqua:depot"
+      ],
+      "segmentSeconds": [
+        148, 126, 137, 116, 197, 135, 160, 170, 130, 153, 142, 178, 163, 173, 243, 129, 121, 165,
+        145, 115
+      ],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 80,
+        "typicalGapSeconds": 135,
+        "underground": false
+      }
+    },
+    {
+      "id": "ncrtc-namo-bharat",
+      "operator": "ncrtc",
+      "name": {
+        "en": "Namo Bharat RRTS",
+        "hi": "नमो भारत आरआरटीएस"
+      },
+      "color": "#C8102E",
+      "stations": [
+        "ncrtc-namo-bharat:sarai-kale-khan",
+        "ncrtc-namo-bharat:new-ashok-nagar",
+        "ncrtc-namo-bharat:anand-vihar",
+        "ncrtc-namo-bharat:sahibabad",
+        "ncrtc-namo-bharat:ghaziabad",
+        "ncrtc-namo-bharat:guldhar",
+        "ncrtc-namo-bharat:duhai",
+        "ncrtc-namo-bharat:murad-nagar",
+        "ncrtc-namo-bharat:modinagar-south",
+        "ncrtc-namo-bharat:modinagar-north",
+        "ncrtc-namo-bharat:meerut-south",
+        "ncrtc-namo-bharat:shatabdi-nagar",
+        "ncrtc-namo-bharat:begumpul",
+        "ncrtc-namo-bharat:modipuram"
+      ],
+      "segmentSeconds": [231, 310, 275, 236, 230, 215, 301, 330, 211, 386, 304, 305, 388],
+      "engine": {
+        "dwellSeconds": 40,
+        "maxSpeedKmh": 160,
+        "typicalGapSeconds": 300,
+        "underground": false
+      }
+    },
+    {
+      "id": "ncrtc-namo-bharat-duhai-depot",
+      "operator": "ncrtc",
+      "name": {
+        "en": "Namo Bharat (Duhai Depot)",
+        "hi": "नमो भारत (दुहाई डिपो)"
+      },
+      "color": "#C8102E",
+      "stations": [
+        "ncrtc-namo-bharat-duhai-depot:duhai",
+        "ncrtc-namo-bharat-duhai-depot:duhai-depot"
+      ],
+      "segmentSeconds": [129],
+      "engine": {
+        "dwellSeconds": 40,
+        "maxSpeedKmh": 160,
+        "typicalGapSeconds": 240,
+        "underground": false
+      }
+    },
+    {
+      "id": "meerut-line-1",
+      "operator": "meerut",
+      "name": {
+        "en": "Meerut Metro",
+        "hi": "मेरठ मेट्रो"
+      },
+      "color": "#008B8B",
+      "stations": [
+        "meerut-line-1:meerut-south",
+        "meerut-line-1:partapur",
+        "meerut-line-1:rithani",
+        "meerut-line-1:shatabdi-nagar",
+        "meerut-line-1:brahmapuri",
+        "meerut-line-1:meerut-central",
+        "meerut-line-1:bhainsali",
+        "meerut-line-1:begumpul",
+        "meerut-line-1:mes-colony",
+        "meerut-line-1:daurli",
+        "meerut-line-1:meerut-north",
+        "meerut-line-1:modipuram"
+      ],
+      "segmentSeconds": [181, 123, 160, 138, 125, 147, 103, 158, 190, 120, 156],
+      "engine": {
+        "dwellSeconds": 25,
+        "maxSpeedKmh": 120,
+        "typicalGapSeconds": 135,
+        "underground": false
+      }
+    }
+  ],
+  "stations": {
+    "dmrc-yellow:samaypur-badli": {
+      "name": {
+        "en": "Samaypur Badli",
+        "hi": "समयपुर बादली"
+      },
+      "lat": 28.744641,
+      "lon": 77.13827,
+      "map": {
+        "x": 420,
+        "y": 60
+      },
+      "underground": false
+    },
+    "dmrc-yellow:rohini-sector-18-19": {
+      "name": {
+        "en": "Rohini Sector 18, 19",
+        "hi": "रोहिणी सेक्टर 18, 19"
+      },
+      "lat": 28.73838,
+      "lon": 77.139853,
+      "map": {
+        "x": 440,
+        "y": 80
+      },
+      "underground": false
+    },
+    "dmrc-yellow:haiderpur-badli-mor": {
+      "name": {
+        "en": "Haiderpur Badli Mor",
+        "hi": "हैदरपुर बादली मोड़"
+      },
+      "lat": 28.72994,
+      "lon": 77.149104,
+      "map": {
+        "x": 460,
+        "y": 100
+      },
+      "underground": false
+    },
+    "dmrc-yellow:jahangirpuri": {
+      "name": {
+        "en": "Jahangirpuri",
+        "hi": "जहांगीरपुरी"
+      },
+      "lat": 28.725972,
+      "lon": 77.162658,
+      "map": {
+        "x": 460,
+        "y": 125
+      },
+      "underground": false
+    },
+    "dmrc-yellow:adarsh-nagar": {
+      "name": {
+        "en": "Adarsh Nagar",
+        "hi": "आदर्श नगर"
+      },
+      "lat": 28.71658,
+      "lon": 77.170422,
+      "map": {
+        "x": 460,
+        "y": 150
+      },
+      "underground": false
+    },
+    "dmrc-yellow:azadpur": {
+      "name": {
+        "en": "Azadpur",
+        "hi": "आजा़दपुर"
+      },
+      "lat": 28.707045,
+      "lon": 77.180372,
+      "map": {
+        "x": 460,
+        "y": 175
+      },
+      "underground": true
+    },
+    "dmrc-yellow:model-town": {
+      "name": {
+        "en": "Model Town",
+        "hi": "मॉडल टाउन"
+      },
+      "lat": 28.702714,
+      "lon": 77.193991,
+      "map": {
+        "x": 460,
+        "y": 198.3
+      },
+      "underground": false
+    },
+    "dmrc-yellow:gtb-nagar": {
+      "name": {
+        "en": "GTB Nagar",
+        "hi": "गुरु तेग बहादुर नगर"
+      },
+      "lat": 28.698133,
+      "lon": 77.2064,
+      "map": {
+        "x": 460,
+        "y": 221.7
+      },
+      "underground": false
+    },
+    "dmrc-yellow:vishwa-vidyalaya": {
+      "name": {
+        "en": "Vishwa Vidyalaya",
+        "hi": "विश्व विद्यालय"
+      },
+      "lat": 28.695077,
+      "lon": 77.214746,
+      "map": {
+        "x": 460,
+        "y": 245
+      },
+      "underground": true
+    },
+    "dmrc-yellow:vidhan-sabha": {
+      "name": {
+        "en": "Vidhan Sabha",
+        "hi": "विधान सभा"
+      },
+      "lat": 28.686322,
+      "lon": 77.221727,
+      "map": {
+        "x": 460,
+        "y": 268.3
+      },
+      "underground": true
+    },
+    "dmrc-yellow:civil-lines": {
+      "name": {
+        "en": "Civil Lines",
+        "hi": "सिविल लाइन्स"
+      },
+      "lat": 28.676851,
+      "lon": 77.22503,
+      "map": {
+        "x": 460,
+        "y": 291.7
+      },
+      "underground": true
+    },
+    "dmrc-yellow:kashmere-gate": {
+      "name": {
+        "en": "Kashmere Gate",
+        "hi": "कश्मीरी गेट"
+      },
+      "lat": 28.667449,
+      "lon": 77.228249,
+      "map": {
+        "x": 460,
+        "y": 315
+      },
+      "underground": true
+    },
+    "dmrc-yellow:chandni-chowk": {
+      "name": {
+        "en": "Chandni Chowk",
+        "hi": "चाँदनी चौक"
+      },
+      "lat": 28.658423,
+      "lon": 77.230338,
+      "map": {
+        "x": 460,
+        "y": 338.3
+      },
+      "underground": true
+    },
+    "dmrc-yellow:chawri-bazaar": {
+      "name": {
+        "en": "Chawri Bazaar",
+        "hi": "चावड़ी बाज़ार"
+      },
+      "lat": 28.649265,
+      "lon": 77.226515,
+      "map": {
+        "x": 460,
+        "y": 361.7
+      },
+      "underground": true
+    },
+    "dmrc-yellow:new-delhi": {
+      "name": {
+        "en": "New Delhi",
+        "hi": "नई दिल्ली"
+      },
+      "lat": 28.643483,
+      "lon": 77.222742,
+      "map": {
+        "x": 460,
+        "y": 385
+      },
+      "underground": true
+    },
+    "dmrc-yellow:rajiv-chowk": {
+      "name": {
+        "en": "Rajiv Chowk",
+        "hi": "राजीव चौक"
+      },
+      "lat": 28.632706,
+      "lon": 77.219312,
+      "map": {
+        "x": 460,
+        "y": 415
+      },
+      "underground": true
+    },
+    "dmrc-yellow:patel-chowk": {
+      "name": {
+        "en": "Patel Chowk",
+        "hi": "पटेल चौक"
+      },
+      "lat": 28.622966,
+      "lon": 77.214031,
+      "map": {
+        "x": 460,
+        "y": 447.5
+      },
+      "underground": true
+    },
+    "dmrc-yellow:central-secretariat": {
+      "name": {
+        "en": "Central Secretariat",
+        "hi": "सेंट्रल सेक्रेटेरिएट"
+      },
+      "lat": 28.615879,
+      "lon": 77.212282,
+      "map": {
+        "x": 460,
+        "y": 480
+      },
+      "underground": true
+    },
+    "dmrc-yellow:udyog-bhawan": {
+      "name": {
+        "en": "Udyog Bhawan",
+        "hi": "उद्योग भवन"
+      },
+      "lat": 28.609514,
+      "lon": 77.211796,
+      "map": {
+        "x": 460,
+        "y": 501.3
+      },
+      "underground": true
+    },
+    "dmrc-yellow:lok-kalyan-marg": {
+      "name": {
+        "en": "Lok Kalyan Marg",
+        "hi": "लोक कल्याण मार्ग"
+      },
+      "lat": 28.597351,
+      "lon": 77.211097,
+      "map": {
+        "x": 460,
+        "y": 522.5
+      },
+      "underground": true
+    },
+    "dmrc-yellow:jor-bagh": {
+      "name": {
+        "en": "Jor Bagh",
+        "hi": "जोर बाग"
+      },
+      "lat": 28.586509,
+      "lon": 77.212527,
+      "map": {
+        "x": 460,
+        "y": 543.8
+      },
+      "underground": true
+    },
+    "dmrc-yellow:dilli-haat-ina": {
+      "name": {
+        "en": "Dilli Haat - INA",
+        "hi": "दिल्ली हाट - आई एन ए"
+      },
+      "lat": 28.574177,
+      "lon": 77.209302,
+      "map": {
+        "x": 460,
+        "y": 565
+      },
+      "underground": true
+    },
+    "dmrc-yellow:aiims": {
+      "name": {
+        "en": "AIIMS",
+        "hi": "एम्स"
+      },
+      "lat": 28.56686,
+      "lon": 77.207806,
+      "map": {
+        "x": 460,
+        "y": 588.3
+      },
+      "underground": true
+    },
+    "dmrc-yellow:green-park": {
+      "name": {
+        "en": "Green Park",
+        "hi": "ग्रीन पार्क"
+      },
+      "lat": 28.558007,
+      "lon": 77.206793,
+      "map": {
+        "x": 460,
+        "y": 611.7
+      },
+      "underground": true
+    },
+    "dmrc-yellow:hauz-khas": {
+      "name": {
+        "en": "Hauz Khas",
+        "hi": "हौज़ खास"
+      },
+      "lat": 28.544256,
+      "lon": 77.206707,
+      "map": {
+        "x": 460,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-yellow:malviya-nagar": {
+      "name": {
+        "en": "Malviya Nagar",
+        "hi": "मालवीय नगर"
+      },
+      "lat": 28.529066,
+      "lon": 77.204824,
+      "map": {
+        "x": 460,
+        "y": 658.3
+      },
+      "underground": true
+    },
+    "dmrc-yellow:saket": {
+      "name": {
+        "en": "Saket",
+        "hi": "साकेत"
+      },
+      "lat": 28.521168,
+      "lon": 77.202224,
+      "map": {
+        "x": 460,
+        "y": 681.7
+      },
+      "underground": true
+    },
+    "dmrc-yellow:qutab-minar": {
+      "name": {
+        "en": "Qutab Minar",
+        "hi": "क़ुतुब मिनार"
+      },
+      "lat": 28.512951,
+      "lon": 77.186453,
+      "map": {
+        "x": 460,
+        "y": 705
+      },
+      "underground": false
+    },
+    "dmrc-yellow:chhatarpur": {
+      "name": {
+        "en": "Chhatarpur",
+        "hi": "छत्तरपुर"
+      },
+      "lat": 28.506724,
+      "lon": 77.175002,
+      "map": {
+        "x": 460,
+        "y": 728.3
+      },
+      "underground": false
+    },
+    "dmrc-yellow:sultanpur": {
+      "name": {
+        "en": "Sultanpur",
+        "hi": "सुल्तानपुर"
+      },
+      "lat": 28.499123,
+      "lon": 77.161374,
+      "map": {
+        "x": 460,
+        "y": 751.7
+      },
+      "underground": false
+    },
+    "dmrc-yellow:ghitorni": {
+      "name": {
+        "en": "Ghitorni",
+        "hi": "घिटोरनी"
+      },
+      "lat": 28.493751,
+      "lon": 77.149187,
+      "map": {
+        "x": 460,
+        "y": 775
+      },
+      "underground": false
+    },
+    "dmrc-yellow:arjan-garh": {
+      "name": {
+        "en": "Arjan Garh",
+        "hi": "अरजन गढ़"
+      },
+      "lat": 28.480735,
+      "lon": 77.125762,
+      "map": {
+        "x": 460,
+        "y": 798.3
+      },
+      "underground": false
+    },
+    "dmrc-yellow:guru-dronacharya": {
+      "name": {
+        "en": "Guru Dronacharya",
+        "hi": "गुरु द्रोणाचार्य"
+      },
+      "lat": 28.482021,
+      "lon": 77.102268,
+      "map": {
+        "x": 460,
+        "y": 821.7
+      },
+      "underground": false
+    },
+    "dmrc-yellow:sikanderpur": {
+      "name": {
+        "en": "Sikanderpur",
+        "hi": "सिकंदरपुर"
+      },
+      "lat": 28.481272,
+      "lon": 77.093002,
+      "map": {
+        "x": 460,
+        "y": 845
+      },
+      "underground": false
+    },
+    "dmrc-yellow:m-g-road": {
+      "name": {
+        "en": "M G Road",
+        "hi": "एम जी रोड"
+      },
+      "lat": 28.479554,
+      "lon": 77.079893,
+      "map": {
+        "x": 460,
+        "y": 871.7
+      },
+      "underground": false
+    },
+    "dmrc-yellow:iffco-chowk": {
+      "name": {
+        "en": "IFFCO Chowk",
+        "hi": "इफ़को चॉक"
+      },
+      "lat": 28.472328,
+      "lon": 77.072422,
+      "map": {
+        "x": 460,
+        "y": 898.3
+      },
+      "underground": false
+    },
+    "dmrc-yellow:millennium-city-centre-gurugram": {
+      "name": {
+        "en": "Millennium City Centre Gurugram",
+        "hi": "मिलेनियम सिटी सेंटर गुरूग्राम"
+      },
+      "lat": 28.459343,
+      "lon": 77.072657,
+      "map": {
+        "x": 460,
+        "y": 925
+      },
+      "underground": false
+    },
+    "dmrc-red:rithala": {
+      "name": {
+        "en": "Rithala",
+        "hi": "रिठाला"
+      },
+      "lat": 28.720806,
+      "lon": 77.107181,
+      "map": {
+        "x": 175,
+        "y": 130
+      },
+      "underground": false
+    },
+    "dmrc-red:rohini-west": {
+      "name": {
+        "en": "Rohini West",
+        "hi": "रोहिणी वेस्ट"
+      },
+      "lat": 28.714957,
+      "lon": 77.115385,
+      "map": {
+        "x": 195,
+        "y": 150
+      },
+      "underground": false
+    },
+    "dmrc-red:rohini-east": {
+      "name": {
+        "en": "Rohini East",
+        "hi": "रोहिणी ईस्ट"
+      },
+      "lat": 28.707577,
+      "lon": 77.125997,
+      "map": {
+        "x": 215,
+        "y": 170
+      },
+      "underground": false
+    },
+    "dmrc-red:madhuban-chowk": {
+      "name": {
+        "en": "Madhuban Chowk",
+        "hi": "मधुबन चौक"
+      },
+      "lat": 28.703567,
+      "lon": 77.130072,
+      "map": {
+        "x": 235,
+        "y": 190
+      },
+      "underground": false
+    },
+    "dmrc-red:kohat-enclave": {
+      "name": {
+        "en": "Kohat Enclave",
+        "hi": "कोहाट एनक्लेव"
+      },
+      "lat": 28.698041,
+      "lon": 77.140539,
+      "map": {
+        "x": 257.5,
+        "y": 212.5
+      },
+      "underground": false
+    },
+    "dmrc-red:netaji-subhash-place": {
+      "name": {
+        "en": "Netaji Subhash Place",
+        "hi": "नेताजी सुभाष प्लेस"
+      },
+      "lat": 28.696048,
+      "lon": 77.152486,
+      "map": {
+        "x": 280,
+        "y": 235
+      },
+      "underground": true
+    },
+    "dmrc-red:keshav-puram": {
+      "name": {
+        "en": "Keshav Puram",
+        "hi": "केशव पुरम"
+      },
+      "lat": 28.688926,
+      "lon": 77.161683,
+      "map": {
+        "x": 296.7,
+        "y": 251.7
+      },
+      "underground": false
+    },
+    "dmrc-red:kanhaiya-nagar": {
+      "name": {
+        "en": "Kanhaiya Nagar",
+        "hi": "कन्हैया नगर"
+      },
+      "lat": 28.682408,
+      "lon": 77.164775,
+      "map": {
+        "x": 313.3,
+        "y": 268.3
+      },
+      "underground": false
+    },
+    "dmrc-red:inderlok": {
+      "name": {
+        "en": "Inderlok",
+        "hi": "इंद्रलोक"
+      },
+      "lat": 28.672707,
+      "lon": 77.169187,
+      "map": {
+        "x": 330,
+        "y": 285
+      },
+      "underground": false
+    },
+    "dmrc-red:shastri-nagar": {
+      "name": {
+        "en": "Shastri Nagar",
+        "hi": "शास्त्री नगर"
+      },
+      "lat": 28.670088,
+      "lon": 77.181859,
+      "map": {
+        "x": 345,
+        "y": 300
+      },
+      "underground": false
+    },
+    "dmrc-red:pratap-nagar": {
+      "name": {
+        "en": "Pratap Nagar",
+        "hi": "प्रताप नगर"
+      },
+      "lat": 28.668507,
+      "lon": 77.200493,
+      "map": {
+        "x": 360,
+        "y": 315
+      },
+      "underground": false
+    },
+    "dmrc-red:pul-bangash": {
+      "name": {
+        "en": "Pul Bangash",
+        "hi": "पुल बंगश"
+      },
+      "lat": 28.666407,
+      "lon": 77.207416,
+      "map": {
+        "x": 393.3,
+        "y": 315
+      },
+      "underground": false
+    },
+    "dmrc-red:tis-hazari": {
+      "name": {
+        "en": "Tis Hazari",
+        "hi": "तीस हजा़री"
+      },
+      "lat": 28.667163,
+      "lon": 77.216631,
+      "map": {
+        "x": 426.7,
+        "y": 315
+      },
+      "underground": false
+    },
+    "dmrc-red:kashmere-gate": {
+      "name": {
+        "en": "Kashmere Gate",
+        "hi": "कश्मीरी गेट"
+      },
+      "lat": 28.667449,
+      "lon": 77.228249,
+      "map": {
+        "x": 460,
+        "y": 315
+      },
+      "underground": true
+    },
+    "dmrc-red:shastri-park": {
+      "name": {
+        "en": "Shastri Park",
+        "hi": "शास्त्री पार्क"
+      },
+      "lat": 28.668434,
+      "lon": 77.25053,
+      "map": {
+        "x": 492.5,
+        "y": 282.5
+      },
+      "underground": false
+    },
+    "dmrc-red:seelampur": {
+      "name": {
+        "en": "Seelampur",
+        "hi": "सीलमपुर"
+      },
+      "lat": 28.669816,
+      "lon": 77.266814,
+      "map": {
+        "x": 525,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:welcome": {
+      "name": {
+        "en": "Welcome",
+        "hi": "वेलकम"
+      },
+      "lat": 28.671791,
+      "lon": 77.277847,
+      "map": {
+        "x": 625,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:shahdara": {
+      "name": {
+        "en": "Shahdara",
+        "hi": "शाहदरा"
+      },
+      "lat": 28.67343,
+      "lon": 77.289886,
+      "map": {
+        "x": 643.3,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:mansarovar-park": {
+      "name": {
+        "en": "Mansarovar Park",
+        "hi": "मानसरोवर पार्क"
+      },
+      "lat": 28.675385,
+      "lon": 77.300868,
+      "map": {
+        "x": 661.7,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:jhilmil": {
+      "name": {
+        "en": "Jhilmil",
+        "hi": "झिलमिल"
+      },
+      "lat": 28.67572,
+      "lon": 77.312395,
+      "map": {
+        "x": 680,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:vivek-vihar": {
+      "name": {
+        "en": "Vivek Vihar",
+        "hi": "विवेक विहार"
+      },
+      "lat": 28.673191,
+      "lon": 77.318295,
+      "map": {
+        "x": 698.3,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:shaheed-nagar": {
+      "name": {
+        "en": "Shaheed Nagar",
+        "hi": "शहीद नगर"
+      },
+      "lat": 28.676662,
+      "lon": 77.333915,
+      "map": {
+        "x": 716.7,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:raj-bagh": {
+      "name": {
+        "en": "Raj Bagh",
+        "hi": "राज बाग"
+      },
+      "lat": 28.677088,
+      "lon": 77.346828,
+      "map": {
+        "x": 735,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:rajendra-nagar": {
+      "name": {
+        "en": "Rajendra Nagar",
+        "hi": "राजेंद्र नगर"
+      },
+      "lat": 28.677611,
+      "lon": 77.358143,
+      "map": {
+        "x": 753.3,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:shyam-park": {
+      "name": {
+        "en": "Shyam Park",
+        "hi": "श्याम पार्क"
+      },
+      "lat": 28.678228,
+      "lon": 77.370645,
+      "map": {
+        "x": 771.7,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:mohan-nagar": {
+      "name": {
+        "en": "Mohan Nagar",
+        "hi": "मोहन नगर"
+      },
+      "lat": 28.678537,
+      "lon": 77.384003,
+      "map": {
+        "x": 790,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:arthala": {
+      "name": {
+        "en": "Arthala",
+        "hi": "अर्थला"
+      },
+      "lat": 28.676999,
+      "lon": 77.391892,
+      "map": {
+        "x": 808.3,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:hindon-river": {
+      "name": {
+        "en": "Hindon River",
+        "hi": "हिंडन रिवर"
+      },
+      "lat": 28.673429,
+      "lon": 77.406537,
+      "map": {
+        "x": 826.7,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-red:shaheed-sthal": {
+      "name": {
+        "en": "Shaheed Sthal",
+        "hi": "शहीद स्थल न्यू बस अड्डा"
+      },
+      "lat": 28.670645,
+      "lon": 77.415474,
+      "map": {
+        "x": 845,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-21": {
+      "name": {
+        "en": "Dwarka Sector 21",
+        "hi": "द्वारका सेक्टर 21"
+      },
+      "lat": 28.551922,
+      "lon": 77.05856,
+      "map": {
+        "x": 90,
+        "y": 650
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-8": {
+      "name": {
+        "en": "Dwarka Sector 8",
+        "hi": "द्वारका सेक्टर 8"
+      },
+      "lat": 28.565611,
+      "lon": 77.067037,
+      "map": {
+        "x": 90,
+        "y": 633.8
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-9": {
+      "name": {
+        "en": "Dwarka Sector 9",
+        "hi": "द्वारका सेक्टर 9"
+      },
+      "lat": 28.574272,
+      "lon": 77.065332,
+      "map": {
+        "x": 90,
+        "y": 617.5
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-10": {
+      "name": {
+        "en": "Dwarka Sector 10",
+        "hi": "द्वारका सेक्टर 10"
+      },
+      "lat": 28.581058,
+      "lon": 77.0575,
+      "map": {
+        "x": 90,
+        "y": 601.3
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-11": {
+      "name": {
+        "en": "Dwarka Sector 11",
+        "hi": "द्वारका सेक्टर 11"
+      },
+      "lat": 28.586443,
+      "lon": 77.049443,
+      "map": {
+        "x": 90,
+        "y": 585
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-12": {
+      "name": {
+        "en": "Dwarka Sector 12",
+        "hi": "द्वारका सेक्टर 12"
+      },
+      "lat": 28.592236,
+      "lon": 77.040732,
+      "map": {
+        "x": 90,
+        "y": 568.8
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-13": {
+      "name": {
+        "en": "Dwarka Sector 13",
+        "hi": "द्वारका सेक्टर 13"
+      },
+      "lat": 28.597009,
+      "lon": 77.033541,
+      "map": {
+        "x": 90,
+        "y": 552.5
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-sector-14": {
+      "name": {
+        "en": "Dwarka Sector 14",
+        "hi": "द्वारका सेक्टर 14"
+      },
+      "lat": 28.602222,
+      "lon": 77.025976,
+      "map": {
+        "x": 90,
+        "y": 536.3
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka": {
+      "name": {
+        "en": "Dwarka",
+        "hi": "द्वारका"
+      },
+      "lat": 28.614936,
+      "lon": 77.022763,
+      "map": {
+        "x": 90,
+        "y": 520
+      },
+      "underground": false
+    },
+    "dmrc-blue:dwarka-mor": {
+      "name": {
+        "en": "Dwarka Mor",
+        "hi": "द्वारका मोड़"
+      },
+      "lat": 28.61931,
+      "lon": 77.033279,
+      "map": {
+        "x": 100,
+        "y": 510
+      },
+      "underground": false
+    },
+    "dmrc-blue:nawada": {
+      "name": {
+        "en": "Nawada",
+        "hi": "नवादा"
+      },
+      "lat": 28.620276,
+      "lon": 77.045079,
+      "map": {
+        "x": 110,
+        "y": 500
+      },
+      "underground": false
+    },
+    "dmrc-blue:uttam-nagar-west": {
+      "name": {
+        "en": "Uttam Nagar West",
+        "hi": "उत्तम नगर पश्चिम"
+      },
+      "lat": 28.621757,
+      "lon": 77.055712,
+      "map": {
+        "x": 120,
+        "y": 490
+      },
+      "underground": false
+    },
+    "dmrc-blue:uttam-nagar-east": {
+      "name": {
+        "en": "Uttam Nagar East",
+        "hi": "उत्तम नगर पूर्व"
+      },
+      "lat": 28.624847,
+      "lon": 77.065286,
+      "map": {
+        "x": 130,
+        "y": 480
+      },
+      "underground": false
+    },
+    "dmrc-blue:janakpuri-west": {
+      "name": {
+        "en": "Janakpuri West",
+        "hi": "जनकपुरी वेस्ट"
+      },
+      "lat": 28.629584,
+      "lon": 77.078085,
+      "map": {
+        "x": 140,
+        "y": 470
+      },
+      "underground": true
+    },
+    "dmrc-blue:janakpuri-east": {
+      "name": {
+        "en": "Janakpuri East",
+        "hi": "जनकपुरी पूर्व"
+      },
+      "lat": 28.633021,
+      "lon": 77.086757,
+      "map": {
+        "x": 151,
+        "y": 459
+      },
+      "underground": false
+    },
+    "dmrc-blue:tilak-nagar": {
+      "name": {
+        "en": "Tilak Nagar",
+        "hi": "तिलक नगर"
+      },
+      "lat": 28.636548,
+      "lon": 77.096496,
+      "map": {
+        "x": 162,
+        "y": 448
+      },
+      "underground": false
+    },
+    "dmrc-blue:subhash-nagar": {
+      "name": {
+        "en": "Subhash Nagar",
+        "hi": "सुभाष नगर"
+      },
+      "lat": 28.640459,
+      "lon": 77.105182,
+      "map": {
+        "x": 173,
+        "y": 437
+      },
+      "underground": false
+    },
+    "dmrc-blue:tagore-garden": {
+      "name": {
+        "en": "Tagore Garden",
+        "hi": "टैगोर गार्डन"
+      },
+      "lat": 28.643726,
+      "lon": 77.11282,
+      "map": {
+        "x": 184,
+        "y": 426
+      },
+      "underground": false
+    },
+    "dmrc-blue:rajouri-garden": {
+      "name": {
+        "en": "Rajouri Garden",
+        "hi": "राजौरी गार्डन"
+      },
+      "lat": 28.649056,
+      "lon": 77.12272,
+      "map": {
+        "x": 195,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:ramesh-nagar": {
+      "name": {
+        "en": "Ramesh Nagar",
+        "hi": "रमेश नगर"
+      },
+      "lat": 28.652744,
+      "lon": 77.13165,
+      "map": {
+        "x": 211.7,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:moti-nagar": {
+      "name": {
+        "en": "Moti Nagar",
+        "hi": "मोती नगर"
+      },
+      "lat": 28.657859,
+      "lon": 77.142429,
+      "map": {
+        "x": 228.3,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:kirti-nagar": {
+      "name": {
+        "en": "Kirti Nagar",
+        "hi": "कीर्ति नगर"
+      },
+      "lat": 28.655746,
+      "lon": 77.150663,
+      "map": {
+        "x": 245,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:shadipur": {
+      "name": {
+        "en": "Shadipur",
+        "hi": "शादीपुर"
+      },
+      "lat": 28.651583,
+      "lon": 77.158259,
+      "map": {
+        "x": 275.7,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:patel-nagar": {
+      "name": {
+        "en": "Patel Nagar",
+        "hi": "पटेल नगर"
+      },
+      "lat": 28.645013,
+      "lon": 77.169282,
+      "map": {
+        "x": 306.4,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:rajendra-place": {
+      "name": {
+        "en": "Rajendra Place",
+        "hi": "राजेंद्र प्लेस"
+      },
+      "lat": 28.642495,
+      "lon": 77.178276,
+      "map": {
+        "x": 337.1,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:karol-bagh": {
+      "name": {
+        "en": "Karol Bagh",
+        "hi": "करोल बाग"
+      },
+      "lat": 28.644012,
+      "lon": 77.188524,
+      "map": {
+        "x": 367.9,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:jhandewalan": {
+      "name": {
+        "en": "Jhandewalan",
+        "hi": "झंडेवालान"
+      },
+      "lat": 28.644319,
+      "lon": 77.199917,
+      "map": {
+        "x": 398.6,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:ramakrishna-ashram-marg": {
+      "name": {
+        "en": "Ramakrishna Ashram Marg",
+        "hi": "रामकृष्ण आश्रम मार्ग"
+      },
+      "lat": 28.639244,
+      "lon": 77.208579,
+      "map": {
+        "x": 429.3,
+        "y": 415
+      },
+      "underground": true
+    },
+    "dmrc-blue:rajiv-chowk": {
+      "name": {
+        "en": "Rajiv Chowk",
+        "hi": "राजीव चौक"
+      },
+      "lat": 28.632779,
+      "lon": 77.219699,
+      "map": {
+        "x": 460,
+        "y": 415
+      },
+      "underground": true
+    },
+    "dmrc-blue:barakhambha-road": {
+      "name": {
+        "en": "Barakhambha Road",
+        "hi": "बाराखम्बा रोड"
+      },
+      "lat": 28.629768,
+      "lon": 77.225005,
+      "map": {
+        "x": 492.5,
+        "y": 415
+      },
+      "underground": true
+    },
+    "dmrc-blue:mandi-house": {
+      "name": {
+        "en": "Mandi House",
+        "hi": "मंडी हाउस"
+      },
+      "lat": 28.625612,
+      "lon": 77.234197,
+      "map": {
+        "x": 525,
+        "y": 415
+      },
+      "underground": true
+    },
+    "dmrc-blue:supreme-court": {
+      "name": {
+        "en": "Supreme Court",
+        "hi": "सुप्रीम कोर्ट"
+      },
+      "lat": 28.623475,
+      "lon": 77.242528,
+      "map": {
+        "x": 551.7,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:indraprastha": {
+      "name": {
+        "en": "Indraprastha",
+        "hi": "इंद्रप्रस्थ"
+      },
+      "lat": 28.620602,
+      "lon": 77.249551,
+      "map": {
+        "x": 578.3,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:yamuna-bank": {
+      "name": {
+        "en": "Yamuna Bank",
+        "hi": "यमुना बैंक"
+      },
+      "lat": 28.623312,
+      "lon": 77.268013,
+      "map": {
+        "x": 605,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue:akshardham": {
+      "name": {
+        "en": "Akshardham",
+        "hi": "अक्षरधाम"
+      },
+      "lat": 28.617892,
+      "lon": 77.279565,
+      "map": {
+        "x": 625,
+        "y": 435
+      },
+      "underground": false
+    },
+    "dmrc-blue:mayur-vihar-i": {
+      "name": {
+        "en": "Mayur Vihar - I",
+        "hi": "मयूर विहार-१"
+      },
+      "lat": 28.604064,
+      "lon": 77.28954,
+      "map": {
+        "x": 645,
+        "y": 455
+      },
+      "underground": false
+    },
+    "dmrc-blue:mayur-vihar-extension": {
+      "name": {
+        "en": "Mayur Vihar Extension",
+        "hi": "मयूर विहार एक्सटेंशन"
+      },
+      "lat": 28.594508,
+      "lon": 77.294549,
+      "map": {
+        "x": 665,
+        "y": 475
+      },
+      "underground": false
+    },
+    "dmrc-blue:new-ashok-nagar": {
+      "name": {
+        "en": "New Ashok Nagar",
+        "hi": "नया अशोक नगर"
+      },
+      "lat": 28.589088,
+      "lon": 77.301508,
+      "map": {
+        "x": 685,
+        "y": 495
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-15": {
+      "name": {
+        "en": "Noida Sector 15",
+        "hi": "नोएडा सेक्टर 15"
+      },
+      "lat": 28.584884,
+      "lon": 77.311612,
+      "map": {
+        "x": 700,
+        "y": 510
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-16": {
+      "name": {
+        "en": "Noida Sector 16",
+        "hi": "नोएडा सेक्टर 16"
+      },
+      "lat": 28.578081,
+      "lon": 77.317778,
+      "map": {
+        "x": 715,
+        "y": 525
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-18": {
+      "name": {
+        "en": "Noida Sector 18",
+        "hi": "नोएडा सेक्टर 18"
+      },
+      "lat": 28.570758,
+      "lon": 77.326076,
+      "map": {
+        "x": 730,
+        "y": 540
+      },
+      "underground": false
+    },
+    "dmrc-blue:botanical-garden": {
+      "name": {
+        "en": "Botanical Garden",
+        "hi": "बोटैनिकल गार्डन"
+      },
+      "lat": 28.563943,
+      "lon": 77.3344,
+      "map": {
+        "x": 745,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-golf-course": {
+      "name": {
+        "en": "Noida Golf Course",
+        "hi": "नोएडा गोल्फ़ कोर्स"
+      },
+      "lat": 28.567376,
+      "lon": 77.346325,
+      "map": {
+        "x": 762.5,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-city-centre": {
+      "name": {
+        "en": "Noida City Centre",
+        "hi": "नोएडा सिटी सेंटर"
+      },
+      "lat": 28.574733,
+      "lon": 77.356164,
+      "map": {
+        "x": 780,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-34": {
+      "name": {
+        "en": "Noida Sector 34",
+        "hi": "नोएडा सेक्टर 34"
+      },
+      "lat": 28.580254,
+      "lon": 77.363492,
+      "map": {
+        "x": 797.5,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-52": {
+      "name": {
+        "en": "Noida Sector 52",
+        "hi": "नोएडा सेक्टर 52"
+      },
+      "lat": 28.586874,
+      "lon": 77.373024,
+      "map": {
+        "x": 815,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-61": {
+      "name": {
+        "en": "Noida Sector 61",
+        "hi": "नोएडा सेक्टर 61"
+      },
+      "lat": 28.597585,
+      "lon": 77.372266,
+      "map": {
+        "x": 835,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-59": {
+      "name": {
+        "en": "Noida Sector 59",
+        "hi": "नोएडा सेक्टर 59"
+      },
+      "lat": 28.606528,
+      "lon": 77.372683,
+      "map": {
+        "x": 855,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-sector-62": {
+      "name": {
+        "en": "Noida Sector 62",
+        "hi": "नोएडा सेक्टर 62"
+      },
+      "lat": 28.616986,
+      "lon": 77.373588,
+      "map": {
+        "x": 875,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue:noida-electronic-city": {
+      "name": {
+        "en": "Noida Electronic City",
+        "hi": "नोएडा इलेक्ट्रॉनिक सिटी"
+      },
+      "lat": 28.628263,
+      "lon": 77.375003,
+      "map": {
+        "x": 895,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-blue-branch:yamuna-bank": {
+      "name": {
+        "en": "Yamuna Bank",
+        "hi": "यमुना बैंक"
+      },
+      "lat": 28.623312,
+      "lon": 77.268013,
+      "map": {
+        "x": 605,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-blue-branch:laxmi-nagar": {
+      "name": {
+        "en": "Laxmi Nagar",
+        "hi": "लक्ष्मी नगर"
+      },
+      "lat": 28.630597,
+      "lon": 77.277523,
+      "map": {
+        "x": 625,
+        "y": 395
+      },
+      "underground": false
+    },
+    "dmrc-blue-branch:nirman-vihar": {
+      "name": {
+        "en": "Nirman Vihar",
+        "hi": "निर्माण विहार"
+      },
+      "lat": 28.636459,
+      "lon": 77.286815,
+      "map": {
+        "x": 645,
+        "y": 375
+      },
+      "underground": false
+    },
+    "dmrc-blue-branch:preet-vihar": {
+      "name": {
+        "en": "Preet Vihar",
+        "hi": "प्रीत विहार"
+      },
+      "lat": 28.641418,
+      "lon": 77.295282,
+      "map": {
+        "x": 665,
+        "y": 355
+      },
+      "underground": false
+    },
+    "dmrc-blue-branch:karkarduma": {
+      "name": {
+        "en": "Karkarduma",
+        "hi": "कड़कड़डूमा"
+      },
+      "lat": 28.648318,
+      "lon": 77.305518,
+      "map": {
+        "x": 685,
+        "y": 335
+      },
+      "underground": false
+    },
+    "dmrc-blue-branch:anand-vihar": {
+      "name": {
+        "en": "Anand Vihar",
+        "hi": "आनंद विहार"
+      },
+      "lat": 28.646834,
+      "lon": 77.315875,
+      "map": {
+        "x": 715,
+        "y": 335
+      },
+      "underground": true
+    },
+    "dmrc-blue-branch:kaushambi": {
+      "name": {
+        "en": "Kaushambi",
+        "hi": "कौशाम्बी"
+      },
+      "lat": 28.645286,
+      "lon": 77.324343,
+      "map": {
+        "x": 745,
+        "y": 305
+      },
+      "underground": false
+    },
+    "dmrc-blue-branch:vaishali": {
+      "name": {
+        "en": "Vaishali",
+        "hi": "वैशाली"
+      },
+      "lat": 28.64967,
+      "lon": 77.339575,
+      "map": {
+        "x": 775,
+        "y": 275
+      },
+      "underground": false
+    },
+    "dmrc-green:inderlok": {
+      "name": {
+        "en": "Inderlok",
+        "hi": "इंद्रलोक"
+      },
+      "lat": 28.672707,
+      "lon": 77.169187,
+      "map": {
+        "x": 330,
+        "y": 285
+      },
+      "underground": false
+    },
+    "dmrc-green:ashok-park-main": {
+      "name": {
+        "en": "Ashok Park Main",
+        "hi": "अशोक पार्क मेन"
+      },
+      "lat": 28.671605,
+      "lon": 77.155291,
+      "map": {
+        "x": 305,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:punjabi-bagh": {
+      "name": {
+        "en": "Punjabi Bagh",
+        "hi": "पंजाबी बाग़"
+      },
+      "lat": 28.672995,
+      "lon": 77.146124,
+      "map": {
+        "x": 275,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:punjabi-bagh-west": {
+      "name": {
+        "en": "Punjabi Bagh West",
+        "hi": "पंजाबी बाग पश्चिम"
+      },
+      "lat": 28.672767,
+      "lon": 77.139198,
+      "map": {
+        "x": 245,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:shivaji-park": {
+      "name": {
+        "en": "Shivaji Park",
+        "hi": "शिवाजी पार्क"
+      },
+      "lat": 28.675032,
+      "lon": 77.130472,
+      "map": {
+        "x": 233.6,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:madipur": {
+      "name": {
+        "en": "Madipur",
+        "hi": "मादीपुर"
+      },
+      "lat": 28.676475,
+      "lon": 77.11936,
+      "map": {
+        "x": 222.2,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:paschim-vihar-east": {
+      "name": {
+        "en": "Paschim Vihar East",
+        "hi": "पश्चिम विहार पूर्व"
+      },
+      "lat": 28.677356,
+      "lon": 77.112282,
+      "map": {
+        "x": 210.8,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:paschim-vihar-west": {
+      "name": {
+        "en": "Paschim Vihar West",
+        "hi": "पश्चिम विहार पश्चिम"
+      },
+      "lat": 28.678602,
+      "lon": 77.102215,
+      "map": {
+        "x": 199.4,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:peera-garhi": {
+      "name": {
+        "en": "Peera Garhi",
+        "hi": "पीरागढ़ी"
+      },
+      "lat": 28.679807,
+      "lon": 77.092679,
+      "map": {
+        "x": 188.1,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:udyog-nagar": {
+      "name": {
+        "en": "Udyog Nagar",
+        "hi": "उद्योग नगर"
+      },
+      "lat": 28.681103,
+      "lon": 77.080849,
+      "map": {
+        "x": 176.7,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:surajmal-stadium": {
+      "name": {
+        "en": "Surajmal Stadium",
+        "hi": "सूरजमल स्टेडियम"
+      },
+      "lat": 28.681877,
+      "lon": 77.074,
+      "map": {
+        "x": 165.3,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:nangloi": {
+      "name": {
+        "en": "Nangloi",
+        "hi": "नांगलोई"
+      },
+      "lat": 28.682401,
+      "lon": 77.064732,
+      "map": {
+        "x": 153.9,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:nangloi-railway": {
+      "name": {
+        "en": "Nangloi Railway",
+        "hi": "नांगलोई रेलवे स्टेशन"
+      },
+      "lat": 28.682201,
+      "lon": 77.056246,
+      "map": {
+        "x": 142.5,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:rajdhani-park": {
+      "name": {
+        "en": "Rajdhani Park",
+        "hi": "राजधानी पार्क"
+      },
+      "lat": 28.682309,
+      "lon": 77.043944,
+      "map": {
+        "x": 131.1,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:mundka": {
+      "name": {
+        "en": "Mundka",
+        "hi": "मुण्डका"
+      },
+      "lat": 28.682434,
+      "lon": 77.030574,
+      "map": {
+        "x": 119.7,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:mundka-industrial-area": {
+      "name": {
+        "en": "Mundka Industrial Area",
+        "hi": "मुण्डका औद्योगिक क्षेत्र"
+      },
+      "lat": 28.68337,
+      "lon": 77.017149,
+      "map": {
+        "x": 108.3,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:ghevra": {
+      "name": {
+        "en": "Ghevra",
+        "hi": "घेवरा"
+      },
+      "lat": 28.685238,
+      "lon": 76.996159,
+      "map": {
+        "x": 96.9,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:tikri-kalan": {
+      "name": {
+        "en": "Tikri Kalan",
+        "hi": "टीकरी कलाँ"
+      },
+      "lat": 28.686885,
+      "lon": 76.977208,
+      "map": {
+        "x": 85.6,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:tikri-border": {
+      "name": {
+        "en": "Tikri Border",
+        "hi": "टीकरी बॉर्डर"
+      },
+      "lat": 28.688025,
+      "lon": 76.964083,
+      "map": {
+        "x": 74.2,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:pandit-shree-ram-sharma": {
+      "name": {
+        "en": "Pandit Shree Ram Sharma",
+        "hi": "पंडित श्री राम शर्मा"
+      },
+      "lat": 28.689281,
+      "lon": 76.951199,
+      "map": {
+        "x": 62.8,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:bahadurgarh-city": {
+      "name": {
+        "en": "Bahadurgarh City",
+        "hi": "बहादुरगढ़ सिटी"
+      },
+      "lat": 28.690778,
+      "lon": 76.935481,
+      "map": {
+        "x": 51.4,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green:brigadier-hoshiyar-singh": {
+      "name": {
+        "en": "Brigadier Hoshiyar Singh",
+        "hi": "ब्रिगेडियर होशियार सिंह"
+      },
+      "lat": 28.69746,
+      "lon": 76.919203,
+      "map": {
+        "x": 40,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green-branch:ashok-park-main": {
+      "name": {
+        "en": "Ashok Park Main",
+        "hi": "अशोक पार्क मेन"
+      },
+      "lat": 28.671605,
+      "lon": 77.155291,
+      "map": {
+        "x": 305,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-green-branch:satguru-ramsingh-marg": {
+      "name": {
+        "en": "Satguru Ramsingh Marg",
+        "hi": "सतगुरु राम सिंह मार्ग"
+      },
+      "lat": 28.662053,
+      "lon": 77.157703,
+      "map": {
+        "x": 245,
+        "y": 370
+      },
+      "underground": false
+    },
+    "dmrc-green-branch:kirti-nagar": {
+      "name": {
+        "en": "Kirti Nagar",
+        "hi": "कीर्ति नगर"
+      },
+      "lat": 28.654541,
+      "lon": 77.15136,
+      "map": {
+        "x": 245,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-violet:kashmere-gate": {
+      "name": {
+        "en": "Kashmere Gate",
+        "hi": "कश्मीरी गेट"
+      },
+      "lat": 28.668673,
+      "lon": 77.228051,
+      "map": {
+        "x": 460,
+        "y": 315
+      },
+      "underground": true
+    },
+    "dmrc-violet:lal-quila": {
+      "name": {
+        "en": "Lal Quila",
+        "hi": "लाल किला"
+      },
+      "lat": 28.657483,
+      "lon": 77.236661,
+      "map": {
+        "x": 476.3,
+        "y": 331.3
+      },
+      "underground": true
+    },
+    "dmrc-violet:jama-masjid": {
+      "name": {
+        "en": "Jama Masjid",
+        "hi": "जामा मस्जिद"
+      },
+      "lat": 28.650045,
+      "lon": 77.237686,
+      "map": {
+        "x": 492.5,
+        "y": 347.5
+      },
+      "underground": true
+    },
+    "dmrc-violet:delhi-gate": {
+      "name": {
+        "en": "Delhi Gate",
+        "hi": "दिल्ली गेट"
+      },
+      "lat": 28.639217,
+      "lon": 77.24078,
+      "map": {
+        "x": 508.8,
+        "y": 363.8
+      },
+      "underground": true
+    },
+    "dmrc-violet:ito": {
+      "name": {
+        "en": "ITO",
+        "hi": "आईटीओ"
+      },
+      "lat": 28.628191,
+      "lon": 77.241044,
+      "map": {
+        "x": 525,
+        "y": 380
+      },
+      "underground": true
+    },
+    "dmrc-violet:mandi-house": {
+      "name": {
+        "en": "Mandi House",
+        "hi": "मंडी हाउस"
+      },
+      "lat": 28.625515,
+      "lon": 77.234193,
+      "map": {
+        "x": 525,
+        "y": 415
+      },
+      "underground": true
+    },
+    "dmrc-violet:janpath": {
+      "name": {
+        "en": "Janpath",
+        "hi": "जनपथ"
+      },
+      "lat": 28.624049,
+      "lon": 77.219259,
+      "map": {
+        "x": 492.5,
+        "y": 447.5
+      },
+      "underground": true
+    },
+    "dmrc-violet:central-secretariat": {
+      "name": {
+        "en": "Central Secretariat",
+        "hi": "सेंट्रल सेक्रेटेरिएट"
+      },
+      "lat": 28.615879,
+      "lon": 77.212282,
+      "map": {
+        "x": 460,
+        "y": 480
+      },
+      "underground": true
+    },
+    "dmrc-violet:khan-market": {
+      "name": {
+        "en": "Khan Market",
+        "hi": "खान मार्किट"
+      },
+      "lat": 28.602245,
+      "lon": 77.229128,
+      "map": {
+        "x": 498.8,
+        "y": 518.8
+      },
+      "underground": true
+    },
+    "dmrc-violet:jawaharlal-nehru-stadium": {
+      "name": {
+        "en": "Jawaharlal Nehru Stadium",
+        "hi": "जवाहर लाल नेहरू स्टेडियम"
+      },
+      "lat": 28.588235,
+      "lon": 77.233783,
+      "map": {
+        "x": 537.5,
+        "y": 557.5
+      },
+      "underground": true
+    },
+    "dmrc-violet:jangpura": {
+      "name": {
+        "en": "Jangpura",
+        "hi": "जंगपुरा"
+      },
+      "lat": 28.583039,
+      "lon": 77.239315,
+      "map": {
+        "x": 576.3,
+        "y": 596.3
+      },
+      "underground": true
+    },
+    "dmrc-violet:lajpat-nagar": {
+      "name": {
+        "en": "Lajpat Nagar",
+        "hi": "लाजपत नगर"
+      },
+      "lat": 28.570597,
+      "lon": 77.236401,
+      "map": {
+        "x": 615,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-violet:moolchand": {
+      "name": {
+        "en": "Moolchand",
+        "hi": "मूलचंद"
+      },
+      "lat": 28.564404,
+      "lon": 77.234256,
+      "map": {
+        "x": 615,
+        "y": 652.5
+      },
+      "underground": false
+    },
+    "dmrc-violet:kailash-colony": {
+      "name": {
+        "en": "Kailash Colony",
+        "hi": "कैलाश कॉलोनी"
+      },
+      "lat": 28.55533,
+      "lon": 77.241964,
+      "map": {
+        "x": 615,
+        "y": 670
+      },
+      "underground": false
+    },
+    "dmrc-violet:nehru-place": {
+      "name": {
+        "en": "Nehru Place",
+        "hi": "नेहरू प्लेस"
+      },
+      "lat": 28.551417,
+      "lon": 77.251739,
+      "map": {
+        "x": 615,
+        "y": 687.5
+      },
+      "underground": false
+    },
+    "dmrc-violet:kalkaji-mandir": {
+      "name": {
+        "en": "Kalkaji Mandir",
+        "hi": "कालकाजी मंदिर"
+      },
+      "lat": 28.549478,
+      "lon": 77.25909,
+      "map": {
+        "x": 615,
+        "y": 705
+      },
+      "underground": true
+    },
+    "dmrc-violet:govind-puri": {
+      "name": {
+        "en": "Govind Puri",
+        "hi": "गोविंद पुरी"
+      },
+      "lat": 28.544552,
+      "lon": 77.264276,
+      "map": {
+        "x": 615,
+        "y": 718.6
+      },
+      "underground": false
+    },
+    "dmrc-violet:harkesh-nagar-okhla": {
+      "name": {
+        "en": "Harkesh Nagar Okhla",
+        "hi": "हरकेश नगर"
+      },
+      "lat": 28.542934,
+      "lon": 77.275041,
+      "map": {
+        "x": 615,
+        "y": 732.2
+      },
+      "underground": false
+    },
+    "dmrc-violet:jasola-apollo": {
+      "name": {
+        "en": "Jasola Apollo",
+        "hi": "जसोला अपोलो"
+      },
+      "lat": 28.538425,
+      "lon": 77.283038,
+      "map": {
+        "x": 615,
+        "y": 745.8
+      },
+      "underground": false
+    },
+    "dmrc-violet:sarita-vihar": {
+      "name": {
+        "en": "Sarita Vihar",
+        "hi": "सरिता विहार"
+      },
+      "lat": 28.528588,
+      "lon": 77.288315,
+      "map": {
+        "x": 615,
+        "y": 759.4
+      },
+      "underground": false
+    },
+    "dmrc-violet:mohan-estate": {
+      "name": {
+        "en": "Mohan Estate",
+        "hi": "मोहन इस्टेट"
+      },
+      "lat": 28.51958,
+      "lon": 77.294603,
+      "map": {
+        "x": 615,
+        "y": 773.1
+      },
+      "underground": false
+    },
+    "dmrc-violet:tughlakabad": {
+      "name": {
+        "en": "Tughlakabad",
+        "hi": "तुगलकाबाद"
+      },
+      "lat": 28.503442,
+      "lon": 77.297051,
+      "map": {
+        "x": 615,
+        "y": 786.7
+      },
+      "underground": false
+    },
+    "dmrc-violet:badarpur-border": {
+      "name": {
+        "en": "Badarpur Border",
+        "hi": "बदरपुर बॉर्डर"
+      },
+      "lat": 28.49317,
+      "lon": 77.303024,
+      "map": {
+        "x": 615,
+        "y": 800.3
+      },
+      "underground": false
+    },
+    "dmrc-violet:sarai": {
+      "name": {
+        "en": "Sarai",
+        "hi": "सराय"
+      },
+      "lat": 28.47797,
+      "lon": 77.304918,
+      "map": {
+        "x": 615,
+        "y": 813.9
+      },
+      "underground": false
+    },
+    "dmrc-violet:nhpc-chowk": {
+      "name": {
+        "en": "NHPC Chowk",
+        "hi": "एनएचपीसी चौक"
+      },
+      "lat": 28.457779,
+      "lon": 77.307393,
+      "map": {
+        "x": 615,
+        "y": 827.5
+      },
+      "underground": false
+    },
+    "dmrc-violet:mewala-maharajpur": {
+      "name": {
+        "en": "Mewala Maharajpur",
+        "hi": "मेवला महाराजपुर"
+      },
+      "lat": 28.44862,
+      "lon": 77.308095,
+      "map": {
+        "x": 615,
+        "y": 841.1
+      },
+      "underground": false
+    },
+    "dmrc-violet:sector-28": {
+      "name": {
+        "en": "Sector 28",
+        "hi": "सेक्टर 28"
+      },
+      "lat": 28.43816,
+      "lon": 77.309063,
+      "map": {
+        "x": 615,
+        "y": 854.7
+      },
+      "underground": false
+    },
+    "dmrc-violet:badhkal-mor": {
+      "name": {
+        "en": "Badhkal Mor",
+        "hi": "बड़खल मोड़"
+      },
+      "lat": 28.422713,
+      "lon": 77.310348,
+      "map": {
+        "x": 615,
+        "y": 868.3
+      },
+      "underground": false
+    },
+    "dmrc-violet:old-faridabad": {
+      "name": {
+        "en": "Old Faridabad",
+        "hi": "ओल्ड फ़रीदाबाद"
+      },
+      "lat": 28.410762,
+      "lon": 77.307077,
+      "map": {
+        "x": 615,
+        "y": 881.9
+      },
+      "underground": false
+    },
+    "dmrc-violet:neelam-chowk-ajronda": {
+      "name": {
+        "en": "Neelam Chowk Ajronda",
+        "hi": "नीलम चौक अजरौंदा"
+      },
+      "lat": 28.397488,
+      "lon": 77.312435,
+      "map": {
+        "x": 615,
+        "y": 895.6
+      },
+      "underground": false
+    },
+    "dmrc-violet:bata-chowk": {
+      "name": {
+        "en": "Bata Chowk",
+        "hi": "बाटा चौक"
+      },
+      "lat": 28.385836,
+      "lon": 77.313462,
+      "map": {
+        "x": 615,
+        "y": 909.2
+      },
+      "underground": false
+    },
+    "dmrc-violet:escorts-mujesar": {
+      "name": {
+        "en": "Escorts Mujesar",
+        "hi": "एस्कॉर्ट्स मुजेसर"
+      },
+      "lat": 28.370234,
+      "lon": 77.31492,
+      "map": {
+        "x": 615,
+        "y": 922.8
+      },
+      "underground": false
+    },
+    "dmrc-violet:sant-surdas-sihi": {
+      "name": {
+        "en": "Sant Surdas (Sihi)",
+        "hi": "संत सूरदास (सीही)"
+      },
+      "lat": 28.354651,
+      "lon": 77.316226,
+      "map": {
+        "x": 615,
+        "y": 936.4
+      },
+      "underground": false
+    },
+    "dmrc-violet:raja-nahar-singh": {
+      "name": {
+        "en": "Raja Nahar Singh",
+        "hi": "राजा नाहर सिंह (बल्लभगढ़)"
+      },
+      "lat": 28.340002,
+      "lon": 77.316451,
+      "map": {
+        "x": 615,
+        "y": 950
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:maujpur-babarpur": {
+      "name": {
+        "en": "Maujpur-Babarpur",
+        "hi": "मौजपुर - बाबरपुर"
+      },
+      "lat": 28.692078,
+      "lon": 77.279697,
+      "map": {
+        "x": 625,
+        "y": 175
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:jaffrabad": {
+      "name": {
+        "en": "Jaffrabad",
+        "hi": "जाफ़राबाद"
+      },
+      "lat": 28.682682,
+      "lon": 77.274805,
+      "map": {
+        "x": 625,
+        "y": 212.5
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:welcome": {
+      "name": {
+        "en": "Welcome",
+        "hi": "वेलकम"
+      },
+      "lat": 28.672402,
+      "lon": 77.277024,
+      "map": {
+        "x": 625,
+        "y": 250
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:east-azad-nagar": {
+      "name": {
+        "en": "East Azad Nagar",
+        "hi": "आज़ाद नगर पूर्व"
+      },
+      "lat": 28.664676,
+      "lon": 77.284843,
+      "map": {
+        "x": 640,
+        "y": 271.3
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:krishna-nagar": {
+      "name": {
+        "en": "Krishna Nagar",
+        "hi": "कृष्णा नगर"
+      },
+      "lat": 28.657813,
+      "lon": 77.29012,
+      "map": {
+        "x": 655,
+        "y": 292.5
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:karkarduma-court": {
+      "name": {
+        "en": "Karkarduma Court",
+        "hi": "कड़कड़डूमा कोर्ट"
+      },
+      "lat": 28.6536,
+      "lon": 77.295788,
+      "map": {
+        "x": 670,
+        "y": 313.8
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:karkarduma": {
+      "name": {
+        "en": "Karkarduma",
+        "hi": "कड़कड़डूमा"
+      },
+      "lat": 28.649343,
+      "lon": 77.306069,
+      "map": {
+        "x": 685,
+        "y": 335
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:anand-vihar": {
+      "name": {
+        "en": "Anand Vihar",
+        "hi": "आनंद विहार"
+      },
+      "lat": 28.646616,
+      "lon": 77.315532,
+      "map": {
+        "x": 715,
+        "y": 335
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:ip-extension": {
+      "name": {
+        "en": "IP Extension",
+        "hi": "आईपी एक्सटेंशन"
+      },
+      "lat": 28.631903,
+      "lon": 77.310718,
+      "map": {
+        "x": 715,
+        "y": 351.7
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:mandawali-west-vinod-nagar": {
+      "name": {
+        "en": "Mandawali - West Vinod Nagar",
+        "hi": "मंडावली- वेस्ट विनोद नगर"
+      },
+      "lat": 28.624979,
+      "lon": 77.304452,
+      "map": {
+        "x": 715,
+        "y": 368.3
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:east-vinod-nagar-mayur-vihar-ii": {
+      "name": {
+        "en": "East Vinod Nagar - Mayur Vihar - II",
+        "hi": "पूर्वी विनोद नगर - मयूर विहार - II"
+      },
+      "lat": 28.620044,
+      "lon": 77.305407,
+      "map": {
+        "x": 715,
+        "y": 385
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:trilokpuri-sanjay-lake": {
+      "name": {
+        "en": "Trilokpuri Sanjay Lake",
+        "hi": "त्रिलोकपुरी संजय झील"
+      },
+      "lat": 28.613453,
+      "lon": 77.308855,
+      "map": {
+        "x": 691.7,
+        "y": 408.3
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:shree-ram-mandir-mayur-vihar": {
+      "name": {
+        "en": "Shree Ram Mandir Mayur Vihar",
+        "hi": "श्री राम मंदिर मयूर विहार"
+      },
+      "lat": 28.605862,
+      "lon": 77.298702,
+      "map": {
+        "x": 668.3,
+        "y": 431.7
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:mayur-vihar-i": {
+      "name": {
+        "en": "Mayur Vihar - I",
+        "hi": "मयूर विहार-१"
+      },
+      "lat": 28.603642,
+      "lon": 77.290932,
+      "map": {
+        "x": 645,
+        "y": 455
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:sarai-kale-khan-nizamuddin": {
+      "name": {
+        "en": "Sarai Kale Khan - Nizamuddin",
+        "hi": "सराय काले खां - निजामुद्दीन"
+      },
+      "lat": 28.588749,
+      "lon": 77.257249,
+      "map": {
+        "x": 615,
+        "y": 525
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:ashram": {
+      "name": {
+        "en": "Ashram",
+        "hi": "आश्रम"
+      },
+      "lat": 28.572423,
+      "lon": 77.258598,
+      "map": {
+        "x": 615,
+        "y": 561.7
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:vinobapuri": {
+      "name": {
+        "en": "Vinobapuri",
+        "hi": "विनोबापुरी"
+      },
+      "lat": 28.565871,
+      "lon": 77.249297,
+      "map": {
+        "x": 615,
+        "y": 598.3
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:lajpat-nagar": {
+      "name": {
+        "en": "Lajpat Nagar",
+        "hi": "लाजपत नगर"
+      },
+      "lat": 28.56958,
+      "lon": 77.238506,
+      "map": {
+        "x": 615,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:south-extension": {
+      "name": {
+        "en": "South Extension",
+        "hi": "साउथ एक्सटेंशन"
+      },
+      "lat": 28.568566,
+      "lon": 77.220568,
+      "map": {
+        "x": 545,
+        "y": 565
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:dilli-haat-ina": {
+      "name": {
+        "en": "Dilli Haat - INA",
+        "hi": "दिल्ली हाट - आई एन ए"
+      },
+      "lat": 28.573652,
+      "lon": 77.207586,
+      "map": {
+        "x": 460,
+        "y": 565
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:sarojini-nagar": {
+      "name": {
+        "en": "Sarojini Nagar",
+        "hi": "सरोजिनी नगर"
+      },
+      "lat": 28.575817,
+      "lon": 77.198079,
+      "map": {
+        "x": 418.8,
+        "y": 565
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:bhikaji-cama-place": {
+      "name": {
+        "en": "Bhikaji Cama Place",
+        "hi": "भीकाजी कामा प्लेस"
+      },
+      "lat": 28.570262,
+      "lon": 77.187871,
+      "map": {
+        "x": 377.5,
+        "y": 565
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:sir-m-vishweshwaraiah-moti-bagh": {
+      "name": {
+        "en": "Sir M. Vishweshwaraiah Moti Bagh",
+        "hi": "सर एम. विश्वेश्वरय्या मोती बाग"
+      },
+      "lat": 28.578533,
+      "lon": 77.175741,
+      "map": {
+        "x": 336.3,
+        "y": 565
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:durgabai-deshmukh-south-campus": {
+      "name": {
+        "en": "Durgabai Deshmukh South Campus",
+        "hi": "दुर्गाबाई देशमुख साउथ कैंपस"
+      },
+      "lat": 28.589282,
+      "lon": 77.169438,
+      "map": {
+        "x": 295,
+        "y": 565
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:delhi-cantt": {
+      "name": {
+        "en": "Delhi Cantt",
+        "hi": "दिल्ली कैंट"
+      },
+      "lat": 28.60862,
+      "lon": 77.140419,
+      "map": {
+        "x": 270,
+        "y": 527.5
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:naraina-vihar": {
+      "name": {
+        "en": "Naraina Vihar",
+        "hi": "नारायणा विहार"
+      },
+      "lat": 28.624385,
+      "lon": 77.136444,
+      "map": {
+        "x": 245,
+        "y": 490
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:mayapuri": {
+      "name": {
+        "en": "Mayapuri",
+        "hi": "मायापुरी"
+      },
+      "lat": 28.637179,
+      "lon": 77.129733,
+      "map": {
+        "x": 220,
+        "y": 452.5
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:rajouri-garden": {
+      "name": {
+        "en": "Rajouri Garden",
+        "hi": "राजौरी गार्डन"
+      },
+      "lat": 28.65119,
+      "lon": 77.12426,
+      "map": {
+        "x": 195,
+        "y": 415
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:esi-basaidarapur": {
+      "name": {
+        "en": "ESI - Basaidarapur",
+        "hi": "ई एस आई - बसैदरापुर"
+      },
+      "lat": 28.658074,
+      "lon": 77.127268,
+      "map": {
+        "x": 220,
+        "y": 362.5
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:punjabi-bagh-west": {
+      "name": {
+        "en": "Punjabi Bagh West",
+        "hi": "पंजाबी बाग पश्चिम"
+      },
+      "lat": 28.672767,
+      "lon": 77.139198,
+      "map": {
+        "x": 245,
+        "y": 310
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:shakurpur": {
+      "name": {
+        "en": "Shakurpur",
+        "hi": "शकूरपुर"
+      },
+      "lat": 28.685767,
+      "lon": 77.149609,
+      "map": {
+        "x": 262.5,
+        "y": 272.5
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:netaji-subhash-place": {
+      "name": {
+        "en": "Netaji Subhash Place",
+        "hi": "नेताजी सुभाष प्लेस"
+      },
+      "lat": 28.694715,
+      "lon": 77.154261,
+      "map": {
+        "x": 280,
+        "y": 235
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:shalimar-bagh": {
+      "name": {
+        "en": "Shalimar Bagh",
+        "hi": "शालीमार बाग"
+      },
+      "lat": 28.701957,
+      "lon": 77.165432,
+      "map": {
+        "x": 370,
+        "y": 205
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:azadpur": {
+      "name": {
+        "en": "Azadpur",
+        "hi": "आजादपुर"
+      },
+      "lat": 28.705782,
+      "lon": 77.181949,
+      "map": {
+        "x": 460,
+        "y": 175
+      },
+      "underground": true
+    },
+    "dmrc-pink-ring:majlis-park": {
+      "name": {
+        "en": "Majlis Park",
+        "hi": "मजलिस पार्क"
+      },
+      "lat": 28.724403,
+      "lon": 77.181841,
+      "map": {
+        "x": 495,
+        "y": 140
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:burari": {
+      "name": {
+        "en": "Burari",
+        "hi": "बुराड़ी"
+      },
+      "lat": 28.729829,
+      "lon": 77.19957,
+      "map": {
+        "x": 518.8,
+        "y": 140
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:jharoda-majra": {
+      "name": {
+        "en": "Jharoda Majra",
+        "hi": "झड़ौदा माजरा"
+      },
+      "lat": 28.724965,
+      "lon": 77.213712,
+      "map": {
+        "x": 542.5,
+        "y": 140
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:jagatpur-wazirabad": {
+      "name": {
+        "en": "Jagatpur - Wazirabad",
+        "hi": "जगतपुर - वज़ीराबाद"
+      },
+      "lat": 28.721116,
+      "lon": 77.223995,
+      "map": {
+        "x": 566.3,
+        "y": 140
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:soorghat": {
+      "name": {
+        "en": "Soorghat",
+        "hi": "सूरघाट"
+      },
+      "lat": 28.710222,
+      "lon": 77.227453,
+      "map": {
+        "x": 590,
+        "y": 140
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:nanaksar-sonia-vihar": {
+      "name": {
+        "en": "Nanaksar - Sonia Vihar",
+        "hi": "नानकसर - सोनिया विहार"
+      },
+      "lat": 28.708718,
+      "lon": 77.242509,
+      "map": {
+        "x": 597,
+        "y": 147
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:khajuri-khas": {
+      "name": {
+        "en": "Khajuri Khas",
+        "hi": "खजूरी ख़ास"
+      },
+      "lat": 28.705261,
+      "lon": 77.254499,
+      "map": {
+        "x": 604,
+        "y": 154
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:bhajanpura": {
+      "name": {
+        "en": "Bhajanpura",
+        "hi": "भजनपुरा"
+      },
+      "lat": 28.703599,
+      "lon": 77.262647,
+      "map": {
+        "x": 611,
+        "y": 161
+      },
+      "underground": false
+    },
+    "dmrc-pink-ring:yamuna-vihar": {
+      "name": {
+        "en": "Yamuna Vihar",
+        "hi": "यमुना विहार"
+      },
+      "lat": 28.702376,
+      "lon": 77.277311,
+      "map": {
+        "x": 618,
+        "y": 168
+      },
+      "underground": false
+    },
+    "dmrc-pink-shiv-vihar:maujpur-babarpur": {
+      "name": {
+        "en": "Maujpur-Babarpur",
+        "hi": "मौजपुर - बाबरपुर"
+      },
+      "lat": 28.692078,
+      "lon": 77.279697,
+      "map": {
+        "x": 625,
+        "y": 175
+      },
+      "underground": false
+    },
+    "dmrc-pink-shiv-vihar:gokulpuri": {
+      "name": {
+        "en": "Gokulpuri",
+        "hi": "गोकुलपुरी"
+      },
+      "lat": 28.702475,
+      "lon": 77.286125,
+      "map": {
+        "x": 625,
+        "y": 148.3
+      },
+      "underground": false
+    },
+    "dmrc-pink-shiv-vihar:johri-enclave": {
+      "name": {
+        "en": "Johri Enclave",
+        "hi": "जौहरी एनक्लेव"
+      },
+      "lat": 28.712881,
+      "lon": 77.290129,
+      "map": {
+        "x": 625,
+        "y": 121.7
+      },
+      "underground": false
+    },
+    "dmrc-pink-shiv-vihar:shiv-vihar": {
+      "name": {
+        "en": "Shiv Vihar",
+        "hi": "शिव विहार"
+      },
+      "lat": 28.721381,
+      "lon": 77.28946,
+      "map": {
+        "x": 625,
+        "y": 95
+      },
+      "underground": false
+    },
+    "dmrc-magenta:botanical-garden": {
+      "name": {
+        "en": "Botanical Garden",
+        "hi": "बोटैनिकल गार्डन"
+      },
+      "lat": 28.563905,
+      "lon": 77.333837,
+      "map": {
+        "x": 745,
+        "y": 555
+      },
+      "underground": false
+    },
+    "dmrc-magenta:okhla-bird-sanctuary": {
+      "name": {
+        "en": "Okhla Bird Sanctuary",
+        "hi": "ओखला पक्षी विहार"
+      },
+      "lat": 28.552942,
+      "lon": 77.321595,
+      "map": {
+        "x": 707.5,
+        "y": 592.5
+      },
+      "underground": false
+    },
+    "dmrc-magenta:kalindi-kunj": {
+      "name": {
+        "en": "Kalindi Kunj",
+        "hi": "कालिंदी कुंज"
+      },
+      "lat": 28.542916,
+      "lon": 77.310111,
+      "map": {
+        "x": 670,
+        "y": 630
+      },
+      "underground": false
+    },
+    "dmrc-magenta:jasola-vihar-shaheen-bagh": {
+      "name": {
+        "en": "Jasola Vihar Shaheen Bagh",
+        "hi": "जसोला विहार शाहीन बाग"
+      },
+      "lat": 28.545828,
+      "lon": 77.296658,
+      "map": {
+        "x": 660.8,
+        "y": 642.5
+      },
+      "underground": false
+    },
+    "dmrc-magenta:okhla-vihar": {
+      "name": {
+        "en": "Okhla Vihar",
+        "hi": "ओखला विहार"
+      },
+      "lat": 28.5613,
+      "lon": 77.291877,
+      "map": {
+        "x": 651.7,
+        "y": 655
+      },
+      "underground": false
+    },
+    "dmrc-magenta:jamia-millia-islamia": {
+      "name": {
+        "en": "Jamia Millia Islamia",
+        "hi": "जामिया मिलिया इस्लामिया"
+      },
+      "lat": 28.563049,
+      "lon": 77.286339,
+      "map": {
+        "x": 642.5,
+        "y": 667.5
+      },
+      "underground": false
+    },
+    "dmrc-magenta:sukhdev-vihar": {
+      "name": {
+        "en": "Sukhdev Vihar",
+        "hi": "सुखदेव विहार"
+      },
+      "lat": 28.559748,
+      "lon": 77.2749,
+      "map": {
+        "x": 633.3,
+        "y": 680
+      },
+      "underground": false
+    },
+    "dmrc-magenta:okhla-nsic": {
+      "name": {
+        "en": "Okhla NSIC",
+        "hi": "ओखला एनएसआईसी"
+      },
+      "lat": 28.559475,
+      "lon": 77.265623,
+      "map": {
+        "x": 624.2,
+        "y": 692.5
+      },
+      "underground": false
+    },
+    "dmrc-magenta:kalkaji-mandir": {
+      "name": {
+        "en": "Kalkaji Mandir",
+        "hi": "कालकाजी मंदिर"
+      },
+      "lat": 28.550352,
+      "lon": 77.256944,
+      "map": {
+        "x": 615,
+        "y": 705
+      },
+      "underground": true
+    },
+    "dmrc-magenta:nehru-enclave": {
+      "name": {
+        "en": "Nehru Enclave",
+        "hi": "नेहरू एन्क्लेव"
+      },
+      "lat": 28.546058,
+      "lon": 77.251506,
+      "map": {
+        "x": 584,
+        "y": 691
+      },
+      "underground": true
+    },
+    "dmrc-magenta:greater-kailash": {
+      "name": {
+        "en": "Greater Kailash",
+        "hi": "ग्रेटर कैलाश"
+      },
+      "lat": 28.541908,
+      "lon": 77.238493,
+      "map": {
+        "x": 553,
+        "y": 677
+      },
+      "underground": true
+    },
+    "dmrc-magenta:chirag-delhi": {
+      "name": {
+        "en": "Chirag Delhi",
+        "hi": "चिराग दिल्ली"
+      },
+      "lat": 28.541111,
+      "lon": 77.230316,
+      "map": {
+        "x": 522,
+        "y": 663
+      },
+      "underground": true
+    },
+    "dmrc-magenta:panchsheel-park": {
+      "name": {
+        "en": "Panchsheel Park",
+        "hi": "पंचशील पार्क"
+      },
+      "lat": 28.542375,
+      "lon": 77.221092,
+      "map": {
+        "x": 491,
+        "y": 649
+      },
+      "underground": true
+    },
+    "dmrc-magenta:hauz-khas": {
+      "name": {
+        "en": "Hauz Khas",
+        "hi": "हौज़ खास"
+      },
+      "lat": 28.543369,
+      "lon": 77.205045,
+      "map": {
+        "x": 460,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-magenta:iit-delhi": {
+      "name": {
+        "en": "IIT Delhi",
+        "hi": "आईआईटी दिल्ली"
+      },
+      "lat": 28.547012,
+      "lon": 77.194555,
+      "map": {
+        "x": 426.7,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-magenta:r-k-puram": {
+      "name": {
+        "en": "R. K. Puram",
+        "hi": "आर. के. पुरम"
+      },
+      "lat": 28.55038,
+      "lon": 77.185523,
+      "map": {
+        "x": 393.3,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-magenta:munirka": {
+      "name": {
+        "en": "Munirka",
+        "hi": "मुनिरका"
+      },
+      "lat": 28.556897,
+      "lon": 77.175059,
+      "map": {
+        "x": 360,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-magenta:vasant-vihar": {
+      "name": {
+        "en": "Vasant Vihar",
+        "hi": "वसंत विहार"
+      },
+      "lat": 28.557827,
+      "lon": 77.161117,
+      "map": {
+        "x": 326.7,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-magenta:shankar-vihar": {
+      "name": {
+        "en": "Shankar Vihar",
+        "hi": "शंकर विहार"
+      },
+      "lat": 28.560846,
+      "lon": 77.140281,
+      "map": {
+        "x": 293.3,
+        "y": 635
+      },
+      "underground": false
+    },
+    "dmrc-magenta:terminal-1-igi-airport": {
+      "name": {
+        "en": "Terminal 1 IGI Airport",
+        "hi": "टर्मिनल 1 आईजीआई एयरपोर्ट"
+      },
+      "lat": 28.564835,
+      "lon": 77.122657,
+      "map": {
+        "x": 260,
+        "y": 635
+      },
+      "underground": true
+    },
+    "dmrc-magenta:sadar-bazar-cantonment": {
+      "name": {
+        "en": "Sadar Bazar Cantonment",
+        "hi": "सदर बाज़ार छावनी"
+      },
+      "lat": 28.577115,
+      "lon": 77.111128,
+      "map": {
+        "x": 236,
+        "y": 602
+      },
+      "underground": false
+    },
+    "dmrc-magenta:palam": {
+      "name": {
+        "en": "Palam",
+        "hi": "पालम"
+      },
+      "lat": 28.58891,
+      "lon": 77.083076,
+      "map": {
+        "x": 212,
+        "y": 569
+      },
+      "underground": false
+    },
+    "dmrc-magenta:dashrath-puri": {
+      "name": {
+        "en": "Dashrath Puri",
+        "hi": "दशरथ पुरी"
+      },
+      "lat": 28.60185,
+      "lon": 77.082375,
+      "map": {
+        "x": 188,
+        "y": 536
+      },
+      "underground": false
+    },
+    "dmrc-magenta:dabri-mor-janakpuri-south": {
+      "name": {
+        "en": "Dabri Mor - Janakpuri South",
+        "hi": "डाबरी मोड़ - जनकपुरी साउथ"
+      },
+      "lat": 28.61572,
+      "lon": 77.085189,
+      "map": {
+        "x": 164,
+        "y": 503
+      },
+      "underground": true
+    },
+    "dmrc-magenta:janakpuri-west": {
+      "name": {
+        "en": "Janakpuri West",
+        "hi": "जनकपुरी वेस्ट"
+      },
+      "lat": 28.628947,
+      "lon": 77.077949,
+      "map": {
+        "x": 140,
+        "y": 470
+      },
+      "underground": true
+    },
+    "dmrc-magenta:krishna-park-extension": {
+      "name": {
+        "en": "Krishna Park Extension",
+        "hi": "कृष्णा पार्क एक्सटेंशन"
+      },
+      "lat": 28.647792,
+      "lon": 77.084343,
+      "map": {
+        "x": 115,
+        "y": 445
+      },
+      "underground": true
+    },
+    "dmrc-magenta-north:majlis-park": {
+      "name": {
+        "en": "Majlis Park",
+        "hi": "मजलिस पार्क"
+      },
+      "lat": 28.724403,
+      "lon": 77.181841,
+      "map": {
+        "x": 495,
+        "y": 140
+      },
+      "underground": false
+    },
+    "dmrc-magenta-north:bhalaswa": {
+      "name": {
+        "en": "Bhalaswa",
+        "hi": "भलस्वा"
+      },
+      "lat": 28.736957,
+      "lon": 77.168087,
+      "map": {
+        "x": 477.5,
+        "y": 120
+      },
+      "underground": false
+    },
+    "dmrc-magenta-north:haiderpur-badli-mor": {
+      "name": {
+        "en": "Haiderpur Badli Mor",
+        "hi": "हैदरपुर बादली मोड़"
+      },
+      "lat": 28.72994,
+      "lon": 77.149104,
+      "map": {
+        "x": 460,
+        "y": 100
+      },
+      "underground": false
+    },
+    "dmrc-magenta-north:haiderpur-village": {
+      "name": {
+        "en": "Haiderpur Village",
+        "hi": "हैदरपुर गांव"
+      },
+      "lat": 28.724899,
+      "lon": 77.142467,
+      "map": {
+        "x": 385,
+        "y": 130
+      },
+      "underground": false
+    },
+    "dmrc-magenta-north:north-pitampura-prashant-vihar": {
+      "name": {
+        "en": "North Pitampura - Prashant Vihar",
+        "hi": "उत्तरी पीतमपुरा - प्रशांत विहार"
+      },
+      "lat": 28.713074,
+      "lon": 77.138731,
+      "map": {
+        "x": 310,
+        "y": 160
+      },
+      "underground": false
+    },
+    "dmrc-magenta-north:madhuban-chowk": {
+      "name": {
+        "en": "Madhuban Chowk",
+        "hi": "मधुबन चौक"
+      },
+      "lat": 28.703567,
+      "lon": 77.130072,
+      "map": {
+        "x": 235,
+        "y": 190
+      },
+      "underground": false
+    },
+    "dmrc-magenta-north:deepali-chowk": {
+      "name": {
+        "en": "Deepali Chowk",
+        "hi": "दीपाली चौक"
+      },
+      "lat": 28.6981,
+      "lon": 77.118279,
+      "map": {
+        "x": 195,
+        "y": 190
+      },
+      "underground": false
+    },
+    "dmrc-airport:new-delhi": {
+      "name": {
+        "en": "New Delhi",
+        "hi": "नई दिल्ली एयरपोर्ट एक्सप्रेस टर्मिनल"
+      },
+      "lat": 28.642479,
+      "lon": 77.223112,
+      "map": {
+        "x": 460,
+        "y": 385
+      },
+      "underground": true
+    },
+    "dmrc-airport:shivaji-stadium": {
+      "name": {
+        "en": "Shivaji Stadium",
+        "hi": "शिवाजी स्टेडियम"
+      },
+      "lat": 28.628896,
+      "lon": 77.211322,
+      "map": {
+        "x": 400,
+        "y": 445
+      },
+      "underground": true
+    },
+    "dmrc-airport:dhaula-kuan": {
+      "name": {
+        "en": "Dhaula Kuan",
+        "hi": "धौला कुआँ"
+      },
+      "lat": 28.591872,
+      "lon": 77.161716,
+      "map": {
+        "x": 295,
+        "y": 535
+      },
+      "underground": false
+    },
+    "dmrc-airport:delhi-aerocity": {
+      "name": {
+        "en": "Delhi Aerocity",
+        "hi": "दिल्ली एरोसिटी"
+      },
+      "lat": 28.548779,
+      "lon": 77.120795,
+      "map": {
+        "x": 226.7,
+        "y": 573.3
+      },
+      "underground": false
+    },
+    "dmrc-airport:igi-airport": {
+      "name": {
+        "en": "IGI Airport",
+        "hi": "आई.जी.आई एयरपोर्ट"
+      },
+      "lat": 28.556463,
+      "lon": 77.086699,
+      "map": {
+        "x": 158.3,
+        "y": 611.7
+      },
+      "underground": true
+    },
+    "dmrc-airport:dwarka-sector-21": {
+      "name": {
+        "en": "Dwarka Sector 21",
+        "hi": "द्वारका सेक्टर 21"
+      },
+      "lat": 28.551922,
+      "lon": 77.05856,
+      "map": {
+        "x": 90,
+        "y": 650
+      },
+      "underground": false
+    },
+    "dmrc-airport:yashobhoomi-dwarka-sector-25": {
+      "name": {
+        "en": "Yashobhoomi Dwarka Sector 25",
+        "hi": "यशोभूमि द्वारका सेक्टर - २५"
+      },
+      "lat": 28.550832,
+      "lon": 77.045307,
+      "map": {
+        "x": 55,
+        "y": 685
+      },
+      "underground": true
+    },
+    "dmrc-grey:dwarka": {
+      "name": {
+        "en": "Dwarka",
+        "hi": "द्वारका"
+      },
+      "lat": 28.615887,
+      "lon": 77.022434,
+      "map": {
+        "x": 90,
+        "y": 520
+      },
+      "underground": false
+    },
+    "dmrc-grey:nangli": {
+      "name": {
+        "en": "Nangli",
+        "hi": "नांगली"
+      },
+      "lat": 28.6173,
+      "lon": 77.010437,
+      "map": {
+        "x": 71.7,
+        "y": 520
+      },
+      "underground": false
+    },
+    "dmrc-grey:najafgarh": {
+      "name": {
+        "en": "Najafgarh",
+        "hi": "नजफगढ़"
+      },
+      "lat": 28.61245,
+      "lon": 76.986507,
+      "map": {
+        "x": 53.3,
+        "y": 520
+      },
+      "underground": false
+    },
+    "dmrc-grey:dhansa-bus-stand": {
+      "name": {
+        "en": "Dhansa Bus Stand",
+        "hi": "ढांसा बस स्टैंड"
+      },
+      "lat": 28.611909,
+      "lon": 76.978526,
+      "map": {
+        "x": 35,
+        "y": 520
+      },
+      "underground": false
+    },
+    "rapid-main:sector-55-56": {
+      "name": {
+        "en": "Sector 55-56",
+        "hi": "सेक्टर 55-56"
+      },
+      "lat": 28.423356,
+      "lon": 77.105133,
+      "map": {
+        "x": 515,
+        "y": 960
+      },
+      "underground": false
+    },
+    "rapid-main:sector-54-chowk": {
+      "name": {
+        "en": "Sector 54 Chowk",
+        "hi": "सेक्टर 54 चौक"
+      },
+      "lat": 28.432977,
+      "lon": 77.104897,
+      "map": {
+        "x": 515,
+        "y": 945
+      },
+      "underground": false
+    },
+    "rapid-main:sector-53-54": {
+      "name": {
+        "en": "Sector 53-54",
+        "hi": "सेक्टर 53-54"
+      },
+      "lat": 28.446383,
+      "lon": 77.100463,
+      "map": {
+        "x": 515,
+        "y": 930
+      },
+      "underground": false
+    },
+    "rapid-main:sector-42-43": {
+      "name": {
+        "en": "Sector 42-43",
+        "hi": "सेक्टर 42-43"
+      },
+      "lat": 28.457425,
+      "lon": 77.096953,
+      "map": {
+        "x": 515,
+        "y": 915
+      },
+      "underground": false
+    },
+    "rapid-main:dlf-phase-1": {
+      "name": {
+        "en": "DLF Phase 1",
+        "hi": "डीएलएफ फेज 1"
+      },
+      "lat": 28.471426,
+      "lon": 77.093961,
+      "map": {
+        "x": 515,
+        "y": 900
+      },
+      "underground": false
+    },
+    "rapid-main:sikanderpur": {
+      "name": {
+        "en": "Sikanderpur",
+        "hi": "सिकंदरपुर"
+      },
+      "lat": 28.480997,
+      "lon": 77.094437,
+      "map": {
+        "x": 460,
+        "y": 845
+      },
+      "underground": false
+    },
+    "rapid-main:dlf-phase-2": {
+      "name": {
+        "en": "DLF Phase 2",
+        "hi": "डीएलएफ फेज 2"
+      },
+      "lat": 28.48756,
+      "lon": 77.092991,
+      "map": {
+        "x": 390,
+        "y": 845
+      },
+      "underground": false
+    },
+    "rapid-loop:dlf-phase-2": {
+      "name": {
+        "en": "DLF Phase 2",
+        "hi": "डीएलएफ फेज 2"
+      },
+      "lat": 28.48756,
+      "lon": 77.092991,
+      "map": {
+        "x": 390,
+        "y": 845
+      },
+      "underground": false
+    },
+    "rapid-loop:dlf-phase-3": {
+      "name": {
+        "en": "DLF Phase 3",
+        "hi": "डीएलएफ फेज 3"
+      },
+      "lat": 28.493568,
+      "lon": 77.093661,
+      "map": {
+        "x": 290,
+        "y": 845
+      },
+      "underground": false
+    },
+    "rapid-loop:moulsari-avenue": {
+      "name": {
+        "en": "Moulsari Avenue",
+        "hi": "मौलसरी एवेन्यू"
+      },
+      "lat": 28.500778,
+      "lon": 77.094631,
+      "map": {
+        "x": 290,
+        "y": 775
+      },
+      "underground": false
+    },
+    "rapid-loop:cyber-city": {
+      "name": {
+        "en": "Cyber City",
+        "hi": "साइबर सिटी"
+      },
+      "lat": 28.49807,
+      "lon": 77.089257,
+      "map": {
+        "x": 340,
+        "y": 775
+      },
+      "underground": false
+    },
+    "rapid-loop:belvedere-towers": {
+      "name": {
+        "en": "Belvedere Towers",
+        "hi": "बेल्वेडियर टावर्स"
+      },
+      "lat": 28.491702,
+      "lon": 77.088132,
+      "map": {
+        "x": 390,
+        "y": 775
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-51": {
+      "name": {
+        "en": "Noida Sector 51",
+        "hi": "नोएडा सेक्टर ५१"
+      },
+      "lat": 28.585719,
+      "lon": 77.375259,
+      "map": {
+        "x": 815,
+        "y": 580
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-50": {
+      "name": {
+        "en": "Noida Sector 50",
+        "hi": "नोएडा सेक्टर ५०"
+      },
+      "lat": 28.574358,
+      "lon": 77.378235,
+      "map": {
+        "x": 815,
+        "y": 595
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-76": {
+      "name": {
+        "en": "Noida Sector 76",
+        "hi": "नोएडा सेक्टर 76"
+      },
+      "lat": 28.565331,
+      "lon": 77.379658,
+      "map": {
+        "x": 815,
+        "y": 610
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-101": {
+      "name": {
+        "en": "Noida Sector 101",
+        "hi": "नोएडा सेक्टर १०१"
+      },
+      "lat": 28.556048,
+      "lon": 77.384949,
+      "map": {
+        "x": 815,
+        "y": 625
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-81": {
+      "name": {
+        "en": "Noida Sector 81",
+        "hi": "नोएडा सेक्टर ८१"
+      },
+      "lat": 28.549299,
+      "lon": 77.389949,
+      "map": {
+        "x": 815,
+        "y": 640
+      },
+      "underground": false
+    },
+    "nmrc-aqua:nsez": {
+      "name": {
+        "en": "NSEZ",
+        "hi": "एन॰एस॰ई॰ज़ेड॰"
+      },
+      "lat": 28.532404,
+      "lon": 77.394754,
+      "map": {
+        "x": 815,
+        "y": 655
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-83": {
+      "name": {
+        "en": "Noida Sector 83",
+        "hi": "नोएडा सेक्टर ८३"
+      },
+      "lat": 28.522269,
+      "lon": 77.396446,
+      "map": {
+        "x": 815,
+        "y": 670
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-137": {
+      "name": {
+        "en": "Noida Sector 137",
+        "hi": "नोएडा सेक्टर १३७"
+      },
+      "lat": 28.510769,
+      "lon": 77.403607,
+      "map": {
+        "x": 815,
+        "y": 685
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-142": {
+      "name": {
+        "en": "Noida Sector 142",
+        "hi": "नोएडा सेक्टर 142"
+      },
+      "lat": 28.499014,
+      "lon": 77.412868,
+      "map": {
+        "x": 815,
+        "y": 700
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-143": {
+      "name": {
+        "en": "Noida Sector 143",
+        "hi": "नोएडा सेक्टर 1४३"
+      },
+      "lat": 28.494256,
+      "lon": 77.422377,
+      "map": {
+        "x": 815,
+        "y": 715
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-144": {
+      "name": {
+        "en": "Noida Sector 144",
+        "hi": "नोएडा सेक्टर १४४"
+      },
+      "lat": 28.486288,
+      "lon": 77.433077,
+      "map": {
+        "x": 815,
+        "y": 730
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-145": {
+      "name": {
+        "en": "Noida Sector 145",
+        "hi": "नोएडा सेक्टर १४५"
+      },
+      "lat": 28.478996,
+      "lon": 77.44241,
+      "map": {
+        "x": 815,
+        "y": 745
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-146": {
+      "name": {
+        "en": "Noida Sector 146",
+        "hi": "नोएडा सेक्टर 146"
+      },
+      "lat": 28.468819,
+      "lon": 77.455208,
+      "map": {
+        "x": 815,
+        "y": 760
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-147": {
+      "name": {
+        "en": "Noida Sector 147",
+        "hi": "नोएडा सेक्टर १४७"
+      },
+      "lat": 28.459355,
+      "lon": 77.466115,
+      "map": {
+        "x": 815,
+        "y": 775
+      },
+      "underground": false
+    },
+    "nmrc-aqua:noida-sector-148": {
+      "name": {
+        "en": "Noida Sector 148",
+        "hi": "नोएडा सेक्टर १४८"
+      },
+      "lat": 28.448055,
+      "lon": 77.476604,
+      "map": {
+        "x": 815,
+        "y": 790
+      },
+      "underground": false
+    },
+    "nmrc-aqua:knowledge-park-ii": {
+      "name": {
+        "en": "Knowledge Park II",
+        "hi": "नॉलेज पार्क II"
+      },
+      "lat": 28.457073,
+      "lon": 77.500298,
+      "map": {
+        "x": 815,
+        "y": 805
+      },
+      "underground": false
+    },
+    "nmrc-aqua:pari-chowk": {
+      "name": {
+        "en": "Pari Chowk",
+        "hi": "परी चौक"
+      },
+      "lat": 28.463414,
+      "lon": 77.508335,
+      "map": {
+        "x": 815,
+        "y": 820
+      },
+      "underground": false
+    },
+    "nmrc-aqua:alpha-1": {
+      "name": {
+        "en": "Alpha 1",
+        "hi": "एल्फा १"
+      },
+      "lat": 28.471034,
+      "lon": 77.512737,
+      "map": {
+        "x": 832.5,
+        "y": 837.5
+      },
+      "underground": false
+    },
+    "nmrc-aqua:delta-1": {
+      "name": {
+        "en": "Delta 1",
+        "hi": "डेल्टा १"
+      },
+      "lat": 28.478477,
+      "lon": 77.525731,
+      "map": {
+        "x": 850,
+        "y": 855
+      },
+      "underground": false
+    },
+    "nmrc-aqua:gnida-office": {
+      "name": {
+        "en": "GNIDA Office",
+        "hi": "जी एन आई डी ए ऑफिस"
+      },
+      "lat": 28.484683,
+      "lon": 77.536504,
+      "map": {
+        "x": 867.5,
+        "y": 872.5
+      },
+      "underground": false
+    },
+    "nmrc-aqua:depot": {
+      "name": {
+        "en": "Depot",
+        "hi": "डिपो"
+      },
+      "lat": 28.489014,
+      "lon": 77.544009,
+      "map": {
+        "x": 885,
+        "y": 890
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:sarai-kale-khan": {
+      "name": {
+        "en": "Sarai Kale Khan",
+        "hi": "सराय काले खां"
+      },
+      "lat": 28.589189,
+      "lon": 77.258065,
+      "map": {
+        "x": 635,
+        "y": 525
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:new-ashok-nagar": {
+      "name": {
+        "en": "New Ashok Nagar",
+        "hi": "न्यू अशोक नगर"
+      },
+      "lat": 28.591321,
+      "lon": 77.30252,
+      "map": {
+        "x": 705,
+        "y": 495
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:anand-vihar": {
+      "name": {
+        "en": "Anand Vihar",
+        "hi": "आनंद विहार"
+      },
+      "lat": 28.647471,
+      "lon": 77.316799,
+      "map": {
+        "x": 735,
+        "y": 335
+      },
+      "underground": true
+    },
+    "ncrtc-namo-bharat:sahibabad": {
+      "name": {
+        "en": "Sahibabad",
+        "hi": "साहिबाबाद"
+      },
+      "lat": 28.667673,
+      "lon": 77.368172,
+      "map": {
+        "x": 790,
+        "y": 280
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:ghaziabad": {
+      "name": {
+        "en": "Ghaziabad",
+        "hi": "ग़ाज़ियाबाद"
+      },
+      "lat": 28.672555,
+      "lon": 77.413731,
+      "map": {
+        "x": 845,
+        "y": 225
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:guldhar": {
+      "name": {
+        "en": "Guldhar",
+        "hi": "गुलधर"
+      },
+      "lat": 28.699543,
+      "lon": 77.44575,
+      "map": {
+        "x": 860,
+        "y": 210
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:duhai": {
+      "name": {
+        "en": "Duhai",
+        "hi": "दुहाई"
+      },
+      "lat": 28.727017,
+      "lon": 77.471407,
+      "map": {
+        "x": 875,
+        "y": 195
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:murad-nagar": {
+      "name": {
+        "en": "Murad Nagar",
+        "hi": "मुराद नगर"
+      },
+      "lat": 28.770382,
+      "lon": 77.510704,
+      "map": {
+        "x": 885,
+        "y": 185
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:modinagar-south": {
+      "name": {
+        "en": "Modinagar South",
+        "hi": "मोदीनगर दक्षिण"
+      },
+      "lat": 28.817729,
+      "lon": 77.556741,
+      "map": {
+        "x": 895,
+        "y": 175
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:modinagar-north": {
+      "name": {
+        "en": "Modinagar North",
+        "hi": "मोदीनगर उत्तर"
+      },
+      "lat": 28.843488,
+      "lon": 77.583196,
+      "map": {
+        "x": 905,
+        "y": 165
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:meerut-south": {
+      "name": {
+        "en": "Meerut South",
+        "hi": "मेरठ दक्षिण"
+      },
+      "lat": 28.904729,
+      "lon": 77.632839,
+      "map": {
+        "x": 915,
+        "y": 155
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:shatabdi-nagar": {
+      "name": {
+        "en": "Shatabdi Nagar",
+        "hi": "शताब्दी नगर"
+      },
+      "lat": 28.947748,
+      "lon": 77.673876,
+      "map": {
+        "x": 915,
+        "y": 123.3
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat:begumpul": {
+      "name": {
+        "en": "Begumpul",
+        "hi": "बेगमपुल"
+      },
+      "lat": 28.996738,
+      "lon": 77.705602,
+      "map": {
+        "x": 915,
+        "y": 91.7
+      },
+      "underground": true
+    },
+    "ncrtc-namo-bharat:modipuram": {
+      "name": {
+        "en": "Modipuram",
+        "hi": "मोदीपुरम"
+      },
+      "lat": 29.072329,
+      "lon": 77.708884,
+      "map": {
+        "x": 915,
+        "y": 60
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat-duhai-depot:duhai": {
+      "name": {
+        "en": "Duhai",
+        "hi": "दुहाई"
+      },
+      "lat": 28.727017,
+      "lon": 77.471407,
+      "map": {
+        "x": 875,
+        "y": 195
+      },
+      "underground": false
+    },
+    "ncrtc-namo-bharat-duhai-depot:duhai-depot": {
+      "name": {
+        "en": "Duhai Depot",
+        "hi": "दुहाई डिपो"
+      },
+      "lat": 28.742282,
+      "lon": 77.467641,
+      "map": {
+        "x": 925,
+        "y": 195
+      },
+      "underground": false
+    },
+    "meerut-line-1:meerut-south": {
+      "name": {
+        "en": "Meerut South",
+        "hi": "मेरठ दक्षिण"
+      },
+      "lat": 28.904729,
+      "lon": 77.632839,
+      "map": {
+        "x": 935,
+        "y": 155
+      },
+      "underground": false
+    },
+    "meerut-line-1:partapur": {
+      "name": {
+        "en": "Partapur",
+        "hi": "परतापुर"
+      },
+      "lat": 28.922018,
+      "lon": 77.650585,
+      "map": {
+        "x": 935,
+        "y": 146.4
+      },
+      "underground": false
+    },
+    "meerut-line-1:rithani": {
+      "name": {
+        "en": "Rithani",
+        "hi": "रिठानी"
+      },
+      "lat": 28.932037,
+      "lon": 77.660548,
+      "map": {
+        "x": 935,
+        "y": 137.7
+      },
+      "underground": false
+    },
+    "meerut-line-1:shatabdi-nagar": {
+      "name": {
+        "en": "Shatabdi Nagar",
+        "hi": "शताब्दी नगर"
+      },
+      "lat": 28.947748,
+      "lon": 77.673876,
+      "map": {
+        "x": 935,
+        "y": 129.1
+      },
+      "underground": false
+    },
+    "meerut-line-1:brahmapuri": {
+      "name": {
+        "en": "Brahmapuri",
+        "hi": "ब्रह्मापुरी"
+      },
+      "lat": 28.960296,
+      "lon": 77.684812,
+      "map": {
+        "x": 935,
+        "y": 120.5
+      },
+      "underground": false
+    },
+    "meerut-line-1:meerut-central": {
+      "name": {
+        "en": "Meerut Central",
+        "hi": "मेरठ केंद्रीय"
+      },
+      "lat": 28.972872,
+      "lon": 77.690603,
+      "map": {
+        "x": 935,
+        "y": 111.8
+      },
+      "underground": true
+    },
+    "meerut-line-1:bhainsali": {
+      "name": {
+        "en": "Bhainsali",
+        "hi": "भैंसाली"
+      },
+      "lat": 28.988092,
+      "lon": 77.700317,
+      "map": {
+        "x": 935,
+        "y": 103.2
+      },
+      "underground": true
+    },
+    "meerut-line-1:begumpul": {
+      "name": {
+        "en": "Begumpul",
+        "hi": "बेगमपुल"
+      },
+      "lat": 28.996738,
+      "lon": 77.705602,
+      "map": {
+        "x": 935,
+        "y": 94.5
+      },
+      "underground": true
+    },
+    "meerut-line-1:mes-colony": {
+      "name": {
+        "en": "MES Colony",
+        "hi": "मेस कॉलोनी"
+      },
+      "lat": 29.015964,
+      "lon": 77.704621,
+      "map": {
+        "x": 935,
+        "y": 85.9
+      },
+      "underground": false
+    },
+    "meerut-line-1:daurli": {
+      "name": {
+        "en": "Daurli",
+        "hi": "डौरली"
+      },
+      "lat": 29.040706,
+      "lon": 77.706856,
+      "map": {
+        "x": 935,
+        "y": 77.3
+      },
+      "underground": false
+    },
+    "meerut-line-1:meerut-north": {
+      "name": {
+        "en": "Meerut North",
+        "hi": "मेरठ उत्तर"
+      },
+      "lat": 29.053349,
+      "lon": 77.708017,
+      "map": {
+        "x": 935,
+        "y": 68.6
+      },
+      "underground": false
+    },
+    "meerut-line-1:modipuram": {
+      "name": {
+        "en": "Modipuram",
+        "hi": "मोदीपुरम"
+      },
+      "lat": 29.072329,
+      "lon": 77.708884,
+      "map": {
+        "x": 935,
+        "y": 60
+      },
+      "underground": false
+    }
+  },
+  "interchanges": [
+    {
+      "a": "dmrc-yellow:kashmere-gate",
+      "b": "dmrc-red:kashmere-gate",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-red:kashmere-gate",
+      "b": "dmrc-yellow:kashmere-gate",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:kashmere-gate",
+      "b": "dmrc-violet:kashmere-gate",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-violet:kashmere-gate",
+      "b": "dmrc-yellow:kashmere-gate",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-red:kashmere-gate",
+      "b": "dmrc-violet:kashmere-gate",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-violet:kashmere-gate",
+      "b": "dmrc-red:kashmere-gate",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:rajiv-chowk",
+      "b": "dmrc-blue:rajiv-chowk",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:rajiv-chowk",
+      "b": "dmrc-yellow:rajiv-chowk",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:central-secretariat",
+      "b": "dmrc-violet:central-secretariat",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-violet:central-secretariat",
+      "b": "dmrc-yellow:central-secretariat",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:dilli-haat-ina",
+      "b": "dmrc-pink-ring:dilli-haat-ina",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:dilli-haat-ina",
+      "b": "dmrc-yellow:dilli-haat-ina",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:hauz-khas",
+      "b": "dmrc-magenta:hauz-khas",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-magenta:hauz-khas",
+      "b": "dmrc-yellow:hauz-khas",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:azadpur",
+      "b": "dmrc-pink-ring:azadpur",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:azadpur",
+      "b": "dmrc-yellow:azadpur",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:haiderpur-badli-mor",
+      "b": "dmrc-magenta-north:haiderpur-badli-mor",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-magenta-north:haiderpur-badli-mor",
+      "b": "dmrc-yellow:haiderpur-badli-mor",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-red:netaji-subhash-place",
+      "b": "dmrc-pink-ring:netaji-subhash-place",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:netaji-subhash-place",
+      "b": "dmrc-red:netaji-subhash-place",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-red:madhuban-chowk",
+      "b": "dmrc-magenta-north:madhuban-chowk",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-magenta-north:madhuban-chowk",
+      "b": "dmrc-red:madhuban-chowk",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-red:inderlok",
+      "b": "dmrc-green:inderlok",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-green:inderlok",
+      "b": "dmrc-red:inderlok",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-red:welcome",
+      "b": "dmrc-pink-ring:welcome",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:welcome",
+      "b": "dmrc-red:welcome",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:mandi-house",
+      "b": "dmrc-violet:mandi-house",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-violet:mandi-house",
+      "b": "dmrc-blue:mandi-house",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:kirti-nagar",
+      "b": "dmrc-green-branch:kirti-nagar",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-green-branch:kirti-nagar",
+      "b": "dmrc-blue:kirti-nagar",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:rajouri-garden",
+      "b": "dmrc-pink-ring:rajouri-garden",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:rajouri-garden",
+      "b": "dmrc-blue:rajouri-garden",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:janakpuri-west",
+      "b": "dmrc-magenta:janakpuri-west",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-magenta:janakpuri-west",
+      "b": "dmrc-blue:janakpuri-west",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:dwarka",
+      "b": "dmrc-grey:dwarka",
+      "walkSeconds": 120,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-grey:dwarka",
+      "b": "dmrc-blue:dwarka",
+      "walkSeconds": 120,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:yamuna-bank",
+      "b": "dmrc-blue-branch:yamuna-bank",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue-branch:yamuna-bank",
+      "b": "dmrc-blue:yamuna-bank",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:mayur-vihar-i",
+      "b": "dmrc-pink-ring:mayur-vihar-i",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:mayur-vihar-i",
+      "b": "dmrc-blue:mayur-vihar-i",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue-branch:karkarduma",
+      "b": "dmrc-pink-ring:karkarduma",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:karkarduma",
+      "b": "dmrc-blue-branch:karkarduma",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue-branch:anand-vihar",
+      "b": "dmrc-pink-ring:anand-vihar",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:anand-vihar",
+      "b": "dmrc-blue-branch:anand-vihar",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-blue:botanical-garden",
+      "b": "dmrc-magenta:botanical-garden",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-magenta:botanical-garden",
+      "b": "dmrc-blue:botanical-garden",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-green:ashok-park-main",
+      "b": "dmrc-green-branch:ashok-park-main",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-green-branch:ashok-park-main",
+      "b": "dmrc-green:ashok-park-main",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-green:punjabi-bagh-west",
+      "b": "dmrc-pink-ring:punjabi-bagh-west",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:punjabi-bagh-west",
+      "b": "dmrc-green:punjabi-bagh-west",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-violet:lajpat-nagar",
+      "b": "dmrc-pink-ring:lajpat-nagar",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:lajpat-nagar",
+      "b": "dmrc-violet:lajpat-nagar",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-violet:kalkaji-mandir",
+      "b": "dmrc-magenta:kalkaji-mandir",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-magenta:kalkaji-mandir",
+      "b": "dmrc-violet:kalkaji-mandir",
+      "walkSeconds": 180,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:majlis-park",
+      "b": "dmrc-magenta-north:majlis-park",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-magenta-north:majlis-park",
+      "b": "dmrc-pink-ring:majlis-park",
+      "walkSeconds": 150,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-ring:maujpur-babarpur",
+      "b": "dmrc-pink-shiv-vihar:maujpur-babarpur",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-pink-shiv-vihar:maujpur-babarpur",
+      "b": "dmrc-pink-ring:maujpur-babarpur",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "rapid-main:dlf-phase-2",
+      "b": "rapid-loop:dlf-phase-2",
+      "walkSeconds": 45,
+      "sameTicket": true
+    },
+    {
+      "a": "rapid-loop:dlf-phase-2",
+      "b": "rapid-main:dlf-phase-2",
+      "walkSeconds": 45,
+      "sameTicket": true
+    },
+    {
+      "a": "ncrtc-namo-bharat:duhai",
+      "b": "ncrtc-namo-bharat-duhai-depot:duhai",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "ncrtc-namo-bharat-duhai-depot:duhai",
+      "b": "ncrtc-namo-bharat:duhai",
+      "walkSeconds": 60,
+      "sameTicket": true
+    },
+    {
+      "a": "dmrc-yellow:new-delhi",
+      "b": "dmrc-airport:new-delhi",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-airport:new-delhi",
+      "b": "dmrc-yellow:new-delhi",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-airport:dhaula-kuan",
+      "b": "dmrc-pink-ring:durgabai-deshmukh-south-campus",
+      "walkSeconds": 420,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-pink-ring:durgabai-deshmukh-south-campus",
+      "b": "dmrc-airport:dhaula-kuan",
+      "walkSeconds": 420,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-blue:dwarka-sector-21",
+      "b": "dmrc-airport:dwarka-sector-21",
+      "walkSeconds": 180,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-airport:dwarka-sector-21",
+      "b": "dmrc-blue:dwarka-sector-21",
+      "walkSeconds": 180,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-yellow:sikanderpur",
+      "b": "rapid-main:sikanderpur",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "rapid-main:sikanderpur",
+      "b": "dmrc-yellow:sikanderpur",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-blue:noida-sector-52",
+      "b": "nmrc-aqua:noida-sector-51",
+      "walkSeconds": 300,
+      "sameTicket": false
+    },
+    {
+      "a": "nmrc-aqua:noida-sector-51",
+      "b": "dmrc-blue:noida-sector-52",
+      "walkSeconds": 300,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-pink-ring:sarai-kale-khan-nizamuddin",
+      "b": "ncrtc-namo-bharat:sarai-kale-khan",
+      "walkSeconds": 300,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:sarai-kale-khan",
+      "b": "dmrc-pink-ring:sarai-kale-khan-nizamuddin",
+      "walkSeconds": 300,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-blue:new-ashok-nagar",
+      "b": "ncrtc-namo-bharat:new-ashok-nagar",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:new-ashok-nagar",
+      "b": "dmrc-blue:new-ashok-nagar",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-blue-branch:anand-vihar",
+      "b": "ncrtc-namo-bharat:anand-vihar",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:anand-vihar",
+      "b": "dmrc-blue-branch:anand-vihar",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-pink-ring:anand-vihar",
+      "b": "ncrtc-namo-bharat:anand-vihar",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:anand-vihar",
+      "b": "dmrc-pink-ring:anand-vihar",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "dmrc-red:shaheed-sthal",
+      "b": "ncrtc-namo-bharat:ghaziabad",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:ghaziabad",
+      "b": "dmrc-red:shaheed-sthal",
+      "walkSeconds": 240,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:meerut-south",
+      "b": "meerut-line-1:meerut-south",
+      "walkSeconds": 120,
+      "sameTicket": false
+    },
+    {
+      "a": "meerut-line-1:meerut-south",
+      "b": "ncrtc-namo-bharat:meerut-south",
+      "walkSeconds": 120,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:shatabdi-nagar",
+      "b": "meerut-line-1:shatabdi-nagar",
+      "walkSeconds": 120,
+      "sameTicket": false
+    },
+    {
+      "a": "meerut-line-1:shatabdi-nagar",
+      "b": "ncrtc-namo-bharat:shatabdi-nagar",
+      "walkSeconds": 120,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:begumpul",
+      "b": "meerut-line-1:begumpul",
+      "walkSeconds": 120,
+      "sameTicket": false
+    },
+    {
+      "a": "meerut-line-1:begumpul",
+      "b": "ncrtc-namo-bharat:begumpul",
+      "walkSeconds": 120,
+      "sameTicket": false
+    },
+    {
+      "a": "ncrtc-namo-bharat:modipuram",
+      "b": "meerut-line-1:modipuram",
+      "walkSeconds": 120,
+      "sameTicket": false
+    },
+    {
+      "a": "meerut-line-1:modipuram",
+      "b": "ncrtc-namo-bharat:modipuram",
+      "walkSeconds": 120,
+      "sameTicket": false
+    }
+  ]
+}

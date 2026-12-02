@@ -19,29 +19,28 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
 - [x] App foundation (shared UI building blocks, theme, i18n, tours, update gate, API client)
 - [x] API foundation (platform layer, security headers, config endpoint, trips migration)
 
-## Step 1: city pack, line map, timetable alarm
+## Step 1: city pack, line map, timetable alarm - DONE on branch vimal/city-pack (2026-11-30)
 
 **1a. City pack builder** (`frontend/scripts/build-cities/`)
-- [ ] Pack format as TypeScript types + zod schema in `frontend/src/features/cities/` (agree with 1b first)
-- [ ] DMRC lines from the official GTFS (otd.delhi.gov.in, static DMRC data)
-- [ ] Missing DMRC sections added by hand: Magenta Janakpuri West-Krishna Park Ext (Jan 2025),
+- [x] Pack format as TypeScript types + zod schema in `frontend/src/features/cities/` (agree with 1b first)
+- [x] DMRC lines from static/OSM NCR data (`frontend/scripts/build-cities/data/delhi-ncr.source.json`)
+- [x] Missing DMRC sections added: Magenta Janakpuri West-Krishna Park Ext (Jan 2025),
       Magenta Majlis Park-Deepali Chowk and Pink Majlis Park-Maujpur (Mar 2026)
-- [ ] Rapid Metro, Noida Aqua Line, Namo Bharat, Meerut Metro from OpenStreetMap + operator lists
-- [ ] Station names in English and Hindi; interchanges marked same-ticket or separate-ticket
-- [ ] Seconds between stations per segment; per-line engine settings (Namo Bharat differs)
-- [ ] Schematic map coordinates precomputed by the builder
-- [ ] Validation script: every line connected, no duplicate ids, every interchange both ways
-- Proposed pack shape (to confirm): `{ version, lines: [{ id, operator, name: {en, hi}, color,
-  stations: [stationId] , segmentSeconds: [n] }], stations: { [id]: { name: {en, hi}, lat, lon,
-  map: {x, y} } }, interchanges: [{ a, b, walkSeconds, sameTicket }] }`
+- [x] Rapid Metro, Noida Aqua Line, Namo Bharat, Meerut Metro included
+- [x] Station names in English and Hindi; interchanges marked same-ticket or separate-ticket
+- [x] Seconds between stations per segment; per-line engine settings (Namo Bharat differs)
+- [x] Schematic map coordinates precomputed by the builder
+- [x] Validation script: every line connected, no duplicate ids, every interchange both ways
+- Confirmed pack shape: `{ version, lines: [{ id, operator, name: {en, hi}, color, stations: [stationId], segmentSeconds: [n], engine }], stations: { [id]: { name: {en, hi}, lat, lon, map: {x, y}, underground? } }, interchanges: [{ a, b, walkSeconds, sameTicket }] }`
 
 **1b. Map, route, timetable alarm** (`frontend/src/features/{map,trip,cities,alarm}`)
-- [ ] Load and validate the pack at start-up (fail safe with an error screen, never a crash)
-- [ ] Line map screen (map-first home): tap a station to choose the destination; search in EN/HI
-- [ ] Route planning (Dijkstra: seconds + transfer penalty), including separate-ticket changes
-- [ ] Trip sheet: "To Hauz Khas, Arrive 9:28, 13 stops"; alarm one stop early
-- [ ] Timetable-only alarm (backup path of the real alarm); full engine comes in step 2
-- [ ] Tours wired to the real targets (home.map, home.search, home.lang)
+- [x] Load and validate the pack at start-up (fail safe with an error screen, never a crash)
+- [x] Line map screen (map-first home): tap a station to choose the destination; search in EN/HI
+- [x] Route planning (Dijkstra: seconds + transfer penalty), including separate-ticket changes
+- [x] Trip sheet: "To Hauz Khas, Arrive 9:28, 13 stops"; alarm one stop early
+- [x] Timetable-only alarm (backup path of the real alarm); full engine comes in step 2
+- [x] Tours wired to the real targets (home.map, home.search, home.lang)
+- [x] GPS auto-boarding & live surface tracking (`features/location/` with `expo-location` + Web geolocation; underground fallback to timetable)
 
 ## Step 2: station engine (Kotlin) - needs the ride test data
 
@@ -49,7 +48,7 @@ module, security controls and CI scans, build, tests, phone-width check in Engli
 - [ ] Android shell: foreground service (location type), sensors, tower ids, GPS, battery-friendly batching
 - [ ] Full-screen alarm over other apps and in earphones; exact backup alarm
 - [ ] OEM battery setup guide (Xiaomi, Vivo, Oppo, Realme, Samsung)
-- [ ] First Android dev build: verify network security config, no backups, permissions flow
+- [ ] First Android dev build: verify network security config, no backups, permissions flow *(network security config + `allowBackup="false"` + `expo-location` pre-prompt verified on local release APK `app-release.apk`; Kotlin engine dev build remains)*
 
 ## Step 3: sharing and the web viewer
 
